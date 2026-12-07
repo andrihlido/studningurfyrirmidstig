@@ -9,9 +9,10 @@
   /* Litur fags (sjálfgefið dökkblár) */
   --acc:#1F2A44;--acc-dark:#141B2D;--acc-bg:#EEF0F5;--acc-line:#C9CEDA;
 }
-/* Litir tegunda: veggspjald (vs), hugtök (hu), aðferð (ad), æfingapróf (ap), kaflapróf (pr) */
+/* Litir tegunda: veggspjald (vs), hugtök (hu), myndbönd (my), aðferð (ad), æfingapróf (ap), kaflapróf (pr) */
 :root{
   --vs-bg:#EEF5FE; --vs-line:#C7DBF4; --vs-tag:#D6E6FB; --vs-ink:#1E4C8A; --vs-acc:#3B78C4;
+  --my-bg:#EAF8F8; --my-line:#B4E1E2; --my-tag:#CDEEEF; --my-ink:#0B5C63; --my-acc:#1C9AA3;
   --hu-bg:#F5F3FC; --hu-line:#DCD5F0; --hu-tag:#E6E0F7; --hu-ink:#4A3C8C; --hu-acc:#7563C2;
   --ad-bg:#FFF1F1; --ad-line:#F5CACA; --ad-tag:#FBDADA; --ad-ink:#9B2226; --ad-acc:#D64545;
   --ap-bg:#FFF8EB; --ap-line:#F2D7A6; --ap-tag:#FBE6C2; --ap-ink:#7A4208; --ap-acc:#D9891A;
@@ -52,3 +53,18 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 .recap-list{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:8px;font-size:19px;line-height:1.45}
 .recap-list li::marker{color:var(--acc)}
 .recap-list a{color:var(--acc-dark);font-weight:700}
+
+/* Kennslumyndbönd (myndbond.js): spjöld með smámynd og stuttir tenglar */
+.mb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.mb-spjald{display:flex;flex-direction:column;background:var(--card);border:1.5px solid var(--my-line);border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none;height:100%}
+.mb-spjald:hover{box-shadow:0 2px 10px rgba(31,42,68,.14);border-color:var(--my-acc)}
+.mb-mynd{position:relative;display:block;aspect-ratio:16/9;background:var(--my-tag)}
+.mb-mynd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mb-spila{position:absolute;left:50%;top:50%;width:56px;height:40px;margin:-20px 0 0 -28px;border-radius:12px;background:rgba(11,92,99,.88)}
+.mb-spila::after{content:"";position:absolute;left:22px;top:11px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
+.mb-spjald:hover .mb-spila{background:var(--my-ink)}
+.mb-titill{display:block;padding:10px 14px 12px;font-weight:700;font-size:17px;line-height:1.3}
+.mb-tengill{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px 4px 8px;border-radius:999px;background:var(--my-tag);color:var(--my-ink);font-weight:700;font-size:16px;text-decoration:none}
+.mb-tengill::before{content:"";flex:none;width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor;margin-left:4px}
+.mb-tengill:hover{background:var(--my-line)}
+.mb-tenglar{display:flex;flex-wrap:wrap;gap:8px}

@@ -12,6 +12,7 @@
 .quick a{display:flex;flex-direction:column;gap:2px;flex:1 1 240px;max-width:380px;border:1.5px solid var(--line);border-left-width:6px;border-radius:14px;padding:14px 18px;color:var(--ink);text-decoration:none}
 .quick a.hugtok{background:var(--hu-bg);border-color:var(--hu-line);border-left-color:var(--hu-acc)}
 .quick a.utskyring{background:var(--vs-bg);border-color:var(--vs-line);border-left-color:var(--vs-acc)}
+.quick a.myndband{background:var(--my-bg);border-color:var(--my-line);border-left-color:var(--my-acc)}
 .quick a:hover{filter:brightness(.98);box-shadow:0 2px 8px rgba(31,42,68,.08)}
 .quick b{font-size:19px}
 .quick span{color:var(--muted);font-size:16px}
@@ -46,6 +47,7 @@ details.kafli summary:focus-visible{outline:3px solid #2563EB;outline-offset:-3p
 .ord .aefingaprof{background:var(--ap-tag);color:var(--ap-ink)}
 .ord .prof{background:var(--pr-tag);color:var(--pr-ink)}
 .ord .hugtok{background:var(--hu-tag);color:var(--hu-ink)}
+.ord .myndband{background:var(--my-tag);color:var(--my-ink)}
 .or{flex:none;width:28px;height:28px;transition:transform .2s ease;color:var(--muted)}
 details.kafli[open] .or{transform:rotate(180deg)}
 .kafli-efni{padding:4px 20px 20px}
@@ -66,6 +68,8 @@ details.kafli[open] .or{transform:rotate(180deg)}
 .item.utskyring .mk{background:var(--vs-tag);color:var(--vs-ink)}
 .item.hugtok{background:var(--hu-bg);border-color:var(--hu-line);border-left-color:var(--hu-acc)}
 .item.hugtok .mk{background:var(--hu-tag);color:var(--hu-ink)}
+.item.myndband{background:var(--my-bg);border-color:var(--my-line);border-left-color:var(--my-acc)}
+.item.myndband .mk{background:var(--my-tag);color:var(--my-ink)}
 .item.adferd{background:var(--ad-bg);border-color:var(--ad-line);border-left-color:var(--ad-acc)}
 .item.adferd .mk{background:var(--ad-tag);color:var(--ad-ink)}
 .item.aefingaprof{background:var(--ap-bg);border-color:var(--ap-line);border-left-color:var(--ap-acc)}
@@ -86,6 +90,7 @@ details.kafli[open] .or{transform:rotate(180deg)}
   <nav class="quick" aria-label="Flýtileiðir">
     <a class="hugtok" href="staerdfraedi/hugtakasafn.html"><b>Hugtakasafn</b><span>Orð og hugtök með dæmi og mynd</span></a>
     <a class="utskyring" href="staerdfraedi/veggspjald.html"><b>Öll veggspjöld</b><span>Aðferðir skref fyrir skref</span></a>
+    <a class="myndband" href="staerdfraedi/myndbond.html"><b>Kennslumyndbönd</b><span>Myndbönd eftir Gauta Eiríksson, eftir köflum</span></a>
   </nav>
 
   <div class="tools">
@@ -98,6 +103,7 @@ details.kafli[open] .or{transform:rotate(180deg)}
     <div class="litaskyring" aria-label="Litaskýring">
       <span><i style="background:var(--vs-acc)"></i>Veggspjald</span>
       <span><i style="background:var(--hu-acc)"></i>Hugtök</span>
+      <span><i style="background:var(--my-acc)"></i>Myndbönd</span>
       <span><i style="background:var(--ad-acc)"></i>Aðferð</span>
       <span><i style="background:var(--ap-acc)"></i>Æfingapróf</span>
       <span><i style="background:var(--pr-acc)"></i>Kaflapróf</span>
@@ -109,11 +115,12 @@ details.kafli[open] .or{transform:rotate(180deg)}
 </div>
 
 <script src="efni.js"></script>
+<script src="staerdfraedi/myndbond.js"></script>
 <script>
 (function(){
   "use strict";
-  var FLOKKAR = window.FLOKKAR || [], EFNI = window.EFNI || [];
-  /* Heitin passa við dálkana í hverjum kafla: Skilja (veggspjöld og hugtök) og Æfa (aðferðir, æfingapróf og kaflapróf) */
+  var FLOKKAR = window.FLOKKAR || [], EFNI = window.EFNI || [], MB = window.MYNDBOND;
+  /* Heitin passa við dálkana í hverjum kafla: Skilja (veggspjöld, hugtök og myndbönd) og Æfa (aðferðir, æfingapróf og kaflapróf) */
   var TEG = [{id:"allt", heiti:"Allt"}, {id:"utskyring", heiti:"Skilja"}, {id:"aefa", heiti:"Æfa"}];
   var LYKILL = "studningur-opnir-kaflar";
   var state = {teg: "allt", leit: "", opnir: lesa()};
@@ -139,7 +146,7 @@ details.kafli[open] .or{transform:rotate(180deg)}
   }
   function passar(x){
     if(!state.leit) return true;
-    return (x.titill + " " + x.lysing + " " + (x.flokkur || "")).toLowerCase().indexOf(state.leit) !== -1;
+    return (x.titill + " " + x.lysing + " " + (x.flokkur || "") + " " + (x.aukaleit || "")).toLowerCase().indexOf(state.leit) !== -1;
   }
   /* Framvinda úr aðferðunum og æfingaprófunum (vistuð í vafranum af leikjarammi.js) */
   var FRAMVINDA = (function(){ try { return JSON.parse(localStorage.getItem("studningur-framvinda")) || {}; } catch(e){ return {}; } })();
@@ -153,7 +160,7 @@ details.kafli[open] .or{transform:rotate(180deg)}
   }
   function item(x, teg, heiti){
     return "<a class=\"item " + teg + "\" href=\"" + esc(x.slod) + "\"><span class=\"t\"><span class=\"mk\">" + heiti + "</span><b>" + esc(x.titill) + "</b>" +
-           (teg !== "utskyring" && teg !== "hugtok" ? framvinda(x.slod, teg) : "") + "</span>" +
+           (teg !== "utskyring" && teg !== "hugtok" && teg !== "myndband" ? framvinda(x.slod, teg) : "") + "</span>" +
            "<span class=\"lys\">" + esc(x.lysing) + "</span></a>";
   }
   var OR = "<svg class=\"or\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
@@ -181,6 +188,14 @@ details.kafli[open] .or{transform:rotate(180deg)}
       var aefa = adferdir.concat(aefingaprof, profin);
       var h = {titill:"Hugtök úr kaflanum", lysing:"Orðin í " + f.kafli + ". kafla með skýringu, dæmi og mynd.", slod:"staerdfraedi/hugtakasafn.html#kafli-" + f.kafli, flokkur:f.heiti + " hugtök"};
       if(passar(h)) skilja.push(item(h, "hugtok", "Hugtök"));
+      /* Kennslumyndbönd úr kaflanum (myndbond.js). Leitin finnur líka heiti myndbandanna. */
+      var mb = MB ? MB.fyrirKafla(f.kafli) : [];
+      if(mb.length){
+        var y = {titill:"Myndbönd úr kaflanum", lysing:fjoldi(mb.length, "kennslumyndband", "kennslumyndbönd") + " eftir Gauta Eiríksson.",
+                 slod:"staerdfraedi/myndbond.html#kafli-" + f.kafli, flokkur:f.heiti + " myndbönd",
+                 aukaleit:mb.map(function(v){ return v.titill + " " + v.h; }).join(" ")};
+        if(passar(y)) skilja.push(item(y, "myndband", "Myndbönd"));
+      }
       var synaS = state.teg !== "aefa" && skilja.length, synaA = state.teg !== "utskyring" && aefa.length;
       if(!synaS && !synaA) return;
       syndir.push(f.id);
@@ -188,7 +203,8 @@ details.kafli[open] .or{transform:rotate(180deg)}
       var ord = (nV ? "<span class=\"utskyring\">" + fjoldi(nV, "veggspjald", "veggspjöld") + "</span>" : "") +
                 (nA ? "<span class=\"adferd\">" + fjoldi(nA, "aðferð", "aðferðir") + "</span>" : "") +
                 (nP ? "<span class=\"aefingaprof\">Æfingapróf</span>" : "") +
-                (prof ? "<span class=\"prof\">Kaflapróf</span>" : "") + "<span class=\"hugtok\">Hugtök</span>";
+                (prof ? "<span class=\"prof\">Kaflapróf</span>" : "") + "<span class=\"hugtok\">Hugtök</span>" +
+                (mb.length ? "<span class=\"myndband\">" + fjoldi(mb.length, "myndband", "myndbönd") + "</span>" : "");
       html += "<details class=\"kafli\" data-id=\"" + f.id + "\"" + (opinn ? " open" : "") + "><summary>" +
               "<span class=\"knr\" aria-hidden=\"true\">" + f.kafli + "</span><span class=\"kafli-texti\"><h2>" + esc(f.heiti) + "</h2>" +
               "<p>Stika 3a · " + f.kafli + ". kafli</p><span class=\"ord\">" + ord + "</span></span>" + OR + "</summary>" +

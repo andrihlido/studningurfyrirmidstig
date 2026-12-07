@@ -33,6 +33,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .rett{background:var(--ok-bg);color:#14532D}
 .aefa{margin-top:30px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--acc-bg);border:2px solid var(--acc-line);border-radius:16px;padding:18px 22px}
 .aefa h2{margin:0}
+.vs-mb .mb-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .kaflahopur{margin-bottom:28px}
 .kaflahopur h2{display:flex;align-items:center;gap:12px;font-size:24px;margin:0 0 12px}
 .kaflahopur .knr{flex:none;width:40px;height:40px;border-radius:12px;background:var(--acc);color:#fff;font-size:20px;display:inline-flex;align-items:center;justify-content:center}
@@ -47,7 +48,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 @media print{
   body{background:#fff;font-size:14px}
   .wrap{max-width:none;padding:0}
-  .heim,.vs-actions,.aefa{display:none !important}
+  .heim,.vs-actions,.aefa,.vs-mb{display:none !important}
   html{zoom:.62}
   .spjald{border-width:1px;padding:12px 14px;gap:8px}
   .kafli{margin:18px 0 10px}
@@ -67,6 +68,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 <script src="../efni.js"></script>
 <script src="myndir.js"></script>
 <script src="veggspjold.js"></script>
+<script src="myndbond.js"></script>
 <script>
 (function(){
   "use strict";
@@ -134,6 +136,12 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
            (w.m ? MY.teikna(w.m) : "") + "<p class=\"x\">" + fmt(w.x) + "</p></section>";
   });
   out += "</div>";
+  }
+
+  var mb = window.MYNDBOND ? MYNDBOND.fyrirVeggspjald(id) : [];
+  if(mb.length){
+    out += "<section class=\"vs-mb\"><div class=\"kafli\"><h2>Myndbönd</h2><p>Kennslumyndbönd eftir Gauta Eiríksson. Þau opnast á YouTube.</p></div>" +
+           "<div class=\"mb-grid\">" + mb.map(MYNDBOND.spjald).join("") + "</div></section>";
   }
 
   if(v.aefa && v.aefa.length){

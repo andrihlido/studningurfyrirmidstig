@@ -44,6 +44,8 @@
 .r-upp h2{margin:0}
 .r-merki{font-size:14px;font-weight:700;color:var(--acc-dark);text-transform:uppercase;letter-spacing:.06em}
 .r-upp-mynd{overflow-x:auto}
+.r-upp-mb{display:flex;flex-direction:column;gap:8px;border-top:1.5px solid var(--line);padding-top:12px}
+.r-upp-mb .r-merki{color:var(--my-ink)}
 
 /* Lokaskjár og niðurstöðuspjald */
 .r-spjald{border:2px solid var(--acc-line);max-width:760px}

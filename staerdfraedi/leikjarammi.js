@@ -1,7 +1,7 @@
 /* Sameiginlegur rammi allra leikja á síðunni.
    Sér um:
    - upphafsskjá (val á efni),
-   - upprifjun á undan hverju efni,
+   - upprifjun á undan hverju efni (með kennslumyndböndum um efnið úr myndbond.js ef síðan les þá skrá),
    - lokaskjá með niðurstöðuspjaldi,
    - beinar slóðir á efni, t.d. forgangsrod.html?efni=svigar,long,
    - framvindu: hak við efni sem nemandinn hefur lokið (vistað í vafranum).
@@ -243,6 +243,7 @@
       y.setAttribute("role", "dialog"); y.setAttribute("aria-modal", "true"); y.setAttribute("aria-labelledby", "rUppTitill");
       y.innerHTML = "<div class=\"card stack r-upp\"><span class=\"r-merki\">Upprifjun</span><h2 id=\"rUppTitill\"></h2>" +
                     "<ul class=\"recap-list\" id=\"rUppAtridi\"></ul><div id=\"rUppMynd\" class=\"r-upp-mynd\"></div>" +
+                    "<div id=\"rUppMb\" class=\"r-upp-mb hidden\"><span class=\"r-merki\">Myndbönd um efnið</span><div class=\"mb-tenglar\" id=\"rUppMbListi\"></div></div>" +
                     "<div class=\"row\"><button type=\"button\" class=\"btn acc\" id=\"rUppTakki\"></button></div></div>";
       document.body.appendChild(y);
       $("rUppTakki").addEventListener("click", lokaUpprifjun);
@@ -256,6 +257,10 @@
     m.innerHTML = "";
     if(o.mynd && typeof o.mynd === "object") m.appendChild(o.mynd); else m.innerHTML = o.mynd || "";
     m.classList.toggle("hidden", !o.mynd);
+    /* Kennslumyndbönd um efnið (opnast á YouTube í nýjum flipa svo að æfingin týnist ekki) */
+    var MB = window.MYNDBOND, mb = MB && o.titill ? MB.fyrirUpprifjun(leikId(), o.titill) : [];
+    $("rUppMbListi").innerHTML = mb.map(function(v){ return MB.tengill(v); }).join("");
+    $("rUppMb").classList.toggle("hidden", !mb.length);
     $("rUppTakki").textContent = o.hnappur || "Byrja á dæmunum";
     eftirUpprifjun = o.eftir || null;
     y.classList.remove("hidden");

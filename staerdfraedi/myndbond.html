@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kennslumyndbönd</title>
+<link rel="stylesheet" href="../sameiginlegt.css">
+<style>
+.wrap{max-width:1180px}
+.hero{display:flex;flex-direction:column;gap:8px;margin:4px 0 20px}
+.hero .tag{align-self:flex-start;background:var(--my-tag);color:var(--my-ink);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+.hero p{font-size:19px;max-width:780px}
+.hero .ras{align-self:flex-start;color:var(--my-ink);font-weight:700}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.filter{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filter[aria-pressed="true"]{background:var(--my-ink);border-color:var(--my-ink);color:#fff}
+.search{font:inherit;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);flex:1 1 220px;max-width:340px}
+.kafli{margin-bottom:34px}
+.kafli > h2{display:flex;align-items:center;gap:12px;font-size:26px;margin:0 0 6px}
+.knr{flex:none;width:42px;height:42px;border-radius:12px;background:var(--acc);color:#fff;font-size:21px;display:inline-flex;align-items:center;justify-content:center}
+.hopur{margin-top:18px}
+.hopur-haus{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;margin-bottom:10px}
+.hopur-haus h3{margin:0;font-size:20px}
+.hopur-haus a{color:var(--acc-dark);font-weight:700;font-size:16px}
+.reitur{display:flex;flex-direction:column;gap:6px}
+.ath{font-size:15px;color:var(--muted);padding:0 4px}
+.tomt{color:var(--muted)}
+</style>
+</head>
+<body class="fag-staerdfraedi">
+<div class="wrap">
+  <a class="heim" href="../index.html">← Forsíða</a>
+  <header class="hero">
+    <span class="tag">Myndbönd</span>
+    <h1>Kennslumyndbönd</h1>
+    <p class="muted">Myndböndin eru eftir Gauta Eiríksson kennara og eru á YouTube-rásinni hans. Þau opnast á YouTube þegar smellt er á þau.</p>
+    <a class="ras" id="ras" target="_blank" rel="noopener">YouTube-rás Gauta Eiríkssonar ↗</a>
+  </header>
+  <div class="tools">
+    <div class="row" id="filters" role="group" aria-label="Velja kafla"></div>
+    <label for="leit" class="sr-only">Leita</label>
+    <input class="search" id="leit" type="search" placeholder="Leita, t.d. líkur" autocomplete="off">
+  </div>
+  <main id="listi"></main>
+</div>
+<script src="../efni.js"></script>
+<script src="myndbond.js"></script>
+<script>
+(function(){
+  "use strict";
+  var MB = window.MYNDBOND, F = window.FLOKKAR || [];
+  document.getElementById("ras").href = MB.ras;
+
+  /* Heiti veggspjaldanna úr efni.js */
+  var VEGG = {};
+  (window.EFNI || []).forEach(function(e){
+    var m = e.tegund === "utskyring" && /[?&]v=([^&#]+)/.exec(e.slod);
+    if(m) VEGG[m[1]] = e.titill;
+  });
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+  function audkenni(s){
+    return String(s).toLowerCase().replace(/[áà]/g, "a").replace(/é/g, "e").replace(/í/g, "i").replace(/ó/g, "o").replace(/[úü]/g, "u")
+      .replace(/ý/g, "y").replace(/ð/g, "d").replace(/þ/g, "th").replace(/æ/g, "ae").replace(/ö/g, "o").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+
+  var m0 = /kafli-(\d)/.exec(location.hash), state = {k: m0 ? Number(m0[1]) : 0, leit:""};
+  function filters(){
+    var box = document.getElementById("filters"); box.innerHTML = "";
+    [{kafli:0, heiti:"Allir kaflar"}].concat(F).forEach(function(f){
+      var b = document.createElement("button"); b.type = "button"; b.className = "filter";
+      b.textContent = f.kafli ? f.kafli + ". kafli" : f.heiti;
+      if(f.kafli) b.title = f.heiti;
+      b.setAttribute("aria-pressed", String(state.k === f.kafli));
+      b.addEventListener("click", function(){ state.k = f.kafli; history.replaceState(null, "", f.kafli ? "#kafli-" + f.kafli : location.pathname); filters(); listi(); });
+      box.appendChild(b);
+    });
+  }
+  function listi(){
+    var h = "";
+    F.forEach(function(f){
+      if(state.k && state.k !== f.kafli) return;
+      var hopar = [], eftirHopi = {};
+      MB.fyrirKafla(f.kafli).forEach(function(v){
+        if(state.leit && (v.titill + " " + v.h).toLowerCase().indexOf(state.leit) === -1) return;
+        if(!eftirHopi[v.h]){ eftirHopi[v.h] = []; hopar.push(v.h); }
+        eftirHopi[v.h].push(v);
+      });
+      if(!hopar.length) return;
+      h += "<section class=\"kafli\" id=\"kafli-" + f.kafli + "\"><h2><span class=\"knr\" aria-hidden=\"true\">" + f.kafli + "</span>" + esc(f.heiti) + "</h2>";
+      hopar.forEach(function(heiti){
+        var vs = [];
+        eftirHopi[heiti].forEach(function(v){ (v.vs || []).forEach(function(k){ if(vs.indexOf(k) === -1 && VEGG[k]) vs.push(k); }); });
+        h += "<div class=\"hopur\" id=\"" + audkenni(f.kafli + "-" + heiti) + "\"><div class=\"hopur-haus\"><h3>" + esc(heiti) + "</h3>" +
+             vs.map(function(k){ return "<a href=\"veggspjald.html?v=" + k + "\">Veggspjald: " + esc(VEGG[k]) + " →</a>"; }).join("") + "</div><div class=\"mb-grid\">" +
+             eftirHopi[heiti].map(function(v){ return "<div class=\"reitur\">" + MB.spjald(v) + (v.ath ? "<p class=\"ath\">" + esc(v.ath) + "</p>" : "") + "</div>"; }).join("") +
+             "</div></div>";
+      });
+      h += "</section>";
+    });
+    document.getElementById("listi").innerHTML = h || "<p class=\"tomt\">Ekkert fannst. Prófaðu annað leitarorð.</p>";
+  }
+  document.getElementById("leit").addEventListener("input", function(e){ state.leit = e.target.value.trim().toLowerCase(); listi(); });
+  /* Tengill á annan kafla á sömu síðu (t.d. með Til baka) */
+  window.addEventListener("hashchange", function(){ var m = /kafli-(\d)/.exec(location.hash); state.k = m ? Number(m[1]) : 0; filters(); listi(); });
+  filters(); listi();
+})();
+</script>
+</body>
+</html>
