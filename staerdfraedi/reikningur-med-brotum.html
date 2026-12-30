@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reikningur með almennum brotum</title>
+<link rel="stylesheet" href="../sameiginlegt.css">
+<link rel="stylesheet" href="leikjarammi.css">
+</head>
+<body class="fag-staerdfraedi">
+<script src="../efni.js"></script>
+<script src="kaflar.js"></script>
+<main class="wrap">
+  <a class="heim" href="../index.html">← Forsíða</a>
+  <!-- Upphafsskjár og lokaskjár eru teiknaðir af leikjarammi.js og leikskjárinn af skrefadferd.js -->
+  <section id="upphaf"></section>
+  <section id="leikur" class="hidden"></section>
+  <section id="lok" class="hidden"></section>
+</main>
+
+<script src="myndir.js"></script>
+<script src="myndbond.js"></script>
+<script src="leikjarammi.js"></script>
+<script src="skrefadferd.js"></script>
+<script>
+(function(){
+  "use strict";
+  function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+  function velja(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+  function sfd(a, b){ while(b){ var t = b; b = a % b; a = t; } return a; }
+  function msm(a, b){ return a / sfd(a, b) * b; }
+  function B(t, n){ return "{" + t + "/" + n + "}"; }
+  /* Bil í þúsundum eins og annars staðar á síðunni: 1 500 */
+  function T(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  /* Fullstytt brot t/n með nefnara á bilinu [n1, n2] og 0 < t < n */
+  function fullstytt(n1, n2){ for(;;){ var n = rnd(n1, n2), t = rnd(1, n - 1); if(sfd(t, n) === 1) return [t, n]; } }
+
+  /* ---------- Stytting: „Er hægt að stytta?“ → finna tölu → deila → aftur þar til brotið er fullstytt ---------- */
+  function styttKedja(t, n, d, heilt){
+    var g = sfd(t, n), lokTexti = function(a, b){ return (heilt ? heilt : "") + B(a, b); };
+    var spurt = {spurn:"Er hægt að stytta " + B(t, n) + (d.styttFyrr ? " meira" : "") + "?", reitir:[{teg:"val", svor:["Já","Nei"]}], svar:[g > 1 ? 0 : 1],
+      ab:"Gengur einhver tala nema 1 upp í bæði " + t + " og " + n + "? Prófaðu 2, 3 og 5."};
+    if(g === 1){
+      spurt.lok = true; spurt.lina = lokTexti(t, n);
+      if(!d.svarTexti) d.svarTexti = lokTexti(t, n);
+      return [spurt];
+    }
+    spurt.naest = function(){
+      d.styttFyrr = true;
+      return [{spurn:"Finndu tölu sem gengur upp í bæði " + t + " og " + n + ".", reitir:[{teg:"tala"}], svar:[g],
+        athuga:function(v){ var c = v[0]; return c > 1 && c % 1 === 0 && t % c === 0 && n % c === 0; },
+        ab:"Prófaðu 2, 3, 4, 5 … Talan þarf að ganga upp í bæði teljarann og nefnarann.",
+        naest:function(v){
+          var c = v[0], t2 = t / c, n2 = n / c;
+          return [{spurn:"Deildu í teljarann og nefnarann með " + c + ".", reitir:[{teg:"brot"}], svar:[t2, n2],
+            ab:"Reiknaðu " + t + " : " + c + " og " + n + " : " + c + ".",
+            lina:B(t, n) + " = " + B(t + " : " + c, n + " : " + c) + " = " + B(t2, n2)}].concat(styttKedja(t2, n2, d, heilt));
+        }}];
+    };
+    return [spurt];
+  }
+
+  /* ---------- Efnin ---------- */
+  var EFNI = [
+    { id:"stytting", heiti:"Stytting", lysing:"Styttu brot eins mikið og hægt er.",
+      reglur:["Við styttum brot með því að deila í teljara og nefnara með sömu tölu.","Finndu tölu sem gengur upp í bæði teljarann og nefnarann.","Brotið er fullstytt þegar engin tala nema 1 gengur upp í bæði teljarann og nefnarann."],
+      daemi:{teg:"stytting", t:24, n:36},
+      buatil:[2, 4, 6, 12].map(function(gg, i){ return function(){
+        var g = i === 0 ? velja([2, 3, 5]) : i === 1 ? velja([4, 6]) : i === 2 ? velja([6, 8, 9, 10]) : velja([12, 15, 20, 25]);
+        var f = fullstytt(i < 2 ? 3 : 4, i < 2 ? 9 : 12);
+        return {teg:"stytting", t:f[0] * g, n:f[1] * g};
+      }; }) },
+
+    { id:"samnefnd", heiti:"Samnefnd brot", lysing:"Samlagning og frádráttur brota sem hafa sama nefnara.",
+      reglur:["Þegar brotin hafa sama nefnara má leggja saman teljarana eða draga annan frá hinum.","Nefnarinn breytist ekki.","Styttu svarið ef hægt er."],
+      daemi:{teg:"samnefnd", n:15, tt:[13, 10], ops:["−"]},
+      buatil:[
+        function(){ for(;;){ var n = rnd(5, 12), a = rnd(1, n - 2), b = rnd(1, n - 1 - a); if(sfd(a + b, n) === 1) return {teg:"samnefnd", n:n, tt:[a, b], ops:["+"]}; } },
+        function(){ for(;;){ var n = rnd(7, 15), a = rnd(3, n - 1), b = rnd(1, a - 1); if(sfd(a - b, n) === 1) return {teg:"samnefnd", n:n, tt:[a, b], ops:["−"]}; } },
+        function(){ for(;;){ var n = velja([8, 10, 12, 15, 18, 20]), a = rnd(1, n - 2), b = rnd(1, n - 1 - a); if(sfd(a + b, n) > 1) return {teg:"samnefnd", n:n, tt:[a, b], ops:["+"]}; } },
+        function(){ for(;;){ var n = velja([12, 15, 18, 20, 24, 25]), a = rnd(2, n - 2), b = rnd(1, n - 1 - a), c = rnd(1, a + b - 1); if(c !== b && c !== a && sfd(a + b - c, n) > 1) return {teg:"samnefnd", n:n, tt:[a, b, c], ops:["+", "−"]}; } }
+      ] },
+
+    { id:"osamnefnd", heiti:"Ósamnefnd brot", lysing:"Brotin eru lengd þannig að þau verði samnefnd.",
+      reglur:["Finndu samnefnara, tölu sem allir nefnararnir ganga upp í.","Lengdu brotin þannig að þau verði samnefnd.","Reiknaðu svo með teljurunum og styttu svarið ef hægt er."],
+      daemi:{teg:"osamnefnd", br:[[3, 4], [2, 5], [7, 10]], ops:["+", "−"]},
+      buatil:[
+        function(){ for(;;){ var n1 = velja([2, 3, 4, 5, 6]), n2 = n1 * velja([2, 3]), a = fullstyttMed(n1), b = fullstyttMed(n2); if(a * n2 / n1 + b < n2) return {teg:"osamnefnd", br:[[a, n1], [b, n2]], ops:["+"]}; } },
+        function(){ for(;;){ var p = velja([[6, 4], [4, 6], [6, 8], [10, 4], [6, 9], [12, 8]]), a = fullstyttMed(p[0]), b = fullstyttMed(p[1]); if(a / p[0] > b / p[1]) return {teg:"osamnefnd", br:[[a, p[0]], [b, p[1]]], ops:["−"]}; } },
+        function(){ for(;;){ var p = velja([[3, 4], [4, 5], [2, 5], [3, 5], [5, 6], [3, 7]]), a = fullstyttMed(p[0]), b = fullstyttMed(p[1]); if(a / p[0] + b / p[1] < 1) return {teg:"osamnefnd", br:[[a, p[0]], [b, p[1]]], ops:["+"]}; } },
+        function(){ for(;;){ var p = velja([[4, 5, 10], [2, 3, 6], [3, 4, 12], [2, 5, 10], [4, 8, 2]]), a = fullstyttMed(p[0]), b = fullstyttMed(p[1]), c = fullstyttMed(p[2]), m = msm(msm(p[0], p[1]), p[2]);
+          var r = a * m / p[0] + b * m / p[1] - c * m / p[2]; if(r > 0 && r < m) return {teg:"osamnefnd", br:[[a, p[0]], [b, p[1]], [c, p[2]]], ops:["+", "−"]}; } }
+      ] },
+
+    { id:"heiltala-sinnum-brot", heiti:"Heil tala sinnum brot", lysing:"Teljarinn er margfaldaður en nefnarinn breytist ekki.",
+      reglur:["Margfaldaðu teljarann með heilu tölunni. Nefnarinn breytist ekki.","Ef teljarinn verður stærri en nefnarinn má skrifa svarið sem heila tölu og brot.","Styttu svarið ef hægt er."],
+      daemi:{teg:"heilsinnum", k:4, t:2, n:5},
+      buatil:[
+        function(){ for(;;){ var n = rnd(5, 9), t = 1, k = rnd(2, n - 1); if(sfd(k, n) === 1) return {teg:"heilsinnum", k:k, t:t, n:n}; } },
+        function(){ for(;;){ var n = velja([8, 10, 12, 15]), t = velja([2, 3]), k = rnd(2, 4); if(k * t < n && sfd(k * t, n) > 1) return {teg:"heilsinnum", k:k, t:t, n:n}; } },
+        function(){ for(;;){ var n = velja([3, 5, 7]), t = rnd(1, n - 1), k = rnd(2, 5); if(k * t > n && (k * t) % n !== 0) return {teg:"heilsinnum", k:k, t:t, n:n}; } },
+        function(){ for(;;){ var n = velja([4, 6, 8, 9, 10]), t = rnd(1, n - 1), k = rnd(3, 6); if(sfd(t, n) === 1 && k * t > n && (k * t) % n !== 0 && sfd((k * t) % n, n) > 1) return {teg:"heilsinnum", k:k, t:t, n:n}; } }
+      ] },
+
+    { id:"brot-af-tolu", heiti:"Brot af tölu", lysing:"Finndu fyrst einn hluta og svo fleiri.",
+      reglur:["{1/6} af 42 er það sama og 42 deilt með 6.","Finndu fyrst {1/3} af tölunni. {2/3} af henni er tvöfalt meira.","{2/3} af 600 er það sama og {2/3} · 600."],
+      daemi:{teg:"aftolu", t:2, n:3, N:600},
+      buatil:[
+        function(){ var n = rnd(3, 9); return {teg:"aftolu", t:1, n:n, N:n * rnd(3, 12)}; },
+        function(){ var n = velja([3, 4, 5]), t = n === 4 ? 3 : rnd(2, n - 1); return {teg:"aftolu", t:t, n:n, N:n * rnd(4, 12)}; },
+        function(){ var n = velja([3, 4, 5]), t = n === 4 ? 3 : rnd(2, n - 1), N = n * 100 * rnd(1, 3), nafn = velja([["Dagur", "hann"], ["Sigga", "hún"], ["Kári", "hann"], ["Embla", "hún"]]);
+          return {teg:"aftolu", t:t, n:n, N:N, eining:"kr.", texti:nafn[0] + " á " + T(N) + " krónur og notar " + B(t, n) + " af peningunum. Hve margar krónur notar " + nafn[1] + "?"}; },
+        function(){ var n = velja([6, 8, 10]), t = fullstyttMed(n); return {teg:"aftolu", t:t, n:n, N:n * rnd(6, 15)}; }
+      ] },
+
+    { id:"brot-sinnum-brot", heiti:"Brot sinnum brot", lysing:"Teljari margfaldaður með teljara og nefnari með nefnara.",
+      reglur:["Við margföldum teljara með teljara og nefnara með nefnara.","{1/3} af {2/5} er það sama og {1/3} · {2/5}.","Styttu svarið ef hægt er."],
+      daemi:{teg:"brotbrot", a:[3, 4], b:[2, 7]},
+      buatil:[
+        function(){ var n1 = velja([2, 3, 4]), n2 = velja([3, 4, 5]); return {teg:"brotbrot", a:[1, n1], b:[fullstyttMed(n2), n2], af:true}; },
+        function(){ for(;;){ var a = fullstytt(3, 6), b = fullstytt(3, 7); if(a[0] * b[0] > 1 && sfd(a[0] * b[0], a[1] * b[1]) === 1) return {teg:"brotbrot", a:a, b:b}; } },
+        function(){ for(;;){ var a = fullstytt(3, 6), b = fullstytt(3, 8); var g = sfd(a[0] * b[0], a[1] * b[1]); if(g > 1 && g < 6) return {teg:"brotbrot", a:a, b:b}; } },
+        function(){ for(;;){ var a = fullstytt(4, 9), b = fullstytt(4, 9); if(sfd(a[0] * b[0], a[1] * b[1]) >= 4) return {teg:"brotbrot", a:a, b:b}; } }
+      ] },
+
+    { id:"deiling", heiti:"Deiling með heilli tölu", lysing:"Að deila með 8 er það sama og að finna áttunda hluta.",
+      reglur:["Ef heila talan gengur upp í teljarann má deila í teljarann. Nefnarinn breytist ekki.","Ef hún gengur ekki upp í teljarann er fundinn hluti af brotinu, t.d. {4/5} : 8 = {1/8} · {4/5}.","Styttu svarið ef hægt er."],
+      daemi:{teg:"deiling", t:4, n:5, k:8},
+      buatil:[
+        function(){ for(;;){ var n = rnd(5, 11), k = velja([2, 3]), t = k * rnd(1, 3); if(t < n && sfd(t / k, n) === 1) return {teg:"deiling", t:t, n:n, k:k}; } },
+        function(){ return {teg:"deiling", t:1, n:velja([2, 3, 4]), k:velja([2, 3, 4])}; },
+        function(){ for(;;){ var n = velja([6, 8, 10, 12]), k = velja([2, 3]), t = k * rnd(1, 4); if(t < n && sfd(t / k, n) > 1) return {teg:"deiling", t:t, n:n, k:k}; } },
+        function(){ for(;;){ var n = velja([3, 5, 7]), t = rnd(2, n - 1), k = velja([4, 6, 8]); if(t % k !== 0 && sfd(t, k * n) > 1) return {teg:"deiling", t:t, n:n, k:k}; } }
+      ] }
+  ];
+  function fullstyttMed(n){ for(;;){ var t = rnd(1, n - 1); if(sfd(t, n) === 1) return t; } }
+
+  /* Fyrirmæli um teljarana eftir reikniaðgerðum dæmisins */
+  function teljarar(ops){
+    if(ops.length > 1) return "Reiknaðu með teljurunum frá vinstri til hægri.";
+    return ops[0] === "+" ? "Leggðu saman teljarana." : "Dragðu seinni teljarann frá þeim fyrri.";
+  }
+
+  /* ---------- Skrefin í hverju dæmi ---------- */
+  function skrefin(d){
+    d.styttFyrr = false; d.svarTexti = "";
+    var s = [];
+    if(d.teg === "stytting"){
+      return styttKedja(d.t, d.n, d);
+    }
+    if(d.teg === "samnefnd"){
+      var r = d.tt[0], utr = String(d.tt[0]);
+      d.ops.forEach(function(op, i){ r = op === "+" ? r + d.tt[i + 1] : r - d.tt[i + 1]; utr += " " + op + " " + d.tt[i + 1]; });
+      s.push({spurn:"Brotin hafa sama nefnara. " + teljarar(d.ops) + " Nefnarinn breytist ekki.", reitir:[{teg:"brot"}], svar:[r, d.n],
+        ab:"Reiknaðu " + utr + ". Nefnarinn er áfram " + d.n + ".", lina:haus(d) + " = " + B(utr, d.n) + " = " + B(r, d.n)});
+      return s.concat(styttKedja(r, d.n, d));
+    }
+    if(d.teg === "osamnefnd"){
+      var nefn = d.br.map(function(b){ return b[1]; }), m = nefn.reduce(msm), allir = nefn.length > 2 ? nefn.slice(0, -1).join(", ") + " og " + nefn[nefn.length - 1] : nefn.join(" og ");
+      s.push({spurn:"Finndu samnefnara, tölu sem nefnararnir " + allir + " ganga " + (nefn.length > 2 ? "allir" : "báðir") + " upp í.", reitir:[{teg:"tala"}], svar:[m],
+        athuga:function(v){ var S = v[0]; return S > 0 && S % 1 === 0 && S <= 240 && nefn.every(function(x){ return S % x === 0; }); },
+        ab:"Prófaðu stærsta nefnarann, " + Math.max.apply(null, nefn) + ". " + (nefn.length > 2 ? "Ganga hinir nefnararnir" : "Gengur hinn nefnarinn") + " upp í hann? Ef ekki, prófaðu tvöfalda eða þrefalda þá tölu.",
+        lina:"Samnefnarinn er " + m + ".",
+        naest:function(v){
+          var S = v[0], ny = [], ut = [];
+          this.lina = "Samnefnarinn er " + S + ".";
+          d.br.forEach(function(b){
+            var k = S / b[1], t2 = b[0] * k;
+            ny.push(t2);
+            if(k > 1) ut.push({spurn:"Lengdu " + B(b[0], b[1]) + " þannig að nefnarinn verði " + S + ".", reitir:[{teg:"brot"}], svar:[t2, S],
+              ab:b[1] + " · " + k + " = " + S + ". Margfaldaðu teljarann líka með " + k + ".",
+              lina:B(b[0], b[1]) + " = " + B(b[0] + " · " + k, b[1] + " · " + k) + " = " + B(t2, S)});
+          });
+          var r = ny[0], utr = String(ny[0]), lin = B(ny[0], S);
+          d.ops.forEach(function(op, i){ r = op === "+" ? r + ny[i + 1] : r - ny[i + 1]; utr += " " + op + " " + ny[i + 1]; lin += " " + op + " " + B(ny[i + 1], S); });
+          ut.push({spurn:"Nú hafa brotin sama nefnara. " + teljarar(d.ops), reitir:[{teg:"brot"}], svar:[r, S],
+            ab:"Reiknaðu " + utr + ". Nefnarinn er " + S + ".", lina:lin + " = " + B(utr, S) + " = " + B(r, S)});
+          return ut.concat(styttKedja(r, S, d));
+        }});
+      return s;
+    }
+    if(d.teg === "heilsinnum"){
+      var p = d.k * d.t;
+      s.push({spurn:"Margfaldaðu teljarann með " + d.k + ". Nefnarinn breytist ekki.", reitir:[{teg:"brot"}], svar:[p, d.n],
+        ab:"Reiknaðu " + d.k + " · " + d.t + ". Nefnarinn er áfram " + d.n + ".", lina:haus(d) + " = " + B(d.k + " · " + d.t, d.n) + " = " + B(p, d.n)});
+      if(p < d.n) return s.concat(styttKedja(p, d.n, d));
+      var q = Math.floor(p / d.n), r = p % d.n;
+      s.push({spurn:"Skrifaðu " + B(p, d.n) + " sem heila tölu og brot.", reitir:[{teg:"heilbrot"}], svar:[q, r, d.n],
+        ab:B(d.n, d.n) + " = 1. Hve oft kemst " + d.n + " í " + p + " og hvað er afgangs?", lina:B(p, d.n) + " = " + q + B(r, d.n)});
+      return s.concat(styttKedja(r, d.n, d, q));
+    }
+    if(d.teg === "aftolu"){
+      var e = d.N / d.n;
+      s.push({spurn:"Hvað er " + B(1, d.n) + " af " + T(d.N) + "? Deildu " + T(d.N) + " með " + d.n + ".", reitir:[{teg:"tala", eining:d.eining}], svar:[e],
+        ab:"Reiknaðu " + T(d.N) + " : " + d.n + ".", lina:B(1, d.n) + " af " + T(d.N) + " er " + T(d.N) + " : " + d.n + " = " + T(e), lok:d.t === 1});
+      if(d.t > 1) s.push({spurn:"Nú veistu að " + B(1, d.n) + " af " + T(d.N) + " er " + T(e) + ". Hvað er þá " + B(d.t, d.n) + " af " + T(d.N) + "?", reitir:[{teg:"tala", eining:d.eining}], svar:[d.t * e],
+        ab:"Hlutarnir eru " + d.t + " og hver þeirra er " + T(e) + ". Reiknaðu " + d.t + " · " + T(e) + ".", lina:B(d.t, d.n) + " af " + T(d.N) + " er " + d.t + " · " + T(e) + " = " + T(d.t * e), lok:true});
+      d.svarTexti = T(d.t * e) + (d.eining ? " " + d.eining : "");
+      return s;
+    }
+    if(d.teg === "brotbrot"){
+      var tt = d.a[0] * d.b[0], nn = d.a[1] * d.b[1];
+      s.push({spurn:"Margfaldaðu teljara með teljara og nefnara með nefnara.", reitir:[{teg:"brot"}], svar:[tt, nn],
+        ab:"Teljarinn er " + d.a[0] + " · " + d.b[0] + " og nefnarinn er " + d.a[1] + " · " + d.b[1] + ".",
+        lina:B(d.a[0], d.a[1]) + " · " + B(d.b[0], d.b[1]) + " = " + B(d.a[0] + " · " + d.b[0], d.a[1] + " · " + d.b[1]) + " = " + B(tt, nn)});
+      return s.concat(styttKedja(tt, nn, d));
+    }
+    if(d.teg === "deiling"){
+      if(d.t % d.k === 0){
+        var t2 = d.t / d.k;
+        s.push({spurn:"Talan " + d.k + " gengur upp í teljarann, " + d.t + ". Deildu í teljarann með " + d.k + ". Nefnarinn breytist ekki.", reitir:[{teg:"brot"}], svar:[t2, d.n],
+          ab:"Reiknaðu " + d.t + " : " + d.k + ". Nefnarinn er áfram " + d.n + ".", lina:haus(d) + " = " + B(d.t + " : " + d.k, d.n) + " = " + B(t2, d.n)});
+        return s.concat(styttKedja(t2, d.n, d));
+      }
+      var n2 = d.k * d.n;
+      s.push({spurn:"Að deila með " + d.k + " er það sama og að finna " + B(1, d.k) + " af brotinu. Reiknaðu " + B(1, d.k) + " · " + B(d.t, d.n) + ".", reitir:[{teg:"brot"}], svar:[d.t, n2],
+        ab:"Teljarinn er 1 · " + d.t + " og nefnarinn er " + d.k + " · " + d.n + ".",
+        lina:haus(d) + " = " + B(1, d.k) + " · " + B(d.t, d.n) + " = " + B(d.t, n2)});
+      return s.concat(styttKedja(d.t, n2, d));
+    }
+    return s;
+  }
+
+  function haus(d){
+    if(d.teg === "stytting") return "Styttu " + B(d.t, d.n) + " eins mikið og hægt er.";
+    if(d.teg === "samnefnd"){ var h = B(d.tt[0], d.n); d.ops.forEach(function(op, i){ h += " " + op + " " + B(d.tt[i + 1], d.n); }); return h; }
+    if(d.teg === "osamnefnd"){ var g = B(d.br[0][0], d.br[0][1]); d.ops.forEach(function(op, i){ g += " " + op + " " + B(d.br[i + 1][0], d.br[i + 1][1]); }); return g; }
+    if(d.teg === "heilsinnum") return d.k + " · " + B(d.t, d.n);
+    if(d.teg === "aftolu") return "Hvað er " + B(d.t, d.n) + " af " + T(d.N) + "?";
+    if(d.teg === "brotbrot") return d.af ? "Hve mikið er " + B(d.a[0], d.a[1]) + " af " + B(d.b[0], d.b[1]) + "?" : B(d.a[0], d.a[1]) + " · " + B(d.b[0], d.b[1]);
+    if(d.teg === "deiling") return B(d.t, d.n) + " : " + d.k;
+    return "";
+  }
+
+  function mynd(d, k){
+    if(d.teg === "aftolu"){
+      var e = d.N / d.n, innan = [];
+      for(var i = 0; i < d.n; i++) innan.push(k >= 1 ? T(e) : "");
+      return {teg:"strimill", n:d.n, litad:d.t, lit:"gra", innan:innan, ofan:[{vid:0, t:"0"}, {vid:d.n, t:T(d.N)}], sviga:[{fra:0, til:d.t, t:B(d.t, d.n), nidri:true}], breidd:Math.min(420, 70 * d.n + 52)};
+    }
+    if(d.teg === "brotbrot" && d.a[1] <= 5 && d.b[1] <= 8) return {teg:"brotsinnumbrot", a:d.a, b:d.b, stig:k >= 1 ? 2 : 1};
+    if(d.teg === "heilsinnum" && d.n <= 7 && d.k * d.t <= 2 * d.n) return {teg:"brotalina", nefnari:d.n, til:Math.ceil(d.k * d.t / d.n), hopp:d.k, skref:d.t, breidd:Math.min(460, 60 * d.n * Math.ceil(d.k * d.t / d.n) + 60)};
+    return null;
+  }
+
+  SKREF({
+    titill:"Reikningur með almennum brotum",
+    inngangur:"Reiknaðu með almennum brotum skref fyrir skref eins og í sýnidæmum bókarinnar. Útreikningurinn birtist línu fyrir línu og í lokin er svarið stytt ef hægt er.",
+    skrefHeiti:["Finna samnefnara eða margfalda", "Reikna", "Stytta svarið"],
+    efni:EFNI, skrefin:skrefin, haus:haus, mynd:mynd,
+    samhengi:function(d){ return d.texti || ""; },
+    sjalfgefid:2,
+    tengill:function(e){
+      var v = {"stytting":["jafngild","Jafngild brot – lenging og stytting"], "samnefnd":["brotsamlagning","Samlagning og frádráttur með almennum brotum"], "osamnefnd":["brotsamlagning","Samlagning og frádráttur með almennum brotum"],
+               "heiltala-sinnum-brot":["brotogheiltala","Margföldun almennra brota með heilli tölu"], "brot-af-tolu":["brotogheiltala","Margföldun almennra brota með heilli tölu"],
+               "brot-sinnum-brot":["brotsinnumbrot","Margföldun tveggja almennra brota"], "deiling":["brotdeiling","Deiling almennra brota með heilli tölu"]}[e.id];
+      return {texti:"Skoðaðu veggspjaldið „" + v[1] + "“", slod:"veggspjald.html?v=" + v[0]};
+    },
+    forsidutengill:{texti:"Veggspjöld um almenn brot", slod:"veggspjald.html"}
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Svigar í reikningi</title>
+<link rel="stylesheet" href="../sameiginlegt.css">
+<link rel="stylesheet" href="leikjarammi.css">
+</head>
+<body class="fag-staerdfraedi">
+<script src="../efni.js"></script>
+<script src="kaflar.js"></script>
+<main class="wrap">
+  <a class="heim" href="../index.html">← Forsíða</a>
+  <!-- Upphafsskjár og lokaskjár eru teiknaðir af leikjarammi.js og leikskjárinn af skrefadferd.js -->
+  <section id="upphaf"></section>
+  <section id="leikur" class="hidden"></section>
+  <section id="lok" class="hidden"></section>
+</main>
+
+<script src="myndir.js"></script>
+<script src="myndbond.js"></script>
+<script src="leikjarammi.js"></script>
+<script src="skrefadferd.js"></script>
+<script>
+(function(){
+  "use strict";
+  function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+  function velja(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+  /* Tala með bili í þúsundum og réttu mínusmerki */
+  function T(x){ return (x < 0 ? "−" : "") + String(Math.abs(x)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function stokka(a){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = rnd(0, i), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  /* „21 nemendur“ er rangt mál. Tölur sem enda á 1 (nema 11) eru ekki notaðar með nafnorði í fleirtölu. */
+  function fleirtala(n){ return !(n % 10 === 1 && n % 100 !== 11); }
+  function rndF(a, b){ var n; do { n = rnd(a, b); } while(!fleirtala(n)); return n; }
+  var FJOLDI = {2:"Tvö", 3:"Þrjú", 4:"Fjögur", 5:"Fimm", 6:"Sex"};
+  var NOFN = [["Hekla", "hún"], ["Bjarki", "hann"], ["Embla", "hún"], ["Kári", "hann"], ["Rakel", "hún"], ["Jökull", "hann"]];
+  function Hun(n){ return n[1].charAt(0).toUpperCase() + n[1].slice(1); }
+
+  /* Dæmi með einum sviga. u = [tala, merki, tala, merki, tala] og svigi = "v" (vinstra megin) eða "h" (hægra megin).
+     rangt: önnur dæmi sem nemandinn velur á milli */
+  function reikna(a, m, b){ return m === "+" ? a + b : m === "−" ? a - b : m === "·" ? a * b : a / b; }
+  function uttrykk(u, svigi){
+    var t = u.map(function(x){ return typeof x === "number" ? T(x) : x; });
+    if(svigi === "v") return "(" + t[0] + " " + t[1] + " " + t[2] + ") " + t[3] + " " + t[4];
+    if(svigi === "h") return t[0] + " " + t[1] + " (" + t[2] + " " + t[3] + " " + t[4] + ")";
+    return t.join(" ");
+  }
+  function daemi(texti, u, svigi, rangt, eining){
+    var rett = uttrykk(u, svigi);
+    return {texti:texti, u:u, svigi:svigi, eining:eining || "", rett:rett, svor:stokka([rett].concat(rangt))};
+  }
+  function setja(u, svigi){
+    var annar = svigi === "h" ? "v" : "h", d = daemi("", u, svigi, [uttrykk(u, annar)]);
+    d.setja = true;
+    return d;
+  }
+
+  var EFNI = [
+    { id:"samlagning-og-fradrattur", heiti:"Samlagning og frádráttur", lysing:"Hvað á eftir af peningunum? Settu það sem er dregið frá í sviga.",
+      reglur:["Finndu hvað á að reikna saman fyrst og settu það í sviga.","Reiknaðu fyrst út úr sviganum.","Ljúktu svo við dæmið."],
+      daemi:daemi("Hekla á 900 kr. Hún verslar fyrir 560 kr. og fær 180 kr. í skilagjald fyrir flöskur. Hve mikið á hún eftir?", [900, "−", 560, "−", 180], "h", ["900 − (560 + 180)", "900 − 560 − 180"], "kr."),
+      buatil:[
+        function(){ var n = velja(NOFN), b = 10 * rnd(15, 30), c = 10 * rnd(5, 14), a = 500 + 100 * rnd(0, 3);
+          return daemi(n[0] + " á " + T(a) + " kr. " + Hun(n) + " kaupir stílabók á " + b + " kr. og blýant á " + c + " kr. Hve mikið á " + n[1] + " eftir?", [a, "−", b, "+", c], "h", [uttrykk([a, "−", b, "+", c], "v"), uttrykk([a, "+", b, "+", c], "h")], "kr."); },
+        function(){ var n = velja(NOFN), b = 10 * rnd(40, 80), c = 10 * rnd(10, 30), a = 1000 + 100 * rnd(0, 5);
+          return daemi(n[0] + " á " + T(a) + " kr. " + Hun(n) + " verslar fyrir " + b + " kr. og fær " + c + " kr. í skilagjald fyrir flöskur. Hve mikið á " + n[1] + " eftir?", [a, "−", b, "−", c], "h", [uttrykk([a, "−", b, "+", c], "h"), uttrykk([a, "−", b, "−", c])], "kr."); },
+        function(){ var n = velja(NOFN), a = 10 * rnd(24, 38), b, c; do { b = rndF(31, 59); c = rndF(35, 68); } while(!fleirtala(a - b - c));
+          return daemi("Bók er " + a + " blaðsíður. " + n[0] + " les " + b + " blaðsíður á mánudegi og " + c + " blaðsíður á þriðjudegi. Hve margar blaðsíður á " + n[1] + " eftir?", [a, "−", b, "+", c], "h", [uttrykk([a, "−", b, "+", c], "v"), uttrykk([a, "−", b, "−", c], "h")], "blaðsíður"); },
+        function(){ var n = velja(NOFN), b = 100 * rnd(35, 60), c = 100 * rnd(8, 15), a = 1000 * rnd(6, 9);
+          return daemi(n[0] + " á " + T(a) + " kr. " + Hun(n) + " kaupir peysu sem kostar " + T(b) + " kr. og fær " + T(c) + " kr. í afslátt. Hve mikið á " + n[1] + " eftir?", [a, "−", b, "−", c], "h", [uttrykk([a, "−", b, "+", c], "h"), uttrykk([a, "−", b, "−", c])], "kr."); }
+      ] },
+
+    { id:"margfoldun", heiti:"Margföldun", lysing:"Hvað borgar hvert barn? Settu það í sviga og margfaldaðu.",
+      reglur:["Finndu fyrst hvað á við um einn, t.d. hvað hvert barn borgar. Settu það í sviga.","Margfaldaðu svo svigann með fjöldanum."],
+      daemi:daemi("Fjögur börn fara í sund. Hvert barn borgar 250 kr. í sund og 350 kr. í strætó. Hvað borga þau samtals?", [4, "·", 250, "+", 350], "h", ["4 · 250 + 350", "4 + (250 + 350)"], "kr."),
+      buatil:[
+        function(){ var n = rnd(3, 6), a = 50 * rnd(4, 7), b = 50 * rnd(3, 8);
+          return daemi(FJOLDI[n] + " börn fara í sund. Hvert barn borgar " + a + " kr. í sund og " + b + " kr. í strætó. Hvað borga þau samtals?", [n, "·", a, "+", b], "h", [uttrykk([n, "·", a, "+", b]), uttrykk([n, "+", a, "+", b], "h")], "kr."); },
+        function(){ var n, a, b; do { n = rnd(3, 6); a = rnd(9, 14); b = rnd(8, 13); } while(!fleirtala(n * (a + b)));
+          return daemi("Í skóla nokkrum eru " + ["", "", "", "þrjár", "fjórar", "fimm", "sex"][n] + " jafn stórar bekkjardeildir. Í hverri þeirra eru " + a + " stelpur og " + b + " strákar. Hve margir eru nemendurnir?", [n, "·", a, "+", b], "h", [uttrykk([n, "·", a, "+", b]), uttrykk([a, "·", n, "+", b], "h")], "nemendur"); },
+        function(){ var n = velja(NOFN), h = rnd(2, 4), a = rnd(9, 14), b = rnd(4, 8);
+          return daemi(n[0] + " ætlar að mála tvo veggi. Annar er " + a + " m á breidd og hinn " + b + " m. Báðir veggirnir eru " + h + " m á hæð. Hvert er flatarmál veggjanna samtals?", [h, "·", a, "+", b], "h", [uttrykk([h, "·", a, "+", b]), uttrykk([h, "·", a, "−", b], "h")], "m²"); },
+        function(){ var n = rnd(3, 6), a = 100 * rnd(15, 25), b = 100 * rnd(2, 6);
+          return daemi(FJOLDI[n] + " börn kaupa hvert sinn leikhúsmiða. Miðinn kostar " + T(a) + " kr. en hvert barn fær " + b + " kr. í afslátt. Hvað borga þau samtals?", [n, "·", a, "−", b], "h", [uttrykk([n, "·", a, "−", b]), uttrykk([n, "·", a, "+", b], "h")], "kr."); }
+      ] },
+
+    { id:"deiling", heiti:"Deiling", lysing:"Reiknaðu fyrst hve miklu á að skipta eða með hvaða tölu á að deila.",
+      reglur:["Finndu fyrst hve miklu á að skipta eða með hvaða tölu á að deila. Settu það í sviga.","Reiknaðu fyrst út úr sviganum og deildu svo."],
+      daemi:daemi("Þrjú systkini fá 2 400 kr. frá ömmu og 900 kr. frá afa. Þau skipta peningunum jafnt á milli sín. Hve mikið fær hvert þeirra?", [2400, "+", 900, ":", 3], "v", ["2 400 + 900 : 3", "(2 400 − 900) : 3"], "kr."),
+      buatil:[
+        function(){ var n = rnd(2, 5), s = 100 * rnd(8, 14), alls = n * s, b = 100 * rnd(4, 7), a = alls - b;
+          return daemi(FJOLDI[n] + " systkini fá " + T(a) + " kr. frá ömmu og " + b + " kr. frá afa. Þau skipta peningunum jafnt á milli sín. Hve mikið fær hvert þeirra?", [a, "+", b, ":", n], "v", [uttrykk([a, "+", b, ":", n]), uttrykk([a, "−", b, ":", n], "v")], "kr."); },
+        function(){ var n, s, a, b; do { n = rnd(3, 6); s = rnd(9, 14); a = Math.floor(n * s / 2) + rnd(1, 3); b = n * s - a; } while(!fleirtala(a) || !fleirtala(b));
+          return daemi("Í árgangi nokkrum eru " + a + " stelpur og " + b + " strákar. Nemendunum er skipt í " + ["", "", "", "þrjá", "fjóra", "fimm", "sex"][n] + " jafn stóra hópa. Hve margir eru í hverjum hópi?", [a, "+", b, ":", n], "v", [uttrykk([a, "+", b, ":", n]), uttrykk([a, "+", b, "·", n], "v")], "nemendur"); },
+        function(){ var n = velja(NOFN), f = rnd(3, 5), s = 10 * rnd(6, 12), b = 10 * rnd(7, 15), a = f * s + b;
+          return daemi(n[0] + " á " + a + " kr. " + Hun(n) + " kaupir strokleður á " + b + " kr. og notar afganginn til að kaupa " + ["", "", "", "þrjá", "fjóra", "fimm"][f] + " blýanta. Hvað kostar hver blýantur?", [a, "−", b, ":", f], "v", [uttrykk([a, "−", b, ":", f]), uttrykk([a, "+", b, ":", f], "v")], "kr."); },
+        function(){ var n = velja(NOFN), b = 50 * rnd(7, 9), c = 50 * rnd(2, 4), f = rnd(3, 6), a = f * (b + c);
+          return daemi(n[0] + " á " + T(a) + " kr. Pylsa kostar " + b + " kr. og brauð " + c + " kr. Hve margar pylsur með brauði getur " + n[1] + " keypt?", [a, ":", b, "+", c], "h", [uttrykk([a, ":", b, "+", c], "v"), uttrykk([a, "−", b, "+", c], "h")], "pylsur"); }
+      ] },
+
+    { id:"settu-sviga", heiti:"Settu sviga", lysing:"Hvar á sviginn að vera þannig að svarið verði rétt?",
+      reglur:["Prófaðu að setja svigann á ólíka staði.","Reiknaðu fyrst út úr sviganum í hvert sinn og athugaðu hvort svarið passar."],
+      daemi:setja([75, "−", 40, "+", 20], "h"),
+      buatil:[
+        function(){ var b = 5 * rnd(4, 8), c = 5 * rnd(2, 5); return setja([b + c + 5 * rnd(2, 6), "−", b, "+", c], "h"); },
+        function(){ return setja([rnd(3, 8), "·", rnd(4, 9), "+", rnd(2, 6)], "h"); },
+        function(){ var b = rnd(4, 9); return setja([b * 3 + rnd(2, 8), "−", b, "·", rnd(2, 3)], "v"); },
+        function(){ var c = 5 * rnd(2, 5), b = c + 5 * rnd(3, 6); return setja([b + c + 5 * rnd(4, 9), "−", b, "−", c], "h"); }
+      ] }
+  ];
+
+  function skrefin(d){
+    var u = d.u, h = d.svigi === "h", s = [];
+    var inni = h ? [u[2], u[3], u[4]] : [u[0], u[1], u[2]], i = reikna(inni[0], inni[1], inni[2]);
+    var eftir = h ? T(u[0]) + " " + u[1] + " " + T(i) : T(i) + " " + u[3] + " " + T(u[4]);
+    var svar = h ? reikna(u[0], u[1], i) : reikna(i, u[3], u[4]);
+    var inniT = T(inni[0]) + " " + inni[1] + " " + T(inni[2]);
+    d.svarTexti = T(svar) + (d.eining ? " " + d.eining : "");
+    d.svar = svar;
+    s.push({spurn:d.setja ? "Hvar á sviginn að vera þannig að svarið verði " + T(svar) + "?" : "Hvaða talnadæmi passar við orðadæmið?",
+      reitir:[{teg:"val", svor:d.svor}], svar:[d.svor.indexOf(d.rett)],
+      ab:d.setja ? "Reiknaðu bæði dæmin. Byrjaðu á sviganum í hvoru þeirra." : "Hvað þarf að reikna saman fyrst? Það á að vera inni í sviganum.", lina:d.rett});
+    s.push({spurn:"Reiknaðu fyrst út úr sviganum. Hvað er " + inniT + "?", reitir:[{teg:"tala"}], svar:[i],
+      ab:"Reiknaðu aðeins það sem er inni í sviganum, " + inniT + ".", lina:"= " + eftir});
+    s.push({spurn:"Ljúktu við dæmið. Hvað er " + eftir + "?", reitir:[{teg:"tala", eining:d.eining}], svar:[svar],
+      ab:"Nú er aðeins ein reikniaðgerð eftir. Reiknaðu " + eftir + ".", lina:"= " + d.svarTexti, lok:true});
+    return s;
+  }
+  function haus(d){
+    if(d.setja) return "Settu sviga í dæmið þannig að svarið verði rétt.<br>" + uttrykk(d.u) + " = " + T(d.svar);
+    return d.texti;
+  }
+  function mynd(d, k, buid){
+    if(k < 1) return null;
+    var t = d.u.map(function(x){ return typeof x === "number" ? T(x) : x; }), h = d.svigi === "h";
+    if(h){ t[2] = "(" + t[2]; t[4] += ")"; } else { t[0] = "(" + t[0]; t[2] += ")"; }
+    return {teg:"bogar", lidir:t, bogar:h ? [[2, 4], [0, "b1"]] : [[0, 2], ["b1", 4]], merkt:buid ? 0 : k};
+  }
+
+  SKREF({
+    titill:"Svigar í reikningi",
+    inngangur:"Finndu talnadæmið sem passar við orðadæmið, reiknaðu fyrst út úr sviganum og ljúktu svo við dæmið.",
+    skrefHeiti:["Finna talnadæmið", "Reikna út úr sviganum", "Ljúka við dæmið"],
+    efni:EFNI, skrefin:skrefin, haus:haus, mynd:mynd,
+    sjalfgefid:2,
+    tengill:function(){ return {texti:"Skoðaðu veggspjaldið „Svigar í reikningi“", slod:"veggspjald.html?v=svigar"}; },
+    forsidutengill:{texti:"Veggspjald: Svigar í reikningi", slod:"veggspjald.html?v=svigar"}
+  });
+})();
+</script>
+</body>
+</html>

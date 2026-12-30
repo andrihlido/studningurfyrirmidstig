@@ -84,7 +84,9 @@ button{font-family:inherit;font-size:1rem;cursor:pointer;border:none;border-radi
 </style>
 </head>
 <body class="fag-staerdfraedi">
-<div class="wrap">
+<script src="../efni.js"></script>
+<script src="kaflar.js"></script>
+<main class="wrap">
   <a class="heim" href="../index.html">← Forsíða</a>
 
   <!-- Upphafsskjár (teiknaður af leikjarammi.js) -->
@@ -109,7 +111,7 @@ button{font-family:inherit;font-size:1rem;cursor:pointer;border:none;border-radi
     </div>
     <div class="vinnusvaedi">
       <div class="kort">
-        <p class="daemi-titill">Reiknaðu: <b id="daemiTexti"></b></p>
+        <p class="daemi-titill">Reiknaðu dæmið <b id="daemiTexti"></b></p>
         <div class="uppsetning-ramma" id="uppsetning"></div>
       </div>
       <div class="kort verkefni">
@@ -129,7 +131,7 @@ button{font-family:inherit;font-size:1rem;cursor:pointer;border:none;border-radi
 
   <!-- Lokaskjár (teiknaður af leikjarammi.js) -->
   <section id="lok" class="hidden"></section>
-</div>
+</main>
 
 
 <script src="myndbond.js"></script>
@@ -169,9 +171,9 @@ const EFNI = [
   { id: 'e1', hopur: 'Án kommu', heiti: 'Deilt með eins stafs tölu', daemi: '936 : 4',
     upp: { p: heil(936, 4), atridi: [
       'Fimm skref: <b>deila, margfalda, draga frá, færa niður</b> og <b>endurtaka</b> þar til allir tölustafirnir hafa verið notaðir.',
-      'Byrjaðu fremst. Ef talan sem deilt er með gengur ekki upp í fyrsta tölustafinn tekurðu næsta tölustaf með.',
+      'Byrjaðu fremst. Ef talan sem deilt er með kemst ekki í fyrsta tölustafinn tekurðu næsta tölustaf með.',
       'Svarið er skrifað ofan á strikið, beint fyrir ofan síðasta tölustafinn sem þú notaðir.',
-      'Ef talan sem deilt er með gengur ekki upp í töluna skrifarðu <b>0</b> í svarið og færir næsta tölustaf niður.'] },
+      'Ef talan sem deilt er með kemst ekki í töluna skrifarðu <b>0</b> í svarið og færir næsta tölustaf niður.'] },
     threp: [
       () => { const d = rand(2, 5), q = rand(21, 499), D = q * d; return milli(D, 100, 999) && fyrstiStafur(D) >= d && !hefur0(q) ? heil(D, d) : null; },
       () => { const d = rand(3, 9), q = rand(12, 99), D = q * d; return milli(D, 100, 999) && fyrstiStafur(D) < d && !hefur0(q) ? heil(D, d) : null; },
@@ -183,7 +185,7 @@ const EFNI = [
       'Sömu skref og áður: deila, margfalda, draga frá og færa niður.',
       'Þegar engir tölustafir eru eftir til að færa niður er talan neðst <b>afgangurinn</b>.',
       'Afgangurinn er alltaf minni en talan sem deilt er með.',
-      'Svarið er skrifað svona: 447 : 6 = 74 og 3 afgangs.'] },
+      'Svarið er 447 : 6 = 74 og 3 afgangs.'] },
     threp: [
       () => { const d = rand(2, 5), q = rand(21, 499), r = rand(1, d - 1), D = q * d + r; return milli(D, 100, 999) && fyrstiStafur(D) >= d && !hefur0(q) ? heil(D, d) : null; },
       () => { const d = rand(3, 9), q = rand(12, 99), r = rand(1, d - 1), D = q * d + r; return milli(D, 100, 999) && fyrstiStafur(D) < d && !hefur0(q) ? heil(D, d) : null; },
@@ -193,8 +195,8 @@ const EFNI = [
   { id: 't2', hopur: 'Án kommu', heiti: 'Deilt með tveggja stafa tölu', daemi: '5 496 : 12',
     upp: { p: heil(5496, 12), atridi: [
       'Sömu skref og áður: deila, margfalda, draga frá og færa niður.',
-      'Oft þarf að taka tvo eða þrjá tölustafi í byrjun. 12 gengur ekki upp í 5 en gengur upp í 54.',
-      'Prófaðu þig áfram: 4 · 12 = 48 og 5 · 12 = 60. 60 er meira en 54, svo 12 gengur 4 sinnum upp í 54.',
+      'Oft þarf að taka tvo eða þrjá tölustafi í byrjun. Talan 12 kemst ekki í 5 en hún kemst í 54.',
+      'Prófaðu þig áfram: 4 · 12 = 48 og 5 · 12 = 60. 60 er meira en 54, svo 12 kemst 4 sinnum í 54.',
       'Hnappurinn <b>Margföldunartafla</b> sýnir margfeldi tölunnar sem deilt er með.'] },
     threp: [
       () => { const d = rand(11, 19), q = rand(2, 9); return heil(q * d, d); },
@@ -204,10 +206,10 @@ const EFNI = [
     ] },
   { id: 't2a', hopur: 'Án kommu', heiti: 'Deilt með tveggja stafa tölu – með afgangi', daemi: '71 : 17', afgangur: true,
     upp: { p: heil(71, 17), afgangur: true, atridi: [
-      'Prófaðu þig áfram: 4 · 17 = 68 og 5 · 17 = 85. 85 er meira en 71, svo 17 gengur 4 sinnum upp í 71.',
+      'Prófaðu þig áfram: 4 · 17 = 68 og 5 · 17 = 85. 85 er meira en 71, svo 17 kemst 4 sinnum í 71.',
       'Þegar engir tölustafir eru eftir til að færa niður er talan neðst afgangurinn.',
       'Afgangurinn er alltaf minni en talan sem deilt er með. Hér er 3 minna en 17.',
-      'Svarið er skrifað svona: 71 : 17 = 4 og 3 afgangs.'] },
+      'Svarið er 71 : 17 = 4 og 3 afgangs.'] },
     threp: [
       () => { const d = rand(11, 19), q = rand(2, 9), r = rand(1, d - 1); return heil(q * d + r, d); },
       () => { const d = rand(11, 25), q = rand(11, 39), r = rand(1, d - 1), D = q * d + r; return milli(D, 100, 999) && !hefur0(q) ? heil(D, d) : null; },
@@ -287,8 +289,8 @@ function endir(S, s) {
 function smellaTolustaf(S, i) {
   if (S.fasi === 'byrja') {
     const e = fyrstaEnd(S), v = tala(S.digits.slice(0, i + 1));
-    if (i < e) return { ok: false, s: `${S.d} gengur ekki upp í ${v} því ${v} er minna en ${S.d}. Taktu fleiri tölustafi með.` };
-    if (i > e) return { ok: false, s: `Þú þarft ekki svona marga tölustafi. ${S.d} gengur nú þegar upp í ${tala(S.digits.slice(0, e + 1))}.` };
+    if (i < e) return { ok: false, s: `${S.d} kemst ekki í ${v} því að ${v} er minna en ${S.d}. Taktu fleiri tölustafi með.` };
+    if (i > e) return { ok: false, s: `Þú þarft ekki svona marga tölustafi. ${S.d} kemst nú þegar í ${tala(S.digits.slice(0, e + 1))}.` };
     S.idx = e; S.cur = v; S.fyrsti = e; S.fasi = 'deila';
     return { ok: true, s: `Rétt! Við byrjum á ${v}.` };
   }
@@ -334,16 +336,16 @@ function svara(S, ans) {
     if (ans === q) {
       S.q[S.idx] = q;
       if (q === 0) {
-        if (S.idx < sidasti(S)) { S.fasi = 'faera'; return { ok: true, s: `Rétt! ${S.d} gengur 0 sinnum upp í ${S.cur}. Þá færum við strax næsta tölustaf niður.` }; }
-        return endir(S, `Rétt! ${S.d} gengur 0 sinnum upp í ${S.cur}.`);
+        if (S.idx < sidasti(S)) { S.fasi = 'faera'; return { ok: true, s: `Rétt! ${S.d} kemst 0 sinnum í ${S.cur}. Þá færum við strax næsta tölustaf niður.` }; }
+        return endir(S, `Rétt! ${S.d} kemst 0 sinnum í ${S.cur}.`);
       }
       S.fasi = 'margfalda';
-      return { ok: true, s: `Rétt! ${S.d} gengur ${sinnum(q)} upp í ${S.cur}.` };
+      return { ok: true, s: `Rétt! ${S.d} kemst ${sinnum(q)} í ${S.cur}.` };
     }
     const m = ans * S.d;
     if (ans > q) return { ok: false, s: `${ans} · ${S.d} = ${thusund(m)}. Það er meira en ${S.cur}. Prófaðu lægri tölu.` };
     const eftir = S.cur - m;
-    return { ok: false, s: `${ans} · ${S.d} = ${m}. Þá ${ein(eftir) ? 'er' : 'eru'} ${eftir} eftir og ${S.d} gengur upp í ${eftir}. Prófaðu hærri tölu.` };
+    return { ok: false, s: `${ans} · ${S.d} = ${m}. Þá ${ein(eftir) ? 'er' : 'eru'} ${eftir} eftir og ${S.d} kemst aftur í ${eftir}. Prófaðu hærri tölu.` };
   }
   if (S.fasi === 'margfalda') {
     const q = S.q[S.idx], p = q * S.d;
@@ -510,8 +512,8 @@ function setjaEndurgjof(texti, teg) {
 function lysing(S) {
   const d = S.d;
   switch (S.fasi) {
-    case 'byrja': return `<p><b>Byrjun:</b> Hve marga tölustafi þarftu að taka fremst svo að ${d} gangi upp í töluna?</p><p>Smelltu á <b>síðasta</b> tölustafinn sem þú tekur með.</p>`;
-    case 'deila': return `<p><b>1. Deila:</b> Hve oft gengur ${d} upp í ${S.cur}?</p>`;
+    case 'byrja': return `<p><b>Byrjun:</b> Hve marga tölustafi þarftu að taka fremst svo að ${d} komist í töluna?</p><p>Smelltu á <b>síðasta</b> tölustafinn sem þú tekur með.</p>`;
+    case 'deila': return `<p><b>1. Deila:</b> Hve oft kemst ${d} í ${S.cur}?</p>`;
     case 'margfalda': return `<p><b>2. Margfalda:</b> ${S.q[S.idx]} · ${d} = ?</p>`;
     case 'draga': return `<p><b>3. Draga frá:</b> ${S.cur} − ${S.q[S.idx] * d} = ?</p>`;
     case 'faera': return `<p><b>4. Færa niður:</b> Smelltu á tölustafinn sem þú færir niður.</p>`;
@@ -528,7 +530,7 @@ function lysing(S) {
 function abendingTexti(S) {
   const d = S.d;
   switch (S.fasi) {
-    case 'byrja': return `Byrjaðu á fremsta tölustafnum, ${S.digits[0]}. Ef ${d} er stærri en ${S.digits[0]} gengur ${d} ekki upp í hann og þú tekur næsta tölustaf með.`;
+    case 'byrja': return `Byrjaðu á fremsta tölustafnum, ${S.digits[0]}. Ef ${d} er stærri en ${S.digits[0]} kemst ${d} ekki í hann og þú tekur næsta tölustaf með.`;
     case 'deila': return `Finndu tölu sem þú getur margfaldað með ${d} svo að útkoman verði eins nálægt ${S.cur} og hægt er, en ekki stærri.` + (d > 9 ? ' Margföldunartaflan getur hjálpað.' : '');
     case 'margfalda': return `Margfaldaðu töluna sem þú skrifaðir síðast í svarið (${S.q[S.idx]}) með ${d}.`;
     case 'draga': return `Dragðu neðri töluna frá þeirri efri: ${S.cur} − ${S.q[S.idx] * d}.`;

@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Æfingapróf: Almenn brot og prósent</title>
+<link rel="stylesheet" href="../sameiginlegt.css">
+<link rel="stylesheet" href="leikjarammi.css">
+<style>
+.wrap{max-width:900px}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--acc);border-radius:999px;transition:width .3s}
+.tag{align-self:flex-start;background:var(--acc-bg);color:var(--acc-dark);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700}
+.question{margin:0;font-size:26px;line-height:1.4}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{font:inherit;font-size:20px;text-align:left;min-height:60px;padding:12px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.opt.wrong{border-color:var(--rangt-line);background:var(--rangt-bg);color:var(--rangt);text-decoration:line-through}
+.opt.right{border-color:var(--ok);background:var(--ok-bg);color:#14532D;font-weight:700}
+.opt.faded{opacity:.5}
+.mark{font-weight:700;flex:none}
+.answer-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.reitir{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.reitir input{font-family:'Andika',sans-serif;font-size:26px;font-weight:700;width:150px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;color:var(--ink);min-height:56px;text-align:center}
+.reitir input.stutt{width:96px}
+.reitir input.right{border-color:var(--ok);background:var(--ok-bg)}
+.reitir input.wrong{border-color:var(--rangt-line);background:var(--rangt-bg)}
+.reitir .eining{font-size:24px;font-weight:700;color:var(--muted)}
+.reitir .milli{font-size:20px;color:var(--muted);padding:0 4px}
+.err{font-size:15px;color:var(--rangt);min-height:20px}
+.brotreitur{display:inline-flex;flex-direction:column;align-items:center;gap:5px}
+.reitir .brotreitur input{width:86px;min-height:46px;padding:4px 8px;font-size:24px}
+.brotreitur .lina{display:block;width:100%;height:3px;background:var(--ink);border-radius:2px}
+.opt .frac,.fb-lines .frac{font-size:1em}
+@media (min-width:700px){ #qVisual .mynd{zoom:1.3} }
+.reitir input.heil{width:76px}
+
+.fb{border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.fb.hint{background:var(--card);border:2px dashed var(--acc-line)}
+.fb.good{background:var(--ok-bg);border:1.5px solid var(--ok-line)}
+.fb.bad{background:var(--card);border:1.5px solid var(--rangt-line)}
+.fb-title{margin:0;font-size:22px;font-weight:700}
+.fb.good .fb-title{color:#14532D}
+.fb.bad .fb-title{color:var(--rangt)}
+.fb.hint .fb-title{color:var(--acc-dark)}
+.fb-lines{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.fb-lines a{color:var(--acc-dark);font-weight:700}
+.visual{background:#fff;border:1px solid #E1E4EA;border-radius:12px;padding:14px;overflow-x:auto;display:flex;flex-direction:column;gap:14px;align-items:center}
+.visual svg{display:block;max-width:100%;height:auto}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 2px;font-size:.85em}
+.frac span:first-child{border-bottom:2px solid currentColor;padding:0 3px 2px}
+.frac span:last-child{padding:2px 3px 0}
+
+.next-row{display:flex;justify-content:flex-end}
+table.res-table{border-collapse:collapse;width:100%;font-size:17px}
+.res-table th,.res-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.res-table th{font-size:15px;color:var(--muted)}
+.status{font-weight:700;border-radius:999px;padding:3px 10px;font-size:14px;white-space:nowrap}
+.s1{background:var(--ok-bg);color:#14532D}
+.s2{background:#FEF6DD;color:#7A5200}
+.s3{background:var(--rangt-bg);color:var(--rangt)}
+.table-wrap{overflow-x:auto}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.stat b{font-size:32px;line-height:1.1}
+
+@media (max-width:760px){
+  .options{grid-template-columns:minmax(0,1fr)}
+  .question{font-size:22px}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .reitir input{width:120px;font-size:22px}
+}
+</style>
+</head>
+<body class="fag-staerdfraedi">
+<script src="../efni.js"></script>
+<script src="kaflar.js"></script>
+<main class="wrap">
+<a class="heim" href="../index.html">← Forsíða</a>
+
+<!-- Upphafsskjár (teiknaður af leikjarammi.js) -->
+<section id="upphaf"></section>
+
+<!-- Leikjaskjár -->
+<section id="leikur" class="hidden">
+  <div class="stack">
+    <div class="row" style="justify-content:space-between">
+      <p class="muted" id="progress"></p>
+      <button class="btn ghost" id="btnQuit">Hætta</button>
+    </div>
+    <div class="bar" aria-hidden="true"><span id="barFill" style="width:0%"></span></div>
+    <div class="card stack" id="qCard">
+      <span class="tag" id="qTopic"></span>
+      <p class="question" id="qText"></p>
+      <div id="qVisual"></div>
+      <div class="options" id="options"></div>
+      <form class="answer-row hidden" id="answerForm" autocomplete="off">
+        <div class="reitir" id="reitir"></div>
+        <button class="btn acc" type="submit">Athuga</button>
+      </form>
+      <p class="err" id="inputErr" role="status"></p>
+      <div class="row"><button class="btn ghost" id="btnHint">Fá ábendingu</button><button class="btn ghost" id="btnRecap">Upprifjun</button></div>
+    </div>
+    <div id="feedback" aria-live="polite"></div>
+    <div class="next-row hidden" id="nextRow"><button class="btn acc" id="btnNext">Næsta spurning</button></div>
+  </div>
+</section>
+
+<!-- Niðurstöður (teiknaðar af leikjarammi.js) -->
+<section id="lok" class="hidden"></section>
+</main>
+
+<script src="myndir.js"></script>
+<script src="myndbond.js"></script>
+<script src="leikjarammi.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ================= SPURNINGABANKI =================
+     tegund: "val" (fjölval), "skrifa" (nemandi skrifar tölu) eða "brot" (nemandi skrifar teljara og nefnara)
+     Í "skrifa": eining er skrifuð aftan við reitinn og tekid eru svör sem eru tekin gild.
+     Í "brot": gildi = [heil tala, teljari, nefnari]. Jafngild brot eru tekin gild nema:
+       stytt: true – svarið á að vera fullstytt (nemandinn fær að laga það án þess að það teljist villa)
+       nakvaemt: true – nákvæmlega þetta brot (t.d. „Lengdu með 6“)
+       blandin: true – reitur fyrir heila tölu framan við brotið og brotið á að vera minna en 1
+     syna: mynd sem fylgir spurningunni · abMynd: mynd í ábendingu · mynd: mynd í útskýringu (má vera listi)
+     {3/4} verður almennt brot og 2{1/2} heil tala og brot. */
+  var EFNI = ["Hluti af heild og safni","Lenging og stytting","Samlagning og frádráttur","Margföldun með heilli tölu","Margföldun tveggja brota","Deiling með heilli tölu","Prósent, brot og tugabrot","Prósentureikningur","Hve mörg prósent?","Að finna 100%"];
+  var STYTT = " Styttu svarið eins mikið og hægt er.";
+
+  /* Röð: efni fyrir efni, auðveldast fyrst og erfiðast síðast */
+  var SPURNINGAR = [
+    /* ---------- Hluti af heild og safni ---------- */
+    { efni:"Hluti af heild og safni", tegund:"val",
+      texti:"Hve stór hluti hringsins er gulur?",
+      syna:{teg:"brotamynd", form:"hringur", n:8, heildir:[3]},
+      svor:["{3/8}","{3/5}","{5/8}","{8/3}"], rett:0,
+      abending:"Teldu alla hlutana. Það er nefnarinn. Teldu svo gulu hlutana. Það er teljarinn.",
+      utskyring:["Hringnum er skipt í 8 jafn stóra hluta. Nefnarinn er 8.","Þrír hlutar eru gulir. Teljarinn er 3.","Guli hlutinn er {3/8} af hringnum."] },
+
+    { efni:"Hluti af heild og safni", tegund:"brot",
+      texti:"Hve stór hluti af rétthyrningnum er rauður?",
+      syna:{teg:"brotamynd", form:"rett", radir:3, dalkar:4, heildir:[5], lit:"raud", sk:34},
+      gildi:[0,5,12], svar:"{5/12}",
+      abending:"Teldu alla reitina í rétthyrningnum og svo rauðu reitina.",
+      utskyring:["Rétthyrningnum er skipt í 3 · 4 = 12 reiti.","Fimm reitir eru rauðir.","Rauði hlutinn er {5/12} af rétthyrningnum."] },
+
+    { efni:"Hluti af heild og safni", tegund:"brot",
+      texti:"Hve stór hluti af molunum er rauður?",
+      syna:{teg:"safn", hopar:[[2,"raud"],[5,"#fff"]], dalkar:7},
+      gildi:[0,2,7], svar:"{2/7}",
+      abending:"Nefnarinn er fjöldi allra molanna.",
+      utskyring:["Molarnir eru 7 og 2 þeirra eru rauðir.","{2/7} af molunum eru rauðir."] },
+
+    { efni:"Hluti af heild og safni", tegund:"brot",
+      texti:"Í ávaxtakörfu eru 24 ávextir og 5 þeirra eru epli. Hve stór hluti af ávöxtunum eru epli?",
+      gildi:[0,5,24], svar:"{5/24}",
+      abending:"Heildin er allir ávextirnir í körfunni.",
+      utskyring:["Ávextirnir eru 24. Það er nefnarinn.","Eplin eru 5. Það er teljarinn.","{5/24} af ávöxtunum eru epli."] },
+
+    { efni:"Hluti af heild og safni", tegund:"brot",
+      texti:"Hvað er tíminn milli kl. 09:15 og 09:30 stór hluti af einni klukkustund?",
+      syna:{teg:"klukka", klukkur:["09:15","09:30"], titlar:["Fyrst","Svo"], r:52},
+      gildi:[0,1,4], svar:"{1/4}",
+      abending:"Frá kl. 09:15 til 09:30 eru 15 mínútur. Hve stór hluti eru 15 mínútur af 60 mínútum?",
+      utskyring:["Frá kl. 09:15 til 09:30 eru 15 mínútur.","Klukkustund er 60 mínútur.","{15/60} = {15 : 15/60 : 15} = {1/4}"],
+      mynd:{teg:"brotamynd", form:"hringur", n:4, heildir:[1], lit:"bla", merki:["{1/4} klst."]} },
+
+    { efni:"Hluti af heild og safni", tegund:"brot",
+      texti:"Í bekkjardeild nokkurri eru 12 stelpur og 13 strákar. Hve stór hluti af bekkjardeildinni eru stelpur?",
+      gildi:[0,12,25], svar:"{12/25}",
+      abending:"Nefnarinn er fjöldi allra nemendanna, bæði stelpna og stráka.",
+      utskyring:["Í bekkjardeildinni eru 12 + 13 = 25 nemendur.","Stelpurnar eru 12.","{12/25} af bekkjardeildinni eru stelpur."] },
+
+    /* ---------- Lenging og stytting ---------- */
+    { efni:"Lenging og stytting", tegund:"skrifa",
+      texti:"Hvaða tölu vantar? {1/3} = {?/15}",
+      syna:{teg:"brotamynd", form:"rett", radir:3, dalkar:5, litir:[["bla",0,0,"bla",0,0,"bla",0,0,"bla",0,0,"bla",0,0]], sk:30},
+      tekid:["5"], svar:"5",
+      abending:"Með hvaða tölu var nefnarinn 3 margfaldaður til að fá 15? Margfaldaðu teljarann með sömu tölu.",
+      utskyring:["3 · 5 = 15","Teljarinn er líka margfaldaður með 5 og verður 1 · 5 = 5.","{1/3} = {5/15}"] },
+
+    { efni:"Lenging og stytting", tegund:"skrifa",
+      texti:"Hvaða tölu vantar? {2/5} = {?/10}",
+      tekid:["4"], svar:"4",
+      abending:"5 · 2 = 10. Margfaldaðu teljarann líka með 2.",
+      utskyring:["{2/5} = {2 · 2/5 · 2} = {4/10}"],
+      mynd:{teg:"brotamynd", form:"rett", n:[5,10], heildir:[2,4], merki:["{2/5}","{4/10}"], sk:24} },
+
+    { efni:"Lenging og stytting", tegund:"brot", nakvaemt:true,
+      texti:"Lengdu {3/4} með 6.",
+      gildi:[0,18,24], svar:"{18/24}",
+      abending:"Margfaldaðu bæði teljarann og nefnarann með 6.",
+      utskyring:["{3/4} = {3 · 6/4 · 6} = {18/24}"] },
+
+    { efni:"Lenging og stytting", tegund:"brot", nakvaemt:true,
+      texti:"Styttu {35/49} með 7.",
+      gildi:[0,5,7], svar:"{5/7}",
+      abending:"Deildu í bæði teljarann og nefnarann með 7.",
+      utskyring:["{35/49} = {35 : 7/49 : 7} = {5/7}"] },
+
+    { efni:"Lenging og stytting", tegund:"brot", stytt:true,
+      texti:"Styttu {4/36} eins mikið og hægt er.",
+      gildi:[0,1,9], svar:"{1/9}",
+      abending:"Hvaða tala gengur upp í bæði 4 og 36?",
+      utskyring:["Talan 4 gengur upp í bæði 4 og 36.","{4/36} = {4 : 4/36 : 4} = {1/9}"] },
+
+    { efni:"Lenging og stytting", tegund:"val",
+      texti:"Hvert brotanna er jafngilt {75/100}?",
+      svor:["{3/4}","{7/10}","{3/5}","{75/10}"], rett:0,
+      abending:"Styttu {75/100} með 25.",
+      utskyring:["{75/100} = {75 : 25/100 : 25} = {3/4}"] },
+
+    { efni:"Lenging og stytting", tegund:"val",
+      texti:"Hvaða merki á að koma í stað spurningarmerkisins? {3/5} ? {2/3}",
+      svor:["&lt;","&gt;","="], rett:0,
+      abending:"Lengdu bæði brotin þannig að nefnarinn verði 15.",
+      utskyring:["{3/5} = {9/15} og {2/3} = {10/15}","Níu fimmtándu hlutar eru minna en tíu fimmtándu hlutar.","{3/5} &lt; {2/3}"] },
+
+    /* ---------- Samlagning og frádráttur ---------- */
+    { efni:"Samlagning og frádráttur", tegund:"brot",
+      texti:"Reiknaðu dæmið {1/7} + {3/7}.",
+      syna:{teg:"brotamynd", form:"rett", n:7, litir:["raud","gul","gul","gul",0,0,0], sk:30},
+      gildi:[0,4,7], svar:"{4/7}",
+      abending:"Brotin hafa sama nefnara. Leggðu saman teljarana.",
+      utskyring:["{1/7} + {3/7} = {1 + 3/7} = {4/7}"] },
+
+    { efni:"Samlagning og frádráttur", tegund:"brot", stytt:true,
+      texti:"Reiknaðu dæmið {19/25} − {14/25}." + STYTT,
+      gildi:[0,1,5], svar:"{1/5}",
+      abending:"Dragðu seinni teljarann frá þeim fyrri. Hvaða tala gengur svo upp í bæði teljarann og nefnarann?",
+      utskyring:["{19/25} − {14/25} = {19 − 14/25} = {5/25}","{5/25} = {5 : 5/25 : 5} = {1/5}"] },
+
+    { efni:"Samlagning og frádráttur", tegund:"brot", blandin:true, stytt:true,
+      texti:"Reiknaðu dæmið 2{3/5} + 1{1/5}.",
+      gildi:[3,4,5], svar:"3{4/5}",
+      abending:"Leggðu saman heilu tölurnar og svo brotin.",
+      utskyring:["2 + 1 = 3","{3/5} + {1/5} = {4/5}","2{3/5} + 1{1/5} = 3{4/5}"] },
+
+    { efni:"Samlagning og frádráttur", tegund:"brot", stytt:true,
+      texti:"Reiknaðu dæmið {5/9} + {4/18}." + STYTT,
+      gildi:[0,7,9], svar:"{7/9}",
+      abending:"Talan 9 gengur upp í 18. Lengdu {5/9} með 2.",
+      utskyring:["{5/9} = {5 · 2/9 · 2} = {10/18}","{10/18} + {4/18} = {14/18}","{14/18} = {14 : 2/18 : 2} = {7/9}"] },
+
+    { efni:"Samlagning og frádráttur", tegund:"brot", stytt:true,
+      texti:"Reiknaðu dæmið {5/6} − {3/4}.",
+      gildi:[0,1,12], svar:"{1/12}",
+      abending:"Nefnararnir 6 og 4 ganga báðir upp í 12. Lengdu brotin þannig að nefnarinn verði 12.",
+      utskyring:["{5/6} = {10/12} og {3/4} = {9/12}","{10/12} − {9/12} = {1/12}"] },
+
+    { efni:"Samlagning og frádráttur", tegund:"brot", stytt:true,
+      texti:"Reiknaðu dæmið {3/10} + {1/4} − {9/40}.",
+      gildi:[0,13,40], svar:"{13/40}",
+      abending:"Nefnararnir 10, 4 og 40 ganga allir upp í 40.",
+      utskyring:["{3 · 4/10 · 4} + {1 · 10/4 · 10} − {9/40}","= {12/40} + {10/40} − {9/40}","= {12 + 10 − 9/40} = {13/40}"] },
+
+    { efni:"Samlagning og frádráttur", tegund:"brot", stytt:true,
+      texti:"Þrjár stelpur skipta milli sín eplapoka. Júlía fær {2/9}, Hildur fær tvöfalt meira en Júlía og Lísa fær afganginn. Hve stóran hluta fær Lísa?" + STYTT,
+      gildi:[0,1,3], svar:"{1/3}",
+      abending:"Hildur fær 2 · {2/9} = {4/9}. Allur pokinn er {9/9}.",
+      utskyring:["Hildur fær 2 · {2/9} = {4/9}.","Júlía og Hildur fá saman {2/9} + {4/9} = {6/9}.","Lísa fær {9/9} − {6/9} = {3/9} = {1/3}."] },
+
+    /* ---------- Margföldun með heilli tölu ---------- */
+    { efni:"Margföldun með heilli tölu", tegund:"brot",
+      texti:"Reiknaðu dæmið 4 · {1/5}.",
+      gildi:[0,4,5], svar:"{4/5}",
+      abending:"Margfaldaðu teljarann með 4. Nefnarinn breytist ekki.",
+      utskyring:["4 · {1/5} = {4 · 1/5} = {4/5}"] },
+
+    { efni:"Margföldun með heilli tölu", tegund:"brot",
+      texti:"Köku er skipt í 12 jafn stórar sneiðar. Fimm strákar borða {2/12} hver. Hvað borða þeir samtals stóran hluta af kökunni?",
+      syna:{teg:"brotamynd", form:"hringur", n:12, heildir:[10], lit:"#D9A066", sk:50},
+      gildi:[0,10,12], svar:"{10/12}",
+      abending:"Strákarnir eru fimm. Reiknaðu 5 · {2/12}.",
+      utskyring:["5 · {2/12} = {5 · 2/12} = {10/12}","{10/12} má stytta í {5/6}."] },
+
+    { efni:"Margföldun með heilli tölu", tegund:"brot", blandin:true, stytt:true,
+      texti:"Reiknaðu dæmið 4 · {2/5}. Skrifaðu svarið sem heila tölu og brot.",
+      syna:{teg:"brotalina", nefnari:5, til:2, hopp:4, skref:2, breidd:440},
+      gildi:[1,3,5], svar:"1{3/5}",
+      abending:"4 · {2/5} = {8/5}. Hve marga fimmtu hluta þarf í eina heild?",
+      utskyring:["4 · {2/5} = {4 · 2/5} = {8/5}","{5/5} = 1 og þá eru {3/5} eftir.","{8/5} = 1{3/5}"] },
+
+    { efni:"Margföldun með heilli tölu", tegund:"skrifa",
+      texti:"Hvað er {1/6} af 54?",
+      tekid:["9"], svar:"9",
+      abending:"{1/6} af 54 er það sama og 54 deilt með 6.",
+      utskyring:["{1/6} · 54 = {54/6} = 9"] },
+
+    { efni:"Margföldun með heilli tölu", tegund:"skrifa",
+      texti:"Reiknaðu dæmið {3/4} · 20.",
+      tekid:["15"], svar:"15",
+      abending:"Finndu fyrst {1/4} af 20. Margfaldaðu svo með 3.",
+      utskyring:["{1/4} af 20 er 20 : 4 = 5.","{3/4} af 20 er 3 · 5 = 15."],
+      mynd:{teg:"strimill", n:4, litad:3, lit:"gra", innan:["5","5","5","5"], ofan:[{vid:0,t:"0"},{vid:4,t:"20"}], breidd:300} },
+
+    { efni:"Margföldun með heilli tölu", tegund:"skrifa", eining:"kr.",
+      texti:"Dagur á 600 krónur. Hann notar {2/3} af peningunum. Hve margar krónur notar Dagur?",
+      tekid:["400"], svar:"400 kr.",
+      abending:"{2/3} hlýtur að vera tvöfalt meira en {1/3}.",
+      utskyring:["{1/3} af 600 er 600 : 3 = 200.","{2/3} af 600 er 2 · 200 = 400.","Dagur notar 400 kr."],
+      mynd:{teg:"strimill", n:3, litad:2, lit:"gra", innan:["200","200","200"], ofan:[{vid:0,t:"0"},{vid:3,t:"600"}], sviga:[{fra:0,til:2,t:"{2/3}",nidri:true}], breidd:320} },
+
+    { efni:"Margföldun með heilli tölu", tegund:"brot", blandin:true, stytt:true,
+      texti:"Reiknaðu dæmið 4 · 1{2/3}.",
+      syna:{teg:"brotamynd", form:"hringur", n:3, heildir:[3,2,3,2,3,2,3,2], lit:"gra", sk:22, bil:4, hopur:2, hopbil:18},
+      gildi:[6,2,3], svar:"6{2/3}",
+      abending:"Margfaldaðu heilu töluna og brotið hvort í sínu lagi: 4 · 1 og 4 · {2/3}.",
+      utskyring:["4 · 1 = 4","4 · {2/3} = {8/3} = 2{2/3}","4 + 2{2/3} = 6{2/3}"] },
+
+    /* ---------- Margföldun tveggja brota ---------- */
+    { efni:"Margföldun tveggja brota", tegund:"val",
+      texti:"Hve mikið er {1/3} af {2/5}?",
+      syna:{teg:"brotsinnumbrot", a:[1,3], b:[2,5]},
+      svor:["{2/15}","{3/8}","{2/5}","{1/15}"], rett:0,
+      abending:"Teldu bláu reitina og alla reitina í rétthyrningnum.",
+      utskyring:["Rétthyrningnum er skipt í 15 reiti og 2 þeirra eru bláir.","{1/3} · {2/5} = {1 · 2/3 · 5} = {2/15}"] },
+
+    { efni:"Margföldun tveggja brota", tegund:"brot",
+      texti:"Reiknaðu dæmið {1/3} · {2/7}.",
+      gildi:[0,2,21], svar:"{2/21}",
+      abending:"Margfaldaðu teljara með teljara og nefnara með nefnara.",
+      utskyring:["{1/3} · {2/7} = {1 · 2/3 · 7} = {2/21}"] },
+
+    { efni:"Margföldun tveggja brota", tegund:"brot", stytt:true,
+      texti:"Hve stór hluti er helmingurinn af einum þriðja hluta?",
+      gildi:[0,1,6], svar:"{1/6}",
+      abending:"Helmingurinn af {1/3} er {1/2} · {1/3}.",
+      utskyring:["{1/2} · {1/3} = {1 · 1/2 · 3} = {1/6}"] },
+
+    { efni:"Margföldun tveggja brota", tegund:"brot", stytt:true,
+      texti:"Reiknaðu dæmið {3/4} · {2/5}." + STYTT,
+      gildi:[0,3,10], svar:"{3/10}",
+      abending:"Margfaldaðu og deildu svo í teljara og nefnara með 2.",
+      utskyring:["{3/4} · {2/5} = {3 · 2/4 · 5} = {6/20}","{6/20} = {6 : 2/20 : 2} = {3/10}"] },
+
+    { efni:"Margföldun tveggja brota", tegund:"brot", stytt:true,
+      texti:"Í skóla nokkrum er helmingur af nemendum stelpur. Af þeim spila {3/7} handbolta. Hve stór hluti af nemendum eru stelpur sem spila handbolta?",
+      gildi:[0,3,14], svar:"{3/14}",
+      abending:"Finndu {3/7} af {1/2}.",
+      utskyring:["{3/7} · {1/2} = {3 · 1/7 · 2} = {3/14}","{3/14} af nemendunum eru stelpur sem spila handbolta."] },
+
+    { efni:"Margföldun tveggja brota", tegund:"brot", stytt:true,
+      texti:"Reiknaðu dæmið {4/5} · {5/6}." + STYTT,
+      gildi:[0,2,3], svar:"{2/3}",
+      abending:"{4 · 5/5 · 6} = {20/30}. Hvaða tala gengur upp í bæði 20 og 30?",
+      utskyring:["{4/5} · {5/6} = {4 · 5/5 · 6} = {20/30}","{20/30} = {20 : 10/30 : 10} = {2/3}"] },
+
+    /* ---------- Deiling með heilli tölu ---------- */
+    { efni:"Deiling með heilli tölu", tegund:"brot", stytt:true,
+      texti:"Hálfri köku á að skipta jafnt milli þriggja barna. Hve stóran hluta af kökunni fær hvert barn?",
+      syna:{teg:"strimill", n:3, litad:1, lit:"#D9A066", punktad:3, sviga:[{fra:0,til:3,t:"{1/2} kaka"},{fra:0,til:1,t:"?",nidri:true}], breidd:340},
+      gildi:[0,1,6], svar:"{1/6}",
+      abending:"{1/2} : 3 er það sama og {1/3} af {1/2}.",
+      utskyring:["{1/2} : 3 = {1/3} · {1/2} = {1/6}","Hvert barn fær {1/6} af kökunni."] },
+
+    { efni:"Deiling með heilli tölu", tegund:"brot", stytt:true,
+      texti:"Reiknaðu dæmið {3/5} : 2.",
+      gildi:[0,3,10], svar:"{3/10}",
+      abending:"Að deila með 2 er það sama og að finna {1/2} af brotinu.",
+      utskyring:["{3/5} : 2 = {1/2} · {3/5} = {3/10}"] },
+
+    { efni:"Deiling með heilli tölu", tegund:"brot", stytt:true,
+      texti:"Af stórri pitsu var {6/8} skipt jafnt milli þriggja stelpna. Hve stóran hluta af heilli pitsu fékk hver stelpa?" + STYTT,
+      syna:{teg:"brotamynd", form:"hringur", n:8, litir:["gul","gul","bla","bla","gra","gra",0,0], sk:46},
+      gildi:[0,1,4], svar:"{1/4}",
+      abending:"Talan 3 gengur upp í teljarann, 6. Þá má deila í teljarann með 3.",
+      utskyring:["{6/8} : 3 = {6 : 3/8} = {2/8}","{2/8} = {2 : 2/8 : 2} = {1/4}"] },
+
+    { efni:"Deiling með heilli tölu", tegund:"brot", stytt:true,
+      texti:"Konráð skokkaði tvisvar sömu leiðina á jöfnum hraða. Hann skokkaði alls {3/4} úr klst. Hve stóran hluta úr klukkustund var hann að skokka aðra leiðina?",
+      gildi:[0,3,8], svar:"{3/8}",
+      abending:"Deildu {3/4} með 2. Það er það sama og {1/2} af {3/4}.",
+      utskyring:["{3/4} : 2 = {1/2} · {3/4} = {3/8}","Hann var {3/8} úr klukkustund að skokka aðra leiðina."] },
+
+    { efni:"Deiling með heilli tölu", tegund:"brot", stytt:true,
+      texti:"Spýta er {4/5} m á lengd. Henni er skipt í átta jafn langa búta. Hve langur er hver bútur í metrum?",
+      syna:{teg:"strimill", n:8, litad:8, lit:"#E0A458", punktad:2, ofan:[{vid:0,t:"0"},{vid:10,t:"1 m"}], sviga:[{fra:0,til:8,t:"{4/5} m"},{fra:0,til:1,t:"?",nidri:true}], breidd:380},
+      gildi:[0,1,10], svar:"{1/10}",
+      abending:"Finndu {1/8} af {4/5} og styttu svarið.",
+      utskyring:["{4/5} : 8 = {1/8} · {4/5} = {4/40}","{4/40} = {4 : 4/40 : 4} = {1/10}","Hver bútur er {1/10} úr metra."] },
+
+    /* ---------- Prósent, brot og tugabrot ---------- */
+    { efni:"Prósent, brot og tugabrot", tegund:"skrifa", eining:"%",
+      texti:"Hve mörg prósent af rúðunetinu eru lituð?",
+      syna:{teg:"prosentunet", litir:[[35,"bla"]]},
+      tekid:["35"], svar:"35%",
+      abending:"Í rúðunetinu eru 100 reitir. Hver reitur er 1%. Í hverjum dálki eru 10 reitir.",
+      utskyring:["35 af 100 reitum eru litaðir.","{35/100} = 35%"] },
+
+    { efni:"Prósent, brot og tugabrot", tegund:"skrifa", eining:"%",
+      texti:"Hve mörg prósent af hringnum eru rauð?",
+      syna:{teg:"brotamynd", form:"hringur", n:4, heildir:[1], lit:"raud"},
+      tekid:["25"], svar:"25%",
+      abending:"Rauði hlutinn er fjórðungur af hringnum.",
+      utskyring:["Rauði hlutinn er {1/4} af hringnum.","{1/4} = {25/100} = 25%"] },
+
+    { efni:"Prósent, brot og tugabrot", tegund:"skrifa",
+      texti:"Skrifaðu 24% sem tugabrot.",
+      tekid:["0,24"], svar:"0,24",
+      abending:"24% eru 24 hundraðshlutar.",
+      utskyring:["24% = {24/100} = 0,24"] },
+
+    { efni:"Prósent, brot og tugabrot", tegund:"brot", stytt:true,
+      texti:"Skrifaðu 70% sem almennt brot og fullstyttu það.",
+      gildi:[0,7,10], svar:"{7/10}",
+      abending:"70% = {70/100}. Styttu brotið með 10.",
+      utskyring:["70% = {70/100}","{70/100} = {70 : 10/100 : 10} = {7/10}"] },
+
+    { efni:"Prósent, brot og tugabrot", tegund:"skrifa", eining:"%",
+      texti:"Skrifaðu {3/5} sem prósent.",
+      tekid:["60"], svar:"60%",
+      abending:"Lengdu brotið þannig að nefnarinn verði 100.",
+      utskyring:["{3/5} = {3 · 20/5 · 20} = {60/100}","{60/100} = 60%"] },
+
+    { efni:"Prósent, brot og tugabrot", tegund:"val",
+      texti:"Satt eða ósatt? 0,04 er jafnt og 40%.",
+      svor:["Ósatt","Satt"], rett:0,
+      abending:"Hve marga hundraðshluta eru 0,04?",
+      utskyring:["0,04 = {4/100} = 4%","Fullyrðingin er ósönn. 40% = 0,40."] },
+
+    { efni:"Prósent, brot og tugabrot", tegund:"skrifa",
+      texti:"Skráðu 150% sem tugabrot.",
+      tekid:["1,5","1,50"], svar:"1,5",
+      abending:"100% = 1. Hvað eru þá 50%?",
+      utskyring:["100% = 1 og 50% = 0,5.","150% = {150/100} = 1,5"] },
+
+    /* ---------- Prósentureikningur ---------- */
+    { efni:"Prósentureikningur", tegund:"skrifa", eining:"kúlur",
+      texti:"Emma á 100 glerkúlur. Hve margar kúlur eru 25% af glerkúlunum?",
+      tekid:["25"], svar:"25 kúlur",
+      abending:"Glerkúlurnar eru 100. Hver kúla er 1%.",
+      utskyring:["1% af 100 kúlum er 1 kúla.","25% eru 25 kúlur."] },
+
+    { efni:"Prósentureikningur", tegund:"skrifa", eining:"kr.",
+      texti:"Hve margar krónur eru 50% af 400 kr.?",
+      tekid:["200"], svar:"200 kr.",
+      abending:"50% er sama og helmingur.",
+      utskyring:["50% = {1/2}","Helmingurinn af 400 kr. er 200 kr."] },
+
+    { efni:"Prósentureikningur", tegund:"skrifa", eining:"bækur",
+      texti:"Í bókahillu eru 20 bækur. Hvað eru 25% bókanna margar bækur?",
+      tekid:["5"], svar:"5 bækur",
+      abending:"25% er sama og fjórðungur.",
+      utskyring:["25% = {1/4}","20 : 4 = 5","25% bókanna eru 5 bækur."] },
+
+    { efni:"Prósentureikningur", tegund:"skrifa", eining:"kr.",
+      texti:"Hve margar krónur eru 10% af 3 400 kr.?",
+      tekid:["340"], svar:"340 kr.",
+      abending:"10% er sama og {1/10}. Deildu með 10.",
+      utskyring:["10% = {1/10}","3 400 : 10 = 340","10% af 3 400 kr. er 340 kr."] },
+
+    { efni:"Prósentureikningur", tegund:"skrifa", eining:"stelpur",
+      texti:"Í skóla nokkrum eru 300 nemendur. Stelpurnar eru 40% nemendanna. Hve margar eru stelpurnar?",
+      tekid:["120"], svar:"120 stelpur",
+      abending:"Finndu fyrst hvað 1% nemendanna er margir nemendur. Deildu 300 með 100.",
+      utskyring:["1% af 300 er 3.","40% af 300 er 40 · 3 = 120.","Stelpurnar eru 120."] },
+
+    { efni:"Prósentureikningur", tegund:"skrifa",
+      texti:"Reiknaðu 15% af 600.",
+      tekid:["90"], svar:"90",
+      abending:"100% er 600. Hvað er þá 1%?",
+      utskyring:["1% er {600/100} = 6","15% er 15 · 6 = 90"] },
+
+    { efni:"Prósentureikningur", tegund:"skrifa", eining:"kr.",
+      texti:"Geisladiskur kostar 1 500 kr. Hvað er 30% afsláttur í krónum?",
+      syna:{teg:"strimill", n:10, litad:[7,8,9], lit:"raud", ofan:[{vid:0,t:"0"},{vid:10,t:"1 500"}], nedan:[{vid:0,t:"0%"},{vid:10,t:"100%"}], sviga:[{fra:7,til:10,t:"30%",nidri:true}], breidd:380},
+      tekid:["450"], svar:"450 kr.",
+      abending:"Finndu fyrst 1% eða 10% af 1 500 kr.",
+      utskyring:["10% af 1 500 kr. er 150 kr.","30% er 3 · 150 = 450 kr.","Afslátturinn er 450 kr."] },
+
+    { efni:"Prósentureikningur", tegund:"skrifa", eining:"kr.",
+      texti:"Húfa kostar 300 kr. á markaðnum. Hvað þarf að borga fyrir húfuna þegar afslátturinn er 40%?",
+      tekid:["180"], svar:"180 kr.",
+      abending:"Reiknaðu afsláttinn í krónum og dragðu hann frá 300 kr.",
+      utskyring:["1% af 300 kr. er 3 kr.","Afslátturinn er 40 · 3 = 120 kr.","300 − 120 = 180","Það þarf að borga 180 kr."] },
+
+    /* ---------- Hve mörg prósent? ---------- */
+    { efni:"Hve mörg prósent?", tegund:"skrifa", eining:"%",
+      texti:"Hve mörg prósent eru 4 af 5?",
+      tekid:["80"], svar:"80%",
+      abending:"4 af 5 = {4/5}. Lengdu brotið þannig að nefnarinn verði 100.",
+      utskyring:["4 af 5 = {4/5}","{4/5} = {4 · 20/5 · 20} = {80/100} = 80%"] },
+
+    { efni:"Hve mörg prósent?", tegund:"skrifa", eining:"%",
+      texti:"Hve mörg prósent eru 4 af 20?",
+      tekid:["20"], svar:"20%",
+      abending:"4 af 20 = {4/20}. Lengdu brotið með 5.",
+      utskyring:["{4/20} = {4 · 5/20 · 5} = {20/100} = 20%"] },
+
+    { efni:"Hve mörg prósent?", tegund:"skrifa", eining:"%",
+      texti:"Á ferðalagi voru {6/25} af þátttakendunum yngri en 14 ára. Hve mörg prósent voru yngri en 14 ára?",
+      tekid:["24"], svar:"24%",
+      abending:"25 · 4 = 100. Lengdu brotið með 4.",
+      utskyring:["{6/25} = {6 · 4/25 · 4} = {24/100} = 24%"] },
+
+    { efni:"Hve mörg prósent?", tegund:"skrifa", eining:"%",
+      texti:"Í skóla nokkrum voru 90 af 200 nemendum strákar. Hvað voru strákarnir mörg prósent af nemendunum?",
+      tekid:["45"], svar:"45%",
+      abending:"90 af 200 = {90/200}. Styttu brotið með 2.",
+      utskyring:["{90/200} = {90 : 2/200 : 2} = {45/100}","{45/100} = 45%"] },
+
+    { efni:"Hve mörg prósent?", tegund:"skrifa", eining:"%",
+      texti:"Andrés kaupir peysu sem kostaði áður 800 kr. Á útsölunni borgar hann 560 kr. Hve mörg prósent er afslátturinn?",
+      tekid:["30"], svar:"30%",
+      abending:"Reiknaðu fyrst afsláttinn í krónum. Hve mörg prósent er hann af 800 kr.?",
+      utskyring:["Afslátturinn er 800 − 560 = 240 kr.","{240/800} = {240 : 8/800 : 8} = {30/100}","Afslátturinn er 30%."] },
+
+    { efni:"Hve mörg prósent?", tegund:"skrifa", eining:"%",
+      texti:"Verðið á strætómiða hækkaði úr 200 kr. í 250 kr. Hvað hækkaði verðið um mörg prósent?",
+      tekid:["25"], svar:"25%",
+      abending:"Hækkunin er 50 kr. Hve mörg prósent er hún af verðinu áður en það hækkaði?",
+      utskyring:["Hækkunin er 250 − 200 = 50 kr.","{50/200} = {25/100} = 25%","Verðið hækkaði um 25%."] },
+
+    /* ---------- Að finna 100% ---------- */
+    { efni:"Að finna 100%", tegund:"skrifa", eining:"nemendur",
+      texti:"Fimm nemendur eru 25% af öllum nemendum í bekkjardeildinni. Hve margir nemendur eru í bekkjardeildinni?",
+      syna:{teg:"strimill", n:4, litad:1, lit:"gra", ofan:[{vid:1,t:"5"}], nedan:[{vid:1,t:"25%"},{vid:4,t:"100%"}], breidd:320},
+      tekid:["20"], svar:"20 nemendur",
+      abending:"25% = {1/4}. Í heildinni eru fjórir fjórðungar.",
+      utskyring:["25% = {1/4} sem eru 5 nemendur.","4 · 5 = 20","Það eru 20 nemendur í bekkjardeildinni."] },
+
+    { efni:"Að finna 100%", tegund:"skrifa",
+      texti:"Finndu 100 prósent þegar 10% er 60.",
+      tekid:["600"], svar:"600",
+      abending:"Margfaldaðu 10% með 10 til að finna 100%.",
+      utskyring:["10% er 60.","100% er 10 · 60 = 600."] },
+
+    { efni:"Að finna 100%", tegund:"skrifa", eining:"blaðsíður",
+      texti:"Atli las 50 blaðsíður í spennandi bók. Þá var hann búinn með 25% af bókinni. Hvað er öll bókin margar blaðsíður?",
+      tekid:["200"], svar:"200 blaðsíður",
+      abending:"25% er fjórðungur af bókinni.",
+      utskyring:["25% = {1/4} sem eru 50 blaðsíður.","4 · 50 = 200","Bókin er 200 blaðsíður."] },
+
+    { efni:"Að finna 100%", tegund:"skrifa", eining:"appelsínur",
+      texti:"Sara keypti kassa með appelsínum. Af þeim voru 10% skemmdar og þeim varð að fleygja. Sara fleygði þremur appelsínum. Hve margar appelsínur voru í kassanum?",
+      tekid:["30"], svar:"30 appelsínur",
+      abending:"10% eru 3 appelsínur. Margfaldaðu með 10 til að finna 100%.",
+      utskyring:["10% eru 3 appelsínur.","100% eru 10 · 3 = 30 appelsínur."] },
+
+    { efni:"Að finna 100%", tegund:"skrifa", eining:"kr.",
+      texti:"Sylvía keypti stílabók. Hún fékk 20% afslátt sem var 260 kr. Hvað kostaði stílabókin áður en afslátturinn var gefinn?",
+      tekid:["1300"], svar:"1 300 kr.",
+      abending:"20% er 260 kr. Finndu fyrst 10% eða 1%.",
+      utskyring:["10% er 260 : 2 = 130 kr.","100% er 10 · 130 = 1 300 kr.","Stílabókin kostaði 1 300 kr."] },
+
+    { efni:"Að finna 100%", tegund:"skrifa", eining:"plómur",
+      texti:"Í plómukassa voru 15% af plómunum skemmdar. Þetta voru 30 plómur. Hve margar plómur voru í kassanum?",
+      syna:{teg:"prosentunet", litir:[[15,"raud"]], texti:"15% eru 30 plómur."},
+      tekid:["200"], svar:"200 plómur",
+      abending:"15% eru 30 plómur. Deildu 30 með 15 til að finna 1%.",
+      utskyring:["15% eru 30 plómur.","1% er 30 : 15 = 2 plómur.","100% er 100 · 2 = 200 plómur.","Í kassanum voru 200 plómur."] }
+  ];
+  window.__S = SPURNINGAR; /* fyrir sjálfvirkar prófanir */
+
+  /* ================= HJÁLPARFÖLL ================= */
+  var HROS = ["Rétt!","Vel gert!","Flott hjá þér!","Rétt svar!"];
+  function ein(n){ return (n % 10 === 1 && n % 100 !== 11); }
+  function shuffle(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  var fmt = MYNDIR.fmt;
+  function plain(s){ return String(s).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/(\d)\{/g, "$1 ").replace(/\{([^{}\/]+)\/([^{}\/]+)\}/g, "$1/$2").replace(/_([A-Za-z])_/g, "$1"); }
+  /* Tala úr svari nemanda: bil, eining og punktur í stað kommu eru í lagi */
+  /* Eining eða orð aftan við töluna (kr., %, nemendur …) er í lagi */
+  function talagildi(s){
+    var t = String(s).toLowerCase().replace(/[\s\u00a0]/g, "").replace(/[^\d]+$/, "").replace(/,/g, ".");
+    return /^-?\d+(\.\d+)?$/.test(t) ? parseFloat(t) : NaN;
+  }
+  function klukkuMin(s){
+    var m = /^(?:kl\.?)?\s*(\d{1,2})\s*[:.,]?\s*(\d{2})$/.exec(String(s).trim().toLowerCase());
+    return m ? (Number(m[1]) % 24) * 60 + Number(m[2]) : NaN;
+  }
+  function saman(rett, svar, klukka){
+    if(klukka){ var a = klukkuMin(rett), b = klukkuMin(svar); return !isNaN(b) && a === b; }
+    var x = talagildi(rett), y = talagildi(svar);
+    if(!isNaN(x) && !isNaN(y)) return Math.abs(x - y) < 1e-9;
+    return String(rett).toLowerCase().replace(/\s/g, "") === String(svar).toLowerCase().replace(/\s/g, "");
+  }
+  function teikna(m){
+    if(!m) return "";
+    /* Tímalínur eru hafðar mjórri í síma svo að letrið verði ekki of smátt */
+    var listi = (Array.isArray(m) ? m : [m]).map(function(x){
+      if(x.teg !== "timalina") return x;
+      var y = {}; for(var k in x) y[k] = x[k];
+      y.breidd = Math.round(Math.min(x.breidd || 480, Math.max(300, (window.innerWidth || 1000) - 90)));
+      return y;
+    });
+    return "<div class=\"visual\">" + MYNDIR.teikna(listi) + "</div>";
+  }
+
+  /* ================= UPPRIFJUN =================
+     Birtist á undan fyrstu spurningu í hverju efni. Nemandinn getur opnað hana aftur. */
+  var UPPRIFJUN = {
+    "Hluti af heild og safni":{atridi:["Nefnarinn, talan fyrir neðan strikið, segir í hve marga jafn stóra hluta heildinni er skipt.","Teljarinn, talan fyrir ofan strikið, segir hve marga af þessum hlutum brotið sýnir.","Brot getur sýnt hluta af heild eða hluta af safni."],
+      mynd:[{teg:"brotamynd", form:"hringur", n:8, heildir:[3], merki:["{3/8}"], sk:44},{teg:"safn", hopar:[[1,"raud"],[5,"#fff"]], dalkar:6, texti:"{1/6} af molunum er rauður."}]},
+    "Lenging og stytting":{atridi:["Við lengjum brot með því að margfalda teljara og nefnara með sömu tölu.","Við styttum brot með því að deila í teljara og nefnara með sömu tölu.","Brot er fullstytt þegar engin tala nema 1 gengur upp í bæði teljarann og nefnarann."],
+      mynd:{teg:"jofnur", linur:[{s:"{3/4} = {3 · 25/4 · 25} = {75/100}", a:"Lenging"},{s:"{75/100} = {75 : 25/100 : 25} = {3/4}", a:"Stytting"}]}},
+    "Samlagning og frádráttur":{atridi:["Þegar brotin hafa sama nefnara má leggja saman teljarana eða draga annan frá hinum.","Ef nefnararnir eru ólíkir eru brotin ósamnefnd. Þá eru þau fyrst lengd þannig að þau verði samnefnd.","Styttu svarið ef hægt er."],
+      mynd:{teg:"jofnur", linur:[{s:"{3/12} + {4/12} = {3 + 4/12} = {7/12}"},{s:"{1/4} + {2/5} = {5/20} + {8/20} = {13/20}"}]}},
+    "Margföldun með heilli tölu":{atridi:["Margfaldaðu teljarann með heilu tölunni. Nefnarinn breytist ekki.","{1/6} af 42 er það sama og {1/6} · 42 eða 42 deilt með 6.","{2/3} af tölu er tvöfalt meira en {1/3} af henni."],
+      mynd:{teg:"jofnur", linur:[{s:"5 · {3/16} = {5 · 3/16} = {15/16}"},{s:"{1/6} · 42 = {42/6} = 7"}]}},
+    "Margföldun tveggja brota":{atridi:["Við margföldum teljara með teljara og nefnara með nefnara.","{1/3} af {2/5} er það sama og {1/3} · {2/5}.","Styttu svarið ef hægt er."],
+      mynd:{teg:"brotsinnumbrot", a:[1,3], b:[2,5], texti:"{1/3} · {2/5} = {2/15}"}},
+    "Deiling með heilli tölu":{atridi:["Að deila með 8 er það sama og að finna {1/8} af brotinu.","Ef heila talan gengur upp í teljarann má deila í teljarann. Nefnarinn breytist ekki.","Styttu svarið ef hægt er."],
+      mynd:{teg:"jofnur", linur:[{s:"{4/5} : 8 = {1/8} · {4/5} = {4/40} = {1/10}"},{s:"{6/8} : 3 = {6 : 3/8} = {2/8} = {1/4}"}]}},
+    "Prósent, brot og tugabrot":{atridi:["Prósent þýðir af hundraði eða hundraðshluti.","1% = {1/100} = 0,01 og 100% = {100/100} = 1.","50% er sama og helmingur og 25% er sama og fjórðungur."],
+      mynd:{teg:"tafla", haus:["Almenn brot","Tugabrot","Prósent"], radir:[["{40/100}","0,40","40%"],["{1/2}","0,50","50%"],["{1/4}","0,25","25%"],["{1/10}","0,10","10%"]]}},
+    "Prósentureikningur":{atridi:["Heildin er 100%. Finndu fyrst 1% með því að deila heildinni með 100.","Margfaldaðu svo með fjölda prósentanna.","Afsláttur er það sem við sleppum við að borga. Dragðu hann frá fullu verði."],
+      mynd:{teg:"jofnur", linur:[{s:"1% af 600 er {600/100} = 6"},{s:"15% af 600 er 15 · 6 = 90"}]}},
+    "Hve mörg prósent?":{atridi:["Skrifaðu fyrst almennt brot, t.d. 3 af 5 = {3/5}.","Lengdu brotið þannig að nefnarinn verði 100 eða deildu í teljarann með nefnaranum.","Þegar verð hækkar eða lækkar finnum við hve mörg prósent breytingin er af verðinu áður."],
+      mynd:{teg:"jofnur", linur:[{s:"{3/5} = {3 · 20/5 · 20} = {60/100} = 60%", a:"3 af 5"},{s:"{30/120} = 30 : 120 = 0,25 = 25%", a:"30 af 120"}]}},
+    "Að finna 100%":{atridi:["Skráðu það sem þú veist, t.d. 15% eru 30 nemendur.","Finndu fyrst 1% með því að deila. 1% er 30 : 15 = 2 nemendur.","Margfaldaðu svo með 100. 100% er 100 · 2 = 200 nemendur."],
+      mynd:{teg:"prosentunet", litir:[[15,"bla"]], texti:"Hver reitur táknar 2 nemendur."}}
+  };
+  var VS_TENGLAR = {"Hluti af heild og safni":["brot","Almenn brot – hluti af heild og safni"], "Lenging og stytting":["jafngild","Jafngild brot – lenging og stytting"],
+    "Samlagning og frádráttur":["brotsamlagning","Samlagning og frádráttur með almennum brotum"], "Margföldun með heilli tölu":["brotogheiltala","Margföldun almennra brota með heilli tölu"],
+    "Margföldun tveggja brota":["brotsinnumbrot","Margföldun tveggja almennra brota"], "Deiling með heilli tölu":["brotdeiling","Deiling almennra brota með heilli tölu"],
+    "Prósent, brot og tugabrot":["prosent","Prósent – almenn brot – tugabrot"], "Prósentureikningur":["prosentureikningur","Prósentureikningur"],
+    "Hve mörg prósent?":["hvemorgprosent","Hve mörg prósent?"], "Að finna 100%":["hundradprosent","Að finna 100%"]};
+  function showRecap(efni, hlid){
+    var u = UPPRIFJUN[efni];
+    if(!u) return false;
+    RAMMI.upprifjun({titill:efni, atridi:u.atridi.map(fmt), mynd:teikna(u.mynd),
+      tengill: VS_TENGLAR[efni] ? {texti:"Skoðaðu veggspjaldið „" + VS_TENGLAR[efni][1] + "“", slod:"veggspjald.html?v=" + VS_TENGLAR[efni][0]} : null,
+      hnappur: hlid ? "Byrja á spurningunum" : "Loka upprifjun",
+      eftir:function(){ if(game && game.cur && game.cur.q.tegund !== "val" && !game.cur.done) setTimeout(fokus, 30); }});
+    return true;
+  }
+  $("btnRecap").addEventListener("click", function(){ if(game && game.cur) showRecap(game.cur.q.efni, false); });
+
+  function show(id){ RAMMI.syna({start:"upphaf", play:"leikur", end:"lok"}[id] || id); }
+  function efniId(e){ return RAMMI.audkenni(e); }
+  function velja(ids){ return SPURNINGAR.filter(function(q){ return ids.indexOf(efniId(q.efni)) !== -1; }); }
+
+  /* ================= LEIKUR ================= */
+  var game = null;
+  function start(list, prof){
+    game = {list: list.slice(), i: 0, results: [], prof: !!prof, seen: {}};
+    RAMMI.hefja(game.list.map(function(q){ return efniId(q.efni); }), {prof:!!prof});
+    if(prof) EFNI.forEach(function(e){ game.seen[e] = true; });
+    load();
+    show("play");
+  }
+  function inntak(){ return Array.prototype.slice.call($("reitir").querySelectorAll("input")); }
+  /* Reitir fyrir almennt brot: teljari yfir nefnara og reitur fyrir heila tölu framan við ef svarið er heil tala og brot */
+  function brotReitir(q){
+    return (q.blandin ? "<label class=\"sr-only\" for=\"svarH\">Heil tala</label><input id=\"svarH\" class=\"heil\" inputmode=\"numeric\" autocomplete=\"off\">" : "") +
+      "<span class=\"brotreitur\"><label class=\"sr-only\" for=\"svarT\">Teljari</label><input id=\"svarT\" inputmode=\"numeric\" autocomplete=\"off\">" +
+      "<span class=\"lina\" aria-hidden=\"true\"></span><label class=\"sr-only\" for=\"svarN\">Nefnari</label><input id=\"svarN\" inputmode=\"numeric\" autocomplete=\"off\"></span>";
+  }
+  function heiltala(v){ var t = String(v).replace(/[\s\u00a0]/g, ""); return /^\d+$/.test(t) ? Number(t) : NaN; }
+  function sfd(a, b){ while(b){ var t = b; b = a % b; a = t; } return a; }
+  /* Skilar {ok, mjukt}: mjukt er skilaboð um að laga svarið án þess að það teljist tilraun */
+  function athugaBrot(q){
+    var h = q.blandin ? $("svarH").value.trim() : "", t = heiltala($("svarT").value), n = heiltala($("svarN").value);
+    var H = h === "" ? 0 : heiltala(h);
+    if(isNaN(t) || isNaN(n) || isNaN(H)) return {villa:"Skrifaðu heilar tölur í reitina."};
+    if(n === 0) return {villa:"Nefnarinn getur ekki verið 0."};
+    var g = q.gildi, jafnt = (H * n + t) * g[2] === (g[0] * g[2] + g[1]) * n;
+    if(!jafnt) return {ok:false};
+    if(q.nakvaemt) return {ok:H === g[0] && t === g[1] && n === g[2]};
+    if(q.blandin && t >= n) return {mjukt:"Þetta er rétt en skrifaðu svarið sem heila tölu og brot sem er minna en 1."};
+    if(q.stytt && t > 0 && sfd(t, n) > 1) return {mjukt:"Þetta er rétt en það er hægt að stytta brotið. Styttu það eins mikið og hægt er."};
+    return {ok:true};
+  }
+  function fokus(){ var a = inntak()[0]; if(a && !a.disabled && !RAMMI.upprifjunOpin()) a.focus(); }
+
+  function load(){
+    var q = game.list[game.i];
+    if(!game.seen[q.efni]){ game.seen[q.efni] = true; showRecap(q.efni, true); }
+    game.cur = {q:q, tries:0, hint:false, done:false};
+    var n = game.list.length;
+    $("progress").textContent = (game.prof ? "Æfing fyrir kaflapróf · " : "") + "Spurning " + (game.i + 1) + " af " + n;
+    $("barFill").style.width = (game.i / n * 100) + "%";
+    $("qTopic").textContent = q.efni;
+    $("qText").innerHTML = fmt(q.texti);
+    $("qVisual").innerHTML = teikna(q.syna);
+    $("feedback").innerHTML = "";
+    $("nextRow").classList.add("hidden");
+    $("inputErr").textContent = "";
+    /* Í æfingu fyrir kaflapróf er hvorki ábending né upprifjun */
+    $("btnHint").classList.toggle("hidden", game.prof);
+    $("btnRecap").classList.toggle("hidden", game.prof);
+    if(q.tegund === "val"){
+      $("answerForm").classList.add("hidden");
+      $("options").classList.remove("hidden");
+      $("options").innerHTML = "";
+      shuffle(q.svor.map(function(_, k){ return k; })).forEach(function(k){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.dataset.k = k;
+        b.innerHTML = "<span>" + fmt(q.svor[k]) + "</span><span class=\"mark\"></span>";
+        b.setAttribute("aria-label", plain(q.svor[k]));
+        b.addEventListener("click", function(){ answer(k === q.rett, b); });
+        $("options").appendChild(b);
+      });
+    } else {
+      $("options").classList.add("hidden");
+      $("answerForm").classList.remove("hidden");
+      var reitir = q.reitir || [{eining:q.eining || ""}];
+      if(q.tegund === "brot") $("reitir").innerHTML = brotReitir(q);
+      else $("reitir").innerHTML = reitir.map(function(r, i){
+        return (r.milli ? "<span class=\"milli\">" + r.milli + "</span>" : "") +
+               (r.forskeyti ? "<span class=\"eining\">" + r.forskeyti + "</span>" : "") +
+               "<label class=\"sr-only\" for=\"svar" + i + "\">Svar" + (r.eining ? " í " + plain(r.eining) : "") + "</label>" +
+               "<input id=\"svar" + i + "\" class=\"" + (q.reitir && !r.klukka ? "stutt" : "") + "\" inputmode=\"" + (r.klukka ? "text" : "decimal") + "\" autocomplete=\"off\"" + (r.klukka ? " placeholder=\"00:00\"" : "") + ">" +
+               (r.eining ? "<span class=\"eining\">" + fmt(r.eining) + "</span>" : "");
+      }).join("");
+      inntak().forEach(function(a){ a.addEventListener("input", function(){ $("inputErr").textContent = ""; inntak().forEach(function(b){ b.className = b.className.replace(/\s*(right|wrong)/g, ""); }); }); });
+      setTimeout(fokus, 30);
+    }
+  }
+
+  function showHint(prefix){
+    var q = game.cur.q;
+    game.cur.hint = true;
+    $("btnHint").classList.add("hidden");
+    $("feedback").innerHTML = "<div class=\"fb " + (prefix ? "bad" : "hint") + "\">" +
+      "<p class=\"fb-title\">" + (prefix || "Ábending") + "</p>" +
+      "<p>" + fmt(q.abending) + "</p>" + teikna(q.abMynd) + "</div>";
+  }
+  $("btnHint").addEventListener("click", function(){ showHint(""); });
+
+  function merkjaInntak(flokkur){ inntak().forEach(function(a){ a.className = a.className.replace(/\s*(right|wrong)/g, "") + " " + flokkur; }); }
+  $("answerForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var q = game.cur.q, gildi = inntak().map(function(a){ return a.value.trim(); });
+    if(q.tegund === "brot"){
+      var ofyllt = inntak().filter(function(a){ return a.id !== "svarH" && a.value.trim() === ""; }).length;
+      if(ofyllt){ $("inputErr").textContent = "Skrifaðu bæði teljara og nefnara."; return; }
+      var b = athugaBrot(q);
+      if(b.villa || b.mjukt){ $("inputErr").textContent = b.villa || b.mjukt; return; }
+      $("inputErr").textContent = "";
+      answer(b.ok, null);
+      return;
+    }
+    if(gildi.some(function(v){ return v === ""; })){ $("inputErr").textContent = gildi.length > 1 ? "Skrifaðu svar í báða reitina." : "Skrifaðu svar fyrst."; return; }
+    $("inputErr").textContent = "";
+    var ok;
+    if(q.reitir && q.reitir.length > 1) ok = q.tekid.every(function(t, i){ return t.some(function(x){ return saman(x, gildi[i], q.klukka); }); });
+    else ok = q.tekid.some(function(x){ return saman(x, gildi[0], q.klukka); });
+    answer(ok, null);
+  });
+
+  function answer(ok, btn){
+    var c = game.cur;
+    if(c.done) return;
+    c.tries++;
+    if(ok){ finish(true, btn); return; }
+    if(c.tries < 2 && !game.prof){
+      if(btn){ btn.classList.add("wrong"); btn.disabled = true; btn.querySelector(".mark").textContent = "✗"; }
+      else { merkjaInntak("wrong"); var a = inntak()[0]; if(a) a.select(); }
+      showHint("Ekki alveg. Reyndu aftur!");
+      return;
+    }
+    finish(false, btn);
+  }
+
+  function finish(ok, btn){
+    var c = game.cur, q = c.q;
+    c.done = true;
+    var status = ok ? ((c.tries === 1 && !c.hint) ? 1 : 2) : 3;
+    game.results.push({q:q, status:status});
+    RAMMI.skra(efniId(q.efni), status === 1);
+    var rettSvar = q.tegund === "val" ? RAMMI.svarITexta(q.svor[q.rett]) : q.svar;
+    if(q.tegund === "val"){
+      Array.prototype.forEach.call($("options").children, function(b){
+        var k = Number(b.dataset.k);
+        b.disabled = true;
+        if(k === q.rett){ b.classList.add("right"); b.querySelector(".mark").textContent = "✓"; }
+        else if(b === btn){ b.classList.add("wrong"); b.querySelector(".mark").textContent = "✗"; }
+        else if(!b.classList.contains("wrong")) b.classList.add("faded");
+      });
+    } else {
+      inntak().forEach(function(a){ a.disabled = true; });
+      merkjaInntak(ok ? "right" : "wrong");
+    }
+    $("btnHint").classList.add("hidden");
+    var title = ok ? HROS[Math.floor(Math.random() * HROS.length)] : "Ekki rétt. Rétta svarið er " + fmt(rettSvar) + (/\.$/.test(rettSvar) ? "" : ".");
+    var sub = ok ? (status === 2 ? "<p>Ábendingin hjálpaði. Svona hugsum við:</p>" : "<p>Svona hugsum við:</p>") : "<p>Skoðaðu útskýringuna:</p>";
+    $("feedback").innerHTML = "<div class=\"fb " + (ok ? "good" : "bad") + "\">" +
+      "<p class=\"fb-title\">" + title + "</p>" + sub +
+      "<ul class=\"fb-lines\">" + q.utskyring.map(function(l){ return "<li>" + fmt(l) + "</li>"; }).join("") + "</ul>" +
+      teikna(q.mynd) + "</div>";
+    $("barFill").style.width = ((game.i + 1) / game.list.length * 100) + "%";
+    $("btnNext").textContent = game.i < game.list.length - 1 ? "Næsta spurning" : "Sjá niðurstöður";
+    $("nextRow").classList.remove("hidden");
+    setTimeout(function(){ $("btnNext").focus(); }, 30);
+  }
+
+  $("btnNext").addEventListener("click", function(){
+    if(game.i < game.list.length - 1){ game.i++; load(); }
+    else showEnd();
+  });
+  $("btnQuit").addEventListener("click", function(){ show("start"); });
+
+  /* ================= NIÐURSTÖÐUR ================= */
+  var STATUS = {1:["Rétt í fyrstu tilraun","s1"], 2:["Rétt með hjálp","s2"], 3:["Ekki rétt","s3"]};
+  function showEnd(){
+    var r = game.results, c = {1:0, 2:0, 3:0};
+    r.forEach(function(x){ c[x.status]++; });
+    /* Í æfingu fyrir kaflapróf er ein tilraun í hverri spurningu: rétt eða ekki rétt */
+    var ST = game.prof ? {1:["Rétt","s1"], 3:STATUS[3]} : STATUS;
+    var stats = "<div class=\"stats\">" + Object.keys(ST).map(function(s){
+      return "<div class=\"stat " + ST[s][1] + "\"><b>" + c[s] + "</b><span>" + ST[s][0] + "</span></div>";
+    }).join("") + "</div>";
+    var tafla = "<div class=\"card stack\"><h2 style=\"margin:0\">Allar spurningarnar</h2><div class=\"table-wrap\"><table class=\"res-table\">" +
+      "<thead><tr><th>Efni</th><th>Spurning</th><th>Niðurstaða</th></tr></thead><tbody>" + r.map(function(x){
+        return "<tr><td>" + x.q.efni + "</td><td>" + fmt(x.q.texti) + "</td><td><span class=\"status " + ST[x.status][1] + "\">" + ST[x.status][0] + "</span></td></tr>";
+      }).join("") + "</tbody></table></div></div>";
+    var erfitt = c[2] + c[3] > 0, hnappar = [];
+    if(erfitt) hnappar.push({texti:"Æfa aftur það sem var erfitt", adal:true, smellt:function(){
+      start(game.results.filter(function(x){ return x.status > 1; }).map(function(x){ return x.q; }));
+    }});
+    hnappar.push({texti:"Taka prófið aftur", adal:!erfitt, smellt:function(){ if(game.prof) start(profList(), true); else start(game.results.map(function(x){ return x.q; })); }});
+    hnappar.push({texti:"Velja efni", smellt:function(){ show("start"); }});
+    var prof = profNidurstodur();
+    RAMMI.lok({ofan:prof.html, nedan:stats + tafla, hnappar:hnappar, eftir:function(){
+      var b = $("btnVeik");
+      if(b) b.addEventListener("click", function(){ start(velja(prof.veik.map(efniId))); });
+    }});
+  }
+
+  /* ================= ÆFING FYRIR KAFLAPRÓF =================
+     Tvær spurningar úr hverju efni, í sömu röð og í kaflanum. Ein tilraun í hverri spurningu, engar ábendingar og engin upprifjun. */
+  function profList(){
+    var out = [];
+    EFNI.forEach(function(e){
+      var qs = SPURNINGAR.filter(function(q){ return q.efni === e; });
+      shuffle(qs.map(function(_, i){ return i; })).slice(0, 2).sort(function(a, b){ return a - b; }).forEach(function(i){ out.push(qs[i]); });
+    });
+    return out;
+  }
+  function profNidurstodur(){
+    if(!game.prof) return {html:"", veik:[]};
+    var veik = EFNI.filter(function(e){ return game.results.some(function(x){ return x.q.efni === e && x.status > 1; }); });
+    var h;
+    if(veik.length){
+      h = "<h2 style=\"margin:0\">Efni sem þú ættir að rifja upp</h2><div class=\"row\">" + veik.map(function(e){ return "<span class=\"tag\">" + e + "</span>"; }).join("") + "</div>" +
+          "<p class=\"muted\">Æfðu öll dæmin í þessum efnum. Upprifjunin birtist á undan hverju efni.</p><div class=\"row\"><button class=\"btn acc\" id=\"btnVeik\">Æfa þessi efni</button></div>";
+    } else {
+      h = "<h2 style=\"margin:0\">Vel gert!</h2><p>Þú svaraðir öllum spurningunum rétt.</p>";
+    }
+    return {html:"<div class=\"card stack\" style=\"max-width:760px\">" + h + "</div>", veik:veik};
+  }
+
+  var upphaf = RAMMI.upphaf({
+    titill:"Æfingapróf: Almenn brot og prósent", profTitill:"Kaflapróf: Almenn brot og prósent",
+    inngangur:"Æfingapróf úr 6. kafla í Stiku 3b. Á undan hverju efni er stutt upprifjun. Ef svarið er rangt færðu ábendingu og aðra tilraun. Eftir hverja spurningu sérðu útskýringu með mynd.",
+    efni:EFNI.map(function(e){ var n = SPURNINGAR.filter(function(q){ return q.efni === e; }).length;
+      return {id:efniId(e), heiti:e, lysing:n + (ein(n) ? " spurning" : " spurningar"), fjoldi:n}; }),
+    sjalfgefid:"allt", einingar:["spurningu", "spurningar"], kaflaprof:true,
+    fjoldiTexti:function(ids){ var n = velja(ids).length; return n === 0 ? "Ekkert efni valið." : n + (ein(n) ? " spurning" : " spurningar") + " í völdu efni."; },
+    hnappar:[{texti:"Æfing fyrir kaflapróf", smellt:function(){ start(profList(), true); }}],
+    tengill:{forskeyti:"Viltu rifja upp orðin?", texti:"Hugtök úr 6. kafla", slod:"hugtakasafn.html#kafli-6"},
+    byrja:function(ids){ start(velja(ids)); }
+  });
+  if(!upphaf.beinSlod && location.hash === "#kaflaprof") start(profList(), true);
+})();
+</script>
+</body>
+</html>

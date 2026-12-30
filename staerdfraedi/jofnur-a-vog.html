@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jöfnur á vog</title>
+<link rel="stylesheet" href="../sameiginlegt.css">
+<link rel="stylesheet" href="leikjarammi.css">
+</head>
+<body class="fag-staerdfraedi">
+<script src="../efni.js"></script>
+<script src="kaflar.js"></script>
+<main class="wrap">
+  <a class="heim" href="../index.html">← Forsíða</a>
+  <!-- Upphafsskjár og lokaskjár eru teiknaðir af leikjarammi.js og leikskjárinn af skrefadferd.js -->
+  <section id="upphaf"></section>
+  <section id="leikur" class="hidden"></section>
+  <section id="lok" class="hidden"></section>
+</main>
+
+<script src="myndir.js"></script>
+<script src="myndbond.js"></script>
+<script src="leikjarammi.js"></script>
+<script src="skrefadferd.js"></script>
+<script>
+(function(){
+  "use strict";
+  function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+  function velja(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+  function T(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function stokka(a){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = rnd(0, i), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function eintala(n){ return n % 10 === 1 && n % 100 !== 11; }
+
+  /* Jafna á vog: vinstra megin eru vx stykki af x og lóðin v, hægra megin hx stykki af x og lóðin h.
+     t.d. 5x = 36 + 2x er {teg:"vog", vx:5, v:[], hx:2, h:[36]}. lodFyrst segir hvorum megin tölurnar eru skrifaðar á undan x. */
+  function vogardaemi(vx, v, hx, h, o){ o = o || {}; return {teg:"vog", vx:vx, v:v, hx:hx, h:h, vf:!!o.vf, hf:!!o.hf}; }
+
+  var EFNI = [
+    { id:"eitt-x", heiti:"Eitt x", lysing:"Taktu töluna burt hvorum megin, t.d. x + 8 = 25.",
+      reglur:["Það er alltaf jafn mikið báðum megin við jöfnumerkið, eins og á vog í jafnvægi.","Ef þú tekur jafn mikið burt hvorum megin er áfram jafn mikið báðum megin.","Taktu töluna burt sem er sömu megin og _x_. Þá sérðu hvað _x_ vegur."],
+      daemi:vogardaemi(1, [8], 0, [25]),
+      buatil:[
+        function(){ var p = rnd(4, 9); return vogardaemi(1, [p], 0, [p + rnd(5, 15)]); },
+        function(){ var p = rnd(6, 15); return vogardaemi(0, [p + rnd(11, 25)], 1, [p]); },
+        function(){ var p = rnd(8, 14), x = rnd(6, 20), a = rnd(4, p + x - 5); return vogardaemi(1, [p], 0, [a, p + x - a]); },
+        function(){ var p = rnd(15, 35), x = rnd(20, 60); return vogardaemi(1, [p], 0, [p + x], {vf:true}); }
+      ] },
+
+    { id:"nokkur-x", heiti:"Nokkur x", lysing:"Deildu til að finna hvað eitt x vegur, t.d. 4x = 72.",
+      reglur:["4_x_ merkir 4 · _x_. Það eru fjögur _x_ og þau eru öll jafn þung.","Deildu með fjölda _x_-anna til að finna hvað eitt _x_ vegur.","Ef tala er sömu megin og _x_-in tekur þú hana fyrst burt hvorum megin."],
+      daemi:vogardaemi(3, [5], 0, [26]),
+      buatil:[
+        function(){ var a = rnd(3, 5), x = rnd(4, 12); return vogardaemi(a, [], 0, [a * x]); },
+        function(){ var a = rnd(4, 7), x = rnd(6, 12); return vogardaemi(0, [a * x], a, []); },
+        function(){ var a = rnd(2, 4), x = rnd(5, 12), p = rnd(3, 9); return vogardaemi(a, [p], 0, [a * x + p]); },
+        function(){ var a = rnd(3, 6), x = rnd(5, 12), p = rnd(8, 20); return vogardaemi(0, [a * x + p], a, [p]); }
+      ] },
+
+    { id:"x-badum-megin", heiti:"x báðum megin", lysing:"Taktu jafn mörg x burt hvorum megin, t.d. 5x = 36 + 2x.",
+      reglur:["Taktu jafn mörg _x_ burt hvorum megin þangað til _x_ er aðeins öðrum megin.","Deildu svo til að finna hvað eitt _x_ vegur.","Prófaðu svarið. Það á að vera jafn mikið báðum megin."],
+      daemi:vogardaemi(5, [], 2, [36], {hf:true}),
+      buatil:[
+        function(){ var x = rnd(5, 15), m = rnd(2, 3); return vogardaemi(m + 1, [], 1, [m * x], {hf:true}); },
+        function(){ var c = rnd(2, 3), m = rnd(2, 4), x = rnd(4, 12); return vogardaemi(c, [m * x], c + m, []); },
+        function(){ var c = rnd(2, 4), m = rnd(3, 4), x = rnd(6, 12); return vogardaemi(c + m, [], c, [m * x], {hf:true}); },
+        function(){ var c = rnd(2, 3), m = rnd(3, 5), x = rnd(7, 12), a = 10 * rnd(1, 2); return vogardaemi(c + m, [], c, [a, m * x - a]); }
+      ] },
+
+    { id:"x-og-tolur", heiti:"x og tölur báðum megin", lysing:"Taktu fyrst x og svo tölu burt hvorum megin, t.d. 4x + 5 = x + 26.",
+      reglur:["Taktu fyrst jafn mörg _x_ burt hvorum megin.","Taktu svo sömu töluna burt hvorum megin.","Þegar _x_-in eru ein eftir öðrum megin deilir þú til að finna eitt _x_."],
+      daemi:vogardaemi(4, [5], 1, [26]),
+      buatil:[
+        function(){ var m = rnd(2, 3), x = rnd(3, 9), p = rnd(2, 9); return vogardaemi(m + 1, [p], 1, [p + m * x]); },
+        function(){ var c = rnd(1, 3), m = rnd(2, 4), x = rnd(4, 10), p = rnd(4, 12); return vogardaemi(c + m, [p], c, [p + m * x]); },
+        function(){ var c = rnd(1, 3), m = rnd(2, 4), x = rnd(4, 10), p = rnd(4, 12); return vogardaemi(c, [p + m * x], c + m, [p]); },
+        function(){ var c = rnd(2, 4), m = rnd(3, 4), x = rnd(6, 12), p = rnd(9, 19); return vogardaemi(c + m, [p], c, [p + m * x], {hf:true}); }
+      ] },
+
+    { id:"ordadaemi", heiti:"Orðadæmi með x", lysing:"Skrifaðu orðadæmið sem jöfnu og finndu x.",
+      reglur:["Ákveddu fyrst hvað _x_ á að tákna. Það er það sem spurt er um.","Skrifaðu jöfnuna. Það á að vera jafn mikið báðum megin við jöfnumerkið.","Finndu _x_ og svaraðu spurningunni."],
+      daemi:{teg:"ord", texti:"Nína kaupir 4 epli og brauð sem kostar 380 kr. Samtals borgar hún 740 kr. Hvað kostar eitt epli?", a:4, p:380, alls:740, x:"Eitt epli kostar", ein:"kr.", skissa:"kaup",
+             svor:["4 · _x_ + 380 = 740", "4 + _x_ + 380 = 740", "380 · _x_ + 4 = 740"], rett:0},
+      buatil:[
+        /* Laun: a · x = alls */
+        function(){ var n = velja(NOFN), a = velja([1000, 1200, 1500, 2000, 2500]), t = rnd(3, 6);
+          return ord("", n[0] + " fær " + T(a) + " kr. á klukkutímann. Einn daginn fékk " + n[1] + " " + T(a * t) + " kr. í laun. Hve marga klukkutíma vann " + n[1] + "?", a, 0, a * t,
+            (n[1] === "hún" ? "Hún" : "Hann") + " vann í", "klukkutíma", [T(a) + " · _x_ = " + T(a * t), T(a) + " + _x_ = " + T(a * t), "_x_ = " + T(a * t) + " · " + T(a)]); },
+        /* Innkaup: a · x + p = alls */
+        function(){ var n = velja(NOFN), v = velja(VORUR), a = rnd(3, 6), x = 10 * rnd(8, 16), p = 10 * rnd(25, 48), alls = a * x + p;
+          return ord("kaup", n[0] + " kaupir " + a + " " + v[0] + " og " + v[1] + " sem kostar " + p + " kr. Samtals borgar " + n[1] + " " + T(alls) + " kr. Hvað kostar " + v[2] + "?", a, p, alls,
+            v[2].charAt(0).toUpperCase() + v[2].slice(1) + " kostar", "kr.", [a + " · _x_ + " + p + " = " + T(alls), a + " + _x_ + " + p + " = " + T(alls), p + " · _x_ + " + a + " = " + T(alls)]); },
+        /* Aðgöngumiði og tæki: p + a · x = alls */
+        function(){ var n = velja(NOFN), a = 50 * rnd(6, 10), p = 100 * rnd(15, 25), t = rnd(3, 8), alls = p + a * t;
+          return ord("", "Aðgöngumiði í skemmtigarð kostar " + T(p) + " kr. og í hvert tæki kostar " + a + " kr. " + n[0] + " borgar samtals " + T(alls) + " kr. Í hve mörg tæki fer " + n[1] + "?", a, p, alls,
+            (n[1] === "hún" ? "Hún" : "Hann") + " fer í", "tæki", [T(p) + " + " + a + " · _x_ = " + T(alls), a + " · _x_ = " + T(alls), T(p) + " · _x_ + " + a + " = " + T(alls)]); },
+        /* Tvöfalt fleiri eða þrisvar sinnum fleiri: x + k · x = alls */
+        function(){ var h = velja(POR), k = rnd(2, 3), x, alls; do { x = rnd(7, 16); alls = x * (k + 1); } while(eintala(x) || eintala(alls));
+          var d = ord("baekur", h[0] + " og " + h[1] + " eiga samtals " + alls + " bækur. " + h[1] + " á " + (k === 2 ? "tvöfalt" : "þrisvar sinnum") + " fleiri bækur en " + h[0] + ". Hve margar bækur á " + h[0] + "?", k + 1, 0, alls,
+            h[0] + " á", "bækur", ["_x_ + " + k + "_x_ = " + alls, "_x_ + " + k + " = " + alls, k + "_x_ = " + alls]);
+          d.k = k; d.nofn = h; return d; }
+      ] }
+  ];
+  var NOFN = [["Hekla", "hún"], ["Bjarki", "hann"], ["Embla", "hún"], ["Kári", "hann"], ["Rakel", "hún"], ["Jökull", "hann"]];
+  var POR = [["Ísak", "Una"], ["Ari", "Freyja"], ["Lilja", "Dagur"], ["Eva", "Tómas"]];
+  /* fjöldi í þolfalli, hitt sem er keypt, einn í nefnifalli */
+  var VORUR = [["epli", "brauð", "eitt epli"], ["blýanta", "stílabók", "einn blýantur"], ["kleinur", "kakó", "ein kleina"], ["banana", "skyr", "einn banani"]];
+  function ord(skissa, texti, a, p, alls, x, ein, svor){ var rett = svor[0], s = stokka(svor); return {teg:"ord", skissa:skissa, texti:texti, a:a, p:p, alls:alls, x:x, ein:ein, svor:s, rett:s.indexOf(rett)}; }
+
+  function sum(a){ return a.reduce(function(x, y){ return x + y; }, 0); }
+  function exin(n){ return n === 0 ? "" : n === 1 ? "_x_" : n + "_x_"; }
+  /* Önnur hlið jöfnunnar sem texti */
+  function hlid(n, lod, lodFyrst){
+    var x = n ? [exin(n)] : [], t = lod.filter(Boolean).map(T);
+    return (lodFyrst ? t.concat(x) : x.concat(t)).join(" + ") || "0";
+  }
+  function jafna(s){ return hlid(s.vx, s.v, s.vf) + " = " + hlid(s.hx, s.h, s.hf); }
+  function hlutir(n, lod, lodFyrst){
+    var x = [], t = lod.filter(Boolean).map(function(g){ return g + " g"; });
+    for(var i = 0; i < n; i++) x.push("x");
+    return lodFyrst ? t.concat(x) : x.concat(t);
+  }
+  function afrit(s){ return {vx:s.vx, v:s.v.slice(), hx:s.hx, h:s.h.slice(), vf:s.vf, hf:s.hf}; }
+  var FJ = ["", "eitt", "tvö", "þrjú", "fjögur", "fimm", "sex", "sjö", "átta"];
+
+  /* Finnur skrefin og myndirnar af voginni um leið (d.stodur[k] er vogin þegar k skrefum er lokið) */
+  function vogarskref(d){
+    var s = [], S = afrit(d), st = [{s:afrit(S)}];
+    [["v", "vinstra megin"], ["h", "hægra megin"]].forEach(function(h){
+      if(S[h[0]].length < 2) return;
+      var t = S[h[0]], a = sum(t);
+      s.push({spurn:"Leggðu saman tölurnar " + h[1] + ". Hvað er " + t.join(" + ") + "?", reitir:[{teg:"tala"}], svar:[a], ab:"Leggðu aðeins saman tölurnar, ekki _x_."});
+      S[h[0]] = [a]; s[s.length - 1].lina = jafna(S); st.push({s:afrit(S)});
+    });
+    var m = Math.min(S.vx, S.hx);
+    if(m){
+      var fyrir = afrit(S), minni = S.vx < S.hx ? "Vinstra megin" : "Hægra megin";
+      S.vx -= m; S.hx -= m;
+      s.push({spurn:"Hve mörg _x_ geturðu tekið burt hvorum megin?", reitir:[{teg:"tala"}], svar:[m],
+        ab:"Þú verður að taka jafn mörg _x_ burt báðum megin. " + minni + (m === 1 ? " er aðeins eitt _x_." : " eru aðeins " + FJ[m] + " _x_."),
+        vidRangt:function(v){ return v[0] > m ? minni + (m === 1 ? " er aðeins eitt _x_." : " eru aðeins " + FJ[m] + " _x_.") : ""; },
+        mjukt:function(v){ return v[0] > 0 && v[0] < m && v[0] % 1 === 0 ? "Það má, en þú getur tekið fleiri _x_ burt hvorum megin." : ""; }, lina:jafna(S)});
+      st.push({s:fyrir, burtX:m});
+    }
+    var a = sum(S.v), b = sum(S.h), xv = S.vx > 0, p = Math.min(a, b);
+    if(p){
+      var f2 = afrit(S);
+      S.v = [a - p]; S.h = [b - p];
+      s.push({spurn:"Hvaða tölu geturðu tekið burt hvorum megin?", reitir:[{teg:"tala"}], svar:[p],
+        ab:"Skoðaðu töluna sem er sömu megin og " + (S.vx + S.hx > 1 ? "_x_-in" : "_x_") + ". Þegar þú tekur hana burt báðum megin " + (S.vx + S.hx > 1 ? "verða _x_-in ein eftir." : "verður _x_ eitt eftir."),
+        vidRangt:function(v){ return v[0] > p ? "Öðrum megin er talan aðeins " + p + "." : ""; },
+        mjukt:function(v){ return v[0] > 0 && v[0] < p ? "Það má, en þá er enn tala eftir sömu megin og _x_. Taktu hana alla burt." : ""; }, lina:jafna(S)});
+      st.push({s:f2, burtTala:p, eftir:afrit(S)});
+    }
+    var n = S.vx + S.hx, q = sum(S.v) + sum(S.h), x = q / n;
+    if(n > 1){
+      s.push({spurn:FJ[n].charAt(0).toUpperCase() + FJ[n].slice(1) + " _x_ vega " + q + " g. Hvað vegur eitt _x_?", reitir:[{teg:"tala", eining:"g"}], svar:[x],
+        ab:"Deildu í " + q + " með " + n + ".", lina:"_x_ = " + q + " : " + n + " = " + x});
+      st.push({s:{vx:1, v:[], hx:0, h:[x]}});
+    }
+    /* Prófun: sú hlið sem er með fleiri x-um er reiknuð */
+    var vinstri = d.vx >= d.hx, fx = vinstri ? d.vx : d.hx, lod = vinstri ? d.v : d.h, samt = fx * x + sum(lod);
+    var fyrst = vinstri ? d.vf : d.hf, tx = fx === 1 ? T(x) : fx + " · " + x, t = lod.filter(Boolean).map(T);
+    var upp = (fyrst ? t.concat([tx]) : [tx].concat(t)).join(" + ");
+    var hinX = vinstri ? d.hx : d.vx, hinL = (vinstri ? d.h : d.v).filter(Boolean).map(T), hinF = vinstri ? d.hf : d.vf, hx1 = hinX ? [hinX === 1 ? T(x) : hinX + " · " + x] : [];
+    var hin = (hinF ? hinL.concat(hx1) : hx1.concat(hinL)).join(" + ");
+    s.push({spurn:"Prófaðu svarið. Settu " + x + " í staðinn fyrir _x_. Hve mikið verður þá " + (vinstri ? "vinstra" : "hægra") + " megin?", reitir:[{teg:"tala"}], svar:[samt],
+      ab:"Reiknaðu " + upp + ". Það á að verða jafn mikið og hinum megin" + (hin === T(samt) ? ", " + hin + "." : ". Þar er " + hin + " = " + samt + "."), lina:(upp === T(samt) ? "" : upp + " = " + samt + " og ").replace(/ og $/, "") + (hin === T(samt) || upp === T(samt) ? "" : " og " + hin + " = " + samt)});
+    st.push(st[st.length - 1]);
+    d.stodur = st;
+    d.svarTexti = "_x_ = " + x;
+    return s;
+  }
+
+  function skrefin(d){
+    if(d.teg === "vog") return vogarskref(d);
+    var s = [], a = d.a, p = d.p, q = d.alls - p, x = q / a, ax = d.k ? a + "_x_" : T(a) + " · _x_";
+    d.svarUpphaf = d.x; d.svarTexti = T(x) + " " + d.ein;
+    s.push({spurn:"Hvaða dæmi passar við orðadæmið?", reitir:[{teg:"val", svor:d.svor}], svar:[d.rett],
+      ab:"Hér táknar _x_ töluna sem spurt er um. Lestu dæmið með orðum og athugaðu hvort það passar.", lina:d.svor[d.rett]});
+    if(d.k)
+      s.push({spurn:"Hve mörg _x_ eru það samtals?", reitir:[{teg:"tala"}], svar:[a], ab:"_x_ + " + d.k + "_x_. Fyrra _x_-ið er eitt _x_.", lina:ax + " = " + T(d.alls)});
+    if(p)
+      s.push({spurn:"Taktu " + T(p) + " burt hvorum megin. Hvað er " + T(d.alls) + " − " + T(p) + "?", reitir:[{teg:"tala"}], svar:[q], ab:"Dragðu " + T(p) + " frá " + T(d.alls) + ".", lina:ax + " = " + T(q)});
+    s.push({spurn:"Hvað er _x_ ef " + ax + " = " + T(q) + "?", reitir:[{teg:"tala"}], svar:[x], ab:"Deildu í " + T(q) + " með " + T(a) + ". Hvaða tala margfölduð með " + T(a) + " er " + T(q) + "?", lina:"_x_ = " + T(q) + " : " + T(a) + " = " + T(x), lok:true});
+    return s;
+  }
+
+  function haus(d){ return d.teg === "vog" ? "Hvaða tölu táknar _x_? " + jafna(d) : d.texti; }
+  function mynd(d, k, buid){
+    if(d.teg !== "vog"){
+      /* Skissa eins og á veggspjaldinu „Orðadæmi með x“. Hún birtist þegar rétta dæmið er fundið. */
+      if(!d.skissa || k < 1) return null;
+      var hl = [], i;
+      if(d.skissa === "kaup"){
+        for(i = 0; i < d.a; i++) hl.push("_x_");
+        hl.push(T(d.p));
+        return {teg:"strimill", n:d.a + 1, litad:d.a, lit:"gul", innan:hl, sviga:[{fra:0, til:d.a + 1, t:T(d.alls) + " kr."}], breidd:420};
+      }
+      for(i = 0; i < d.a; i++) hl.push("_x_");
+      return {teg:"strimill", n:d.a, litad:1, lit:"gul", innan:hl, sviga:[{fra:0, til:d.a, t:d.alls + " bækur"}, {fra:0, til:1, t:d.nofn[0], nidri:true}, {fra:1, til:d.a, t:d.nofn[1], nidri:true}], breidd:380};
+    }
+    var t = d.stodur[Math.min(k, d.stodur.length - 1)], S = t.s, m;
+    /* Það sem var tekið burt í síðasta skrefi sést dauft með striki yfir */
+    if(t.burtTala){
+      var E = t.eftir, vx = hlutir(S.vx, S.v, S.vf), hx = hlutir(S.hx, S.h, S.hf), bv = [], bh = [];
+      if(!sum(E.v)) vx.forEach(function(g, i){ if(g !== "x") bv.push(i); }); else vx = hlutir(E.vx, E.v, S.vf);
+      if(!sum(E.h)) hx.forEach(function(g, i){ if(g !== "x") bh.push(i); }); else hx = hlutir(E.hx, E.h, S.hf);
+      m = {teg:"vog", v:vx, h:hx, burt:{v:bv, h:bh}, texti:jafna(E)};
+    } else {
+      m = {teg:"vog", v:hlutir(S.vx, S.v, S.vf), h:hlutir(S.hx, S.h, S.hf), texti:jafna(S)};
+      if(t.burtX){
+        var f = function(l){ var r = []; for(var i = l.length - 1; i >= 0 && r.length < t.burtX; i--) if(l[i] === "x") r.push(i); return r; };
+        m.burt = {v:f(m.v), h:f(m.h)};
+        var N = afrit(S); N.vx -= t.burtX; N.hx -= t.burtX; m.texti = jafna(N);
+      }
+    }
+    return m;
+  }
+
+  SKREF({
+    titill:"Jöfnur á vog",
+    inngangur:"Í jöfnu er alltaf jafn mikið báðum megin við jöfnumerkið. Taktu jafn mikið burt hvorum megin þangað til þú sérð hvaða tölu <i>x</i> táknar.",
+    skrefHeiti:["Taka jafn mikið burt", "Finna eitt x", "Prófa svarið"],
+    efni:EFNI, skrefin:skrefin, haus:haus, mynd:mynd,
+    sjalfgefid:2, uppHlid:true,
+    tengill:function(e){ return e.id === "ordadaemi" ? {texti:"Skoðaðu veggspjaldið „Orðadæmi með x“", slod:"veggspjald.html?v=ordadaemi"} : {texti:"Skoðaðu veggspjaldið „Jöfnur á vog“", slod:"veggspjald.html?v=vog"}; },
+    forsidutengill:{texti:"Veggspjald: Jöfnur á vog", slod:"veggspjald.html?v=vog"}
+  });
+})();
+</script>
+</body>
+</html>

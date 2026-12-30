@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reikningur með negatífum tölum</title>
+<link rel="stylesheet" href="../sameiginlegt.css">
+<link rel="stylesheet" href="leikjarammi.css">
+</head>
+<body class="fag-staerdfraedi">
+<script src="../efni.js"></script>
+<script src="kaflar.js"></script>
+<main class="wrap">
+  <a class="heim" href="../index.html">← Forsíða</a>
+  <!-- Upphafsskjár og lokaskjár eru teiknaðir af leikjarammi.js og leikskjárinn af skrefadferd.js -->
+  <section id="upphaf"></section>
+  <section id="leikur" class="hidden"></section>
+  <section id="lok" class="hidden"></section>
+</main>
+
+<script src="myndir.js"></script>
+<script src="myndbond.js"></script>
+<script src="leikjarammi.js"></script>
+<script src="skrefadferd.js"></script>
+<script>
+(function(){
+  "use strict";
+  function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+  function velja(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+  /* Tala með bili í þúsundum og réttu mínusmerki */
+  function T(x){ return (x < 0 ? "−" : "") + String(Math.abs(x)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function S(x){ return x < 0 ? "(" + T(x) + ")" : T(x); }
+
+  var EFNI = [
+    { id:"talnalina", heiti:"Á talnalínu", lysing:"Til vinstri þegar dregið er frá og til hægri þegar lagt er við.",
+      reglur:["Byrjaðu í fyrri tölunni á talnalínunni.","Farðu til vinstri þegar þú dregur frá og til hægri þegar þú leggur við.","Ef þú ferð yfir 0 er gott að fara fyrst að 0 og svo það sem eftir er."],
+      daemi:{teg:"lina", a:5, m:"−", b:9},
+      buatil:[
+        function(){ var a = rnd(2, 7); return {teg:"lina", a:a, m:"−", b:a + rnd(2, 8)}; },
+        function(){ var b = rnd(2, 6); return {teg:"lina", a:-(b + rnd(2, 6)), m:"+", b:b}; },
+        function(){ return {teg:"lina", a:-rnd(2, 8), m:"−", b:rnd(3, 9)}; },
+        function(){ var a = rnd(5, 12); return {teg:"lina", a:-a, m:"+", b:a + rnd(3, 9)}; }
+      ] },
+
+    { id:"logd-vid", heiti:"Negatíf tala lögð við", lysing:"Skrifaðu dæmið fyrst án sviga, t.d. 8 + (−5) = 8 − 5.",
+      reglur:["Að leggja negatífa tölu við er það sama og að draga samsvarandi pósitífa tölu frá.","Skrifaðu dæmið fyrst án sviga.","Reiknaðu svo eins og á talnalínu."],
+      daemi:{teg:"tvo", a:8, m:"+", b:-5},
+      buatil:[
+        function(){ var b = rnd(2, 7); return {teg:"tvo", a:b + rnd(2, 8), m:"+", b:-b}; },
+        function(){ var a = rnd(2, 7); return {teg:"tvo", a:a, m:"+", b:-(a + rnd(2, 8))}; },
+        function(){ return {teg:"tvo", a:-rnd(2, 8), m:"+", b:-rnd(2, 8)}; },
+        function(){ return {teg:"tvo", a:-rnd(9, 14), m:"+", b:-rnd(5, 9)}; }
+      ] },
+
+    { id:"dregin-fra", heiti:"Negatíf tala dregin frá", lysing:"Tvö mínusmerki saman verða plús, t.d. 5 − (−3) = 5 + 3.",
+      reglur:["Að draga negatífa tölu frá er það sama og að leggja samsvarandi pósitífa tölu við.","Skrifaðu dæmið fyrst án sviga.","Reiknaðu svo eins og á talnalínu."],
+      daemi:{teg:"tvo", a:5, m:"−", b:-3},
+      buatil:[
+        function(){ return {teg:"tvo", a:rnd(2, 9), m:"−", b:-rnd(2, 7)}; },
+        function(){ return {teg:"tvo", a:rnd(8, 14), m:"−", b:-rnd(5, 9)}; },
+        function(){ var a = rnd(2, 8); return {teg:"tvo", a:-a, m:"−", b:-(a + rnd(2, 8))}; },
+        function(){ var b = rnd(2, 8); return {teg:"tvo", a:-(b + rnd(2, 7)), m:"−", b:-b}; }
+      ] },
+
+    { id:"hitinn", heiti:"Hitinn hækkar og lækkar", lysing:"Taktu hitann í lokin og dragðu hitann í upphafi frá.",
+      reglur:["Taktu hitann í lokin og dragðu hitann í upphafi frá.","Ef svarið er pósitíf tala hækkar hitinn.","Ef svarið er negatíf tala lækkar hitinn."],
+      daemi:{teg:"hiti", fra:-2, til:5, snua:0},
+      buatil:[
+        function(){ return {teg:"hiti", fra:-rnd(2, 9), til:rnd(2, 9), snua:rnd(0, 1)}; },
+        function(){ var t = rnd(1, 6); return {teg:"hiti", fra:-(t + rnd(3, 8)), til:-t, snua:rnd(0, 1)}; },
+        function(){ return {teg:"hiti", fra:rnd(2, 9), til:-rnd(2, 9), snua:rnd(0, 1)}; },
+        function(){ var f = rnd(1, 6); return {teg:"hiti", fra:-f, til:-(f + rnd(3, 8)), snua:rnd(0, 1)}; }
+      ] }
+  ];
+
+  function svar(d){ return d.m === "+" ? d.a + d.b : d.a - d.b; }
+  function skrefin(d){
+    var s = [], r;
+    if(d.teg === "lina"){
+      r = svar(d);
+      var vinstri = d.m === "−", att = vinstri ? "vinstri" : "hægri", yfir = (d.a > 0 && r < 0) || (d.a < 0 && r > 0), n = Math.abs(d.a);
+      d.svarTexti = T(r);
+      s.push({spurn:"Byrjaðu í " + T(d.a) + ". Í hvora áttina ferðu á talnalínunni?", reitir:[{teg:"val", svor:["Til vinstri", "Til hægri"]}], svar:[vinstri ? 0 : 1],
+        ab:"Farðu til vinstri þegar þú dregur frá og til hægri þegar þú leggur við.", lina:"Byrja í " + T(d.a) + " og fara " + d.b + " til " + att});
+      if(yfir){
+        s.push({spurn:"Hve mörg skref eru frá " + T(d.a) + " að 0?", reitir:[{teg:"tala", eining:"skref"}], svar:[n],
+          ab:"Teldu skrefin á talnalínunni.", lina:T(d.a) + " " + d.m + " " + n + " = 0"});
+        s.push({spurn:"Þú áttir að fara " + d.b + " skref og ert í 0. Hve mörg skref eru eftir?", reitir:[{teg:"tala", eining:"skref"}], svar:[d.b - n],
+          ab:"Reiknaðu " + d.b + " − " + n + ".", lina:d.b + " − " + n + " = " + (d.b - n)});
+      }
+      s.push({spurn:"Hvað er " + T(d.a) + " " + d.m + " " + d.b + "?", reitir:[{teg:"tala", neg:true}], svar:[r],
+        ab:yfir ? "Farðu " + (d.b - n) + " skref til " + att + " frá 0." : "Farðu " + d.b + " skref til " + att + " frá " + T(d.a) + ".",
+        lina:T(d.a) + " " + d.m + " " + d.b + " = " + T(r), lok:true});
+      return s;
+    }
+    if(d.teg === "tvo"){
+      r = svar(d);
+      var p = -d.b, m2 = d.m === "+" ? "−" : "+", nytt = T(d.a) + " " + m2 + " " + p;
+      d.svarTexti = T(r);
+      s.push({spurn:"Skrifaðu dæmið án sviga. Hvort er rétt?", reitir:[{teg:"val", svor:[T(d.a) + " − " + p, T(d.a) + " + " + p]}], svar:[m2 === "−" ? 0 : 1],
+        ab:d.m === "+" ? "Að leggja negatífa tölu við er það sama og að draga samsvarandi pósitífa tölu frá." : "Að draga negatífa tölu frá er það sama og að leggja samsvarandi pósitífa tölu við.",
+        lina:T(d.a) + " " + d.m + " " + S(d.b) + " = " + nytt});
+      s.push({spurn:"Hvað er " + nytt + "?", reitir:[{teg:"tala", neg:true}], svar:[r],
+        ab:"Byrjaðu í " + T(d.a) + " og farðu " + p + " skref til " + (m2 === "−" ? "vinstri" : "hægri") + ".", lina:nytt + " = " + T(r), lok:true});
+      return s;
+    }
+    r = d.til - d.fra;
+    var upp = r > 0, rett = T(d.til) + " − " + S(d.fra), rangt = T(d.fra) + " − " + S(d.til);
+    d.svarTexti = "Hitinn " + (upp ? "hækkar" : "lækkar") + " um " + Math.abs(r) + "°.";
+    s.push({spurn:"Hækkar hitinn eða lækkar?", reitir:[{teg:"val", svor:["Hann hækkar", "Hann lækkar"]}], svar:[upp ? 0 : 1],
+      ab:"Skoðaðu hitamælana. Er hitinn hærri eða lægri í lokin?", lina:"Hitinn " + (upp ? "hækkar" : "lækkar")});
+    s.push({spurn:"Hvaða dæmi sýnir breytinguna?", reitir:[{teg:"val", svor:d.snua ? [rangt, rett] : [rett, rangt]}], svar:[d.snua ? 1 : 0],
+      ab:"Taktu hitann í lokin, " + T(d.til) + "°, og dragðu hitann í upphafi frá.", lina:rett});
+    s.push({spurn:"Hvað er " + rett + "?", reitir:[{teg:"tala", neg:true}], svar:[r],
+      ab:d.fra < 0 ? "Skrifaðu dæmið fyrst án sviga, " + T(d.til) + " + " + (-d.fra) + "." : "Byrjaðu í " + T(d.til) + " og farðu " + d.fra + " skref til vinstri.",
+      lina:(d.fra < 0 ? rett + " = " + T(d.til) + " + " + (-d.fra) : rett) + " = " + T(r), lok:true});
+    return s;
+  }
+
+  function haus(d){
+    if(d.teg === "hiti") return "Hve mikið hækkar eða lækkar hitinn frá " + T(d.fra) + "° til " + T(d.til) + "°?";
+    return "Reiknaðu dæmið " + T(d.a) + " " + d.m + " " + S(d.b);
+  }
+  function mynd(d, k, buid){
+    if(d.teg === "hiti") return {teg:"hitamaelar", lag:-15, ha:10, sk:6.4, por:[{fra:d.fra, til:d.til, or:k > 0}]};
+    var r = svar(d), lag = Math.min(d.a, r, 0), ha = Math.max(d.a, r, 0);
+    var m = {teg:"talnalina", bil:1, merkiHvert:5, w:480, merki:[d.a], stokk:[],
+             fra:Math.min(-5, Math.floor(lag / 5) * 5), til:Math.max(5, Math.ceil(ha / 5) * 5)};
+    var yfir = (d.a > 0 && r < 0) || (d.a < 0 && r > 0);
+    if(d.teg === "lina" && yfir && k >= 2) m.stokk.push({fra:d.a, til:0, t:String(Math.abs(d.a))});
+    if(buid){
+      m.merki.push(r);
+      if(yfir){ if(!m.stokk.length) m.stokk.push({fra:d.a, til:0, t:String(Math.abs(d.a))}); m.stokk.push({fra:0, til:r, t:String(Math.abs(r))}); }
+      else m.stokk.push({fra:d.a, til:r, t:String(Math.abs(r - d.a))});
+    }
+    return m;
+  }
+
+  SKREF({
+    titill:"Reikningur með negatífum tölum",
+    inngangur:"Reiknaðu með negatífum tölum skref fyrir skref. Talnalínan og hitamælarnir sýna hvað gerist.",
+    skrefHeiti:["Skrifa dæmið án sviga", "Finna áttina", "Reikna"],
+    efni:EFNI, skrefin:skrefin, haus:haus, mynd:mynd,
+    sjalfgefid:2,
+    tengill:function(){ return {texti:"Skoðaðu veggspjaldið „Reikningur með negatífum tölum“", slod:"veggspjald.html?v=negreikningur"}; },
+    forsidutengill:{texti:"Veggspjald: Reikningur með negatífum tölum", slod:"veggspjald.html?v=negreikningur"}
+  });
+})();
+</script>
+</body>
+</html>

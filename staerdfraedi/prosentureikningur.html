@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prósentureikningur</title>
+<link rel="stylesheet" href="../sameiginlegt.css">
+<link rel="stylesheet" href="leikjarammi.css">
+</head>
+<body class="fag-staerdfraedi">
+<script src="../efni.js"></script>
+<script src="kaflar.js"></script>
+<main class="wrap">
+  <a class="heim" href="../index.html">← Forsíða</a>
+  <!-- Upphafsskjár og lokaskjár eru teiknaðir af leikjarammi.js og leikskjárinn af skrefadferd.js -->
+  <section id="upphaf"></section>
+  <section id="leikur" class="hidden"></section>
+  <section id="lok" class="hidden"></section>
+</main>
+
+<script src="myndir.js"></script>
+<script src="myndbond.js"></script>
+<script src="leikjarammi.js"></script>
+<script src="skrefadferd.js"></script>
+<script>
+(function(){
+  "use strict";
+  function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+  function velja(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+  function B(t, n){ return "{" + t + "/" + n + "}"; }
+  /* Tala með kommu og bili í þúsundum, eins og í bókinni */
+  function T(x){ x = Math.round(x * 100) / 100; var p = String(x).split("."); return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (p[1] ? "," + p[1] : ""); }
+
+  /* Ódýrar vörur í dæmum undir 1 000 kr. og dýrari vörur í dæmum með hærra verði */
+  var ODYRT = [["Húfa", "Hún er seld"], ["Bolur", "Hann er seldur"], ["Skyrta", "Hún er seld"], ["Geisladiskur", "Hann er seldur"]];
+  var MILLI = [["Peysa", "Hún er seld"], ["Bolur", "Hann er seldur"], ["Skyrta", "Hún er seld"], ["Húfa", "Hún er seld"]];
+  var DYRT = [["Hjól", "Það er selt"], ["Tjald", "Það er selt"], ["Jakki", "Hann er seldur"], ["Bakpoki", "Hann er seldur"]];
+  var NOFN = [["Silja", "hún"], ["Tómas", "hann"], ["Sara", "hún"], ["Andrés", "hann"], ["Hanna", "hún"], ["Elías", "hann"]];
+
+  var EFNI = [
+    { id:"prosent-af-tolu", heiti:"Prósent af tölu", lysing:"Finndu fyrst 1% og margfaldaðu svo.",
+      reglur:["Heildin er 100%.","Finndu fyrst 1% með því að deila heildinni með 100.","Margfaldaðu svo 1% með fjölda prósentanna."],
+      daemi:{teg:"aftolu", p:15, N:600},
+      buatil:[
+        function(){ return {teg:"aftolu", p:velja([10, 20, 30, 40, 50, 60, 70, 80, 90]), N:100 * rnd(2, 9)}; },
+        function(){ return {teg:"aftolu", p:velja([15, 25, 35, 45, 75]), N:100 * rnd(3, 12)}; },
+        function(){ var N = 100 * rnd(2, 6), p = velja([40, 45, 55, 60]); return {teg:"aftolu", p:p, N:N, eining:"nemendur", texti:"Í skóla nokkrum eru " + N + " nemendur. Af þeim eru strákarnir " + p + "%. Hve margir eru strákarnir?"}; },
+        function(){ return {teg:"aftolu", p:velja([10, 20, 30, 40, 60]), N:50 * velja([3, 5, 7, 9])}; }
+      ] },
+
+    { id:"afslattur", heiti:"Afsláttur", lysing:"Afsláttur í krónum og verðið sem þarf að borga.",
+      reglur:["Finndu 1% af fullu verði.","Reiknaðu afsláttinn í krónum.","Afsláttur er það sem við sleppum við að borga. Dragðu hann frá fullu verði."],
+      daemi:{teg:"afslattur", p:20, N:500, vara:["Skyrta", "Hún er seld"]},
+      buatil:[
+        function(){ return {teg:"afslattur", p:velja([10, 20, 30, 50]), N:100 * rnd(2, 9), vara:velja(ODYRT)}; },
+        function(){ return {teg:"afslattur", p:velja([20, 30, 40, 60]), N:100 * rnd(10, 30), vara:velja(MILLI)}; },
+        function(){ return {teg:"afslattur", p:velja([15, 25, 35]), N:100 * rnd(4, 16), vara:velja(MILLI)}; },
+        function(){ return {teg:"afslattur", p:velja([15, 25, 35, 45]), N:1000 * rnd(4, 15), vara:velja(DYRT)}; }
+      ] },
+
+    { id:"haekkun", heiti:"Hækkun", lysing:"Verðhækkun og virðisaukaskattur.",
+      reglur:["Upphaflega verðið er 100%. Finndu 1% af því.","Reiknaðu hækkunina í krónum.","Leggðu hækkunina við upphaflega verðið."],
+      daemi:{teg:"haekkun", p:25, N:2400, texti:"Viðgerð á hjóli kostar 2 400 kr. Auk þess þarf að borga 25% virðisaukaskatt."},
+      buatil:[
+        function(){ var N = 1000 * rnd(1, 5), p = velja([10, 20, 30, 50]); return {teg:"haekkun", p:p, N:N, texti:"Spil kostar " + T(N) + " kr. Verðið hækkar um " + p + "%."}; },
+        function(){ var N = 400 * rnd(3, 12); return {teg:"haekkun", p:25, N:N, texti:"Viðgerð á síma kostar " + T(N) + " kr. Auk þess þarf að borga 25% virðisaukaskatt."}; },
+        function(){ var N = 200 * rnd(6, 20), p = velja([5, 15, 35]); return {teg:"haekkun", p:p, N:N, texti:"Miði í leikhús kostar " + T(N) + " kr. Verðið hækkar um " + p + "%."}; },
+        function(){ var N = 1000 * rnd(12, 40), p = velja([4, 6, 8, 12]); return {teg:"haekkun", p:p, N:N, texti:"Hjól kostar " + T(N) + " kr. Ári seinna hefur verðið hækkað um " + p + "%."}; }
+      ] },
+
+    { id:"hve-morg-prosent", heiti:"Hve mörg prósent?", lysing:"Skrifaðu almennt brot og finndu hundraðshlutana.",
+      reglur:["Skrifaðu fyrst almennt brot, t.d. 3 af 5 = {3/5}.","Lengdu eða styttu brotið þannig að nefnarinn verði 100.","Fjöldi hundraðshlutanna er fjöldi prósentanna, t.d. {60/100} = 60%."],
+      daemi:{teg:"hvemorg", a:3, b:5},
+      buatil:[
+        function(){ var b = velja([2, 4, 5, 10]); return {teg:"hvemorg", a:rnd(1, b - 1), b:b}; },
+        function(){ var b = velja([20, 25, 50]); return {teg:"hvemorg", a:rnd(1, b - 1), b:b}; },
+        function(){ var b = velja([200, 300, 400, 500]), k = b / 100, a = k * rnd(10, 90); return {teg:"hvemorg", a:a, b:b, texti:"Í skóla nokkrum eru " + b + " nemendur og " + a + " þeirra eru strákar. Hve mörg prósent af nemendunum eru strákar?"}; },
+        function(){ var N = 100 * velja([4, 5, 8, 10, 12, 20]), p = velja([10, 20, 25, 30, 40]), af = N * p / 100, nafn = velja(NOFN);
+          return {teg:"hvemorg", a:af, b:N, afslattur:true, verdNu:N - af, texti:nafn[0] + " kaupir peysu sem kostaði áður " + T(N) + " kr. Á útsölunni borgar " + nafn[1] + " " + T(N - af) + " kr. Hve mörg prósent er afslátturinn?"}; }
+      ] },
+
+    { id:"ad-finna-100", heiti:"Að finna 100%", lysing:"Þú veist hvað hlutinn er mikill. Finndu heildina.",
+      reglur:["Skráðu það sem þú veist, t.d. 15% eru 30 nemendur.","Finndu fyrst 1% með því að deila með fjölda prósentanna.","Margfaldaðu svo 1% með 100 til að finna 100%."],
+      daemi:{teg:"hundrad", p:15, a:30, eining:"nemendur"},
+      buatil:[
+        function(){ var p = velja([10, 20, 25, 50]), e = velja([2, 3, 4, 5, 6]); return {teg:"hundrad", p:p, a:p * e}; },
+        function(){ var p = velja([15, 30, 40, 60]), e = velja([2, 3, 4, 5]); return {teg:"hundrad", p:p, a:p * e, eining:"nemendur", texti:"Í skóla nokkrum koma " + p + "% af nemendunum með strætó. Þetta eru " + p * e + " nemendur. Hve margir nemendur eru í skólanum?"}; },
+        function(){ var p = velja([10, 20, 25]), e = velja([20, 30, 40, 50]), nafn = velja(NOFN);
+          return {teg:"hundrad", p:p, a:p * e, eining:"kr.", texti:nafn[0] + " fékk " + p + "% afslátt af minnislykli. Afslátturinn var " + T(p * e) + " kr. Hvað kostaði minnislykillinn án afsláttarins?"}; },
+        function(){ var p = velja([12, 15, 35, 45]), e = velja([2, 4, 6, 8]); return {teg:"hundrad", p:p, a:p * e}; }
+      ] }
+  ];
+
+  /* ---------- Skrefin ---------- */
+  function skrefin(d){
+    var s = [];
+    if(d.teg === "aftolu" || d.teg === "afslattur"){
+      var e = d.N / 100, r = d.p * e;
+      s.push({spurn:"Hvað er 1% af " + T(d.N) + "? Deildu með 100.", reitir:[{teg:"tala", eining:d.teg === "afslattur" ? "kr." : ""}], svar:[e],
+        ab:"1% er einn hundraðshluti. Reiknaðu " + B(T(d.N), 100) + ".", lina:"1% er " + B(T(d.N), 100) + " = " + T(e)});
+      if(d.teg === "aftolu"){
+        s.push({spurn:"Hvað er " + d.p + "%? Margfaldaðu 1% með " + d.p + ".", reitir:[{teg:"tala", eining:d.eining || ""}], svar:[r],
+          ab:"1% er " + T(e) + ". Reiknaðu " + d.p + " · " + T(e) + ".", lina:d.p + "% er " + d.p + " · " + T(e) + " = " + T(r), lok:true});
+        d.svarTexti = T(r) + (d.eining ? " " + d.eining : "");
+        return s;
+      }
+      s.push({spurn:"Hvað er afslátturinn mikill í krónum?", reitir:[{teg:"tala", eining:"kr."}], svar:[r],
+        ab:"Afslátturinn er " + d.p + "%. Margfaldaðu 1% með " + d.p + ".", lina:"Afslátturinn er " + d.p + " · " + T(e) + " = " + T(r) + " kr."});
+      s.push({spurn:"Hvað þarf að borga? Dragðu afsláttinn frá fullu verði.", reitir:[{teg:"tala", eining:"kr."}], svar:[d.N - r],
+        ab:"Reiknaðu " + T(d.N) + " − " + T(r) + ".", lina:T(d.N) + " − " + T(r) + " = " + T(d.N - r) + " kr.", lok:true});
+      d.svarTexti = T(d.N - r) + " kr.";
+      return s;
+    }
+    if(d.teg === "haekkun"){
+      var eh = d.N / 100, h = d.p * eh;
+      s.push({spurn:"Hvað er 1% af " + T(d.N) + "? Deildu með 100.", reitir:[{teg:"tala", eining:"kr."}], svar:[eh],
+        ab:"1% er einn hundraðshluti. Reiknaðu " + B(T(d.N), 100) + ".", lina:"1% er " + B(T(d.N), 100) + " = " + T(eh)});
+      s.push({spurn:"Hve margar krónur bætast við verðið?", reitir:[{teg:"tala", eining:"kr."}], svar:[h],
+        ab:"Hækkunin er " + d.p + "%. Margfaldaðu 1% með " + d.p + ".", lina:"Hækkunin er " + d.p + " · " + T(eh) + " = " + T(h) + " kr."});
+      s.push({spurn:"Hvert er verðið eftir hækkunina?", reitir:[{teg:"tala", eining:"kr."}], svar:[d.N + h],
+        ab:"Leggðu hækkunina við upphaflega verðið. Reiknaðu " + T(d.N) + " + " + T(h) + ".", lina:T(d.N) + " + " + T(h) + " = " + T(d.N + h) + " kr.", lok:true});
+      d.svarTexti = T(d.N + h) + " kr.";
+      return s;
+    }
+    if(d.teg === "hvemorg"){
+      var a = d.a, b = d.b, p = a * 100 / b;
+      if(d.afslattur) s.push({spurn:"Hve margar krónur er afslátturinn?", reitir:[{teg:"tala", eining:"kr."}], svar:[a],
+        ab:"Dragðu nýja verðið frá upphaflega verðinu. Reiknaðu " + T(b) + " − " + T(d.verdNu) + ".", lina:"Afslátturinn er " + T(b) + " − " + T(d.verdNu) + " = " + T(a) + " kr."});
+      s.push({spurn:d.afslattur ? "Skrifaðu afsláttinn sem almennt brot af upphaflega verðinu." : "Skrifaðu " + a + " af " + b + " sem almennt brot.", reitir:[{teg:"brot"}], svar:[a, b],
+        ab:d.afslattur ? "Teljarinn er afslátturinn og nefnarinn er upphaflega verðið." : "Teljarinn er " + a + " og nefnarinn er heildin, " + b + ".", lina:T(a) + " af " + T(b) + " = " + B(T(a), T(b))});
+      if(b < 100){
+        var k = 100 / b;
+        s.push({spurn:"Lengdu brotið þannig að nefnarinn verði 100.", reitir:[{teg:"brot"}], svar:[p, 100],
+          ab:b + " · " + k + " = 100. Margfaldaðu teljarann líka með " + k + ".", lina:B(a, b) + " = " + B(a + " · " + k, b + " · " + k) + " = " + B(p, 100)});
+      } else if(b > 100){
+        var k2 = b / 100;
+        s.push({spurn:"Styttu brotið þannig að nefnarinn verði 100.", reitir:[{teg:"brot"}], svar:[p, 100],
+          ab:T(b) + " : " + k2 + " = 100. Deildu líka í teljarann með " + k2 + ".", lina:B(T(a), T(b)) + " = " + B(T(a) + " : " + k2, T(b) + " : " + k2) + " = " + B(p, 100)});
+      }
+      s.push({spurn:"Hve mörg prósent eru " + B(p, 100) + "?", reitir:[{teg:"tala", eining:"%"}], svar:[p],
+        ab:"Prósent þýðir af hundraði. Teldu hundraðshlutana.", lina:B(p, 100) + " = " + p + "%", lok:true});
+      d.svarTexti = p + "%";
+      return s;
+    }
+    if(d.teg === "hundrad"){
+      var e1 = d.a / d.p, ein = d.eining || "";
+      s.push({spurn:"Hvað er 1%? Deildu " + T(d.a) + " með " + d.p + ".", reitir:[{teg:"tala", eining:ein}], svar:[e1],
+        ab:"Lituðu reitirnir eru " + d.p + ". Skiptu " + T(d.a) + " jafnt á þá.", lina:"1% er " + T(d.a) + " : " + d.p + " = " + T(e1)});
+      s.push({spurn:"Hvað er 100%? Margfaldaðu 1% með 100.", reitir:[{teg:"tala", eining:ein}], svar:[100 * e1],
+        ab:"Reitirnir eru alls 100. Reiknaðu 100 · " + T(e1) + ".", lina:"100% er 100 · " + T(e1) + " = " + T(100 * e1), lok:true});
+      d.svarTexti = T(100 * e1) + (ein ? " " + ein : "");
+      return s;
+    }
+    return s;
+  }
+
+  function haus(d){
+    if(d.teg === "aftolu") return "Hvað er " + d.p + "% af " + T(d.N) + "?";
+    if(d.teg === "afslattur") return d.vara[0] + " kostar " + T(d.N) + " kr. " + d.vara[1] + " með " + d.p + "% afslætti.";
+    if(d.teg === "haekkun") return d.texti;
+    if(d.teg === "hvemorg") return d.afslattur ? "Áður " + T(d.b) + " kr. Nú " + T(d.verdNu) + " kr." : "Hve mörg prósent " + (d.a % 10 === 1 && d.a % 100 !== 11 ? "er " : "eru ") + d.a + " af " + d.b + "?";
+    if(d.teg === "hundrad") return d.eining === "nemendur" ? d.p + "% eru " + T(d.a) + " nemendur. Hvað eru 100% margir nemendur?" : d.p + "% er " + T(d.a) + (d.eining ? " " + d.eining : ".") + " Hvað er 100%?";
+    return "";
+  }
+  function samhengi(d){
+    if(d.teg === "haekkun") return "Hve mikið hækkar verðið í krónum og hvert er verðið eftir hækkunina?";
+    if(d.texti) return d.texti;
+    if(d.teg === "afslattur") return "Hvað er afslátturinn mikill í krónum og hvað þarf að borga?";
+    return "";
+  }
+
+  function mynd(d, k){
+    if(d.teg === "afslattur" && d.p % 10 === 0){
+      var hl = [], n = d.p / 10;
+      for(var i = 10 - n; i < 10; i++) hl.push(i);
+      var m = {teg:"strimill", n:10, litad:k >= 2 ? hl : [], lit:"raud", ofan:[{vid:0, t:"0"}, {vid:10, t:T(d.N) + " kr."}], nedan:[{vid:0, t:"0%"}, {vid:10, t:"100%"}], breidd:420};
+      if(k >= 2) m.sviga = [{fra:10 - n, til:10, t:"Afsláttur " + d.p + "%", nidri:true}];
+      return m;
+    }
+    if(d.teg === "haekkun" && (d.p % 10 === 0 || d.p === 25)){
+      /* Rauðu hlutarnir eru hækkunin sem bætist aftan við verðið áður */
+      var hl2 = d.p === 25 ? 4 : 10, vid = d.p === 25 ? 1 : d.p / 10, nyir = [];
+      for(var q = hl2; q < hl2 + vid; q++) nyir.push(q);
+      return {teg:"strimill", n:hl2 + (k >= 1 ? vid : 0), litad:nyir, lit:"raud", breidd:440,
+              ofan:[{vid:0, t:"0"}, {vid:hl2, t:T(d.N)}], nedan:[{vid:0, t:"0%"}, {vid:hl2, t:"100%"}],
+              sviga:k >= 1 ? [{fra:hl2, til:hl2 + vid, t:"Hækkun " + d.p + "%", nidri:true}] : []};
+    }
+    if(d.teg === "haekkun") return {teg:"prosentunet", litir:[[d.p, "raud"]], sk:13, texti:k >= 1 ? "Hver reitur táknar " + T(d.N / 100) + "." : "100 reitir tákna " + T(d.N) + "."};
+    if(d.teg === "aftolu" || d.teg === "afslattur") return {teg:"prosentunet", litir:[[d.p, d.teg === "afslattur" ? "raud" : "bla"]], sk:13, texti:k >= 1 ? "Hver reitur táknar " + T(d.N / 100) + "." : "100 reitir tákna " + T(d.N) + "."};
+    if(d.teg === "hundrad") return {teg:"prosentunet", litir:[[d.p, "bla"]], sk:13, texti:k >= 1 ? "Hver reitur táknar " + T(d.a / d.p) + "." : d.p + " reitir tákna " + T(d.a) + "."};
+    if(d.teg === "hvemorg" && d.b <= 10) return {teg:"strimill", n:d.b, litad:d.a, lit:"bla", nedan:[{vid:0, t:"0%"}, {vid:d.b, t:"100%"}], breidd:360};
+    return null;
+  }
+
+  SKREF({
+    titill:"Prósentureikningur",
+    inngangur:"Reiknaðu með prósentum skref fyrir skref eins og í sýnidæmum bókarinnar. Oftast er best að finna fyrst 1%. Útreikningurinn birtist línu fyrir línu.",
+    skrefHeiti:["Heildin er 100%", "Finna 1%", "Margfalda"],
+    efni:EFNI, skrefin:skrefin, haus:haus, samhengi:samhengi, mynd:mynd,
+    sjalfgefid:2,
+    tengill:function(e){
+      var v = {"prosent-af-tolu":["prosentureikningur","Prósentureikningur"], "afslattur":["prosentureikningur","Prósentureikningur"], "haekkun":["verdbreytingar","Hækkun og lækkun í prósentum"], "hve-morg-prosent":["hvemorgprosent","Hve mörg prósent?"], "ad-finna-100":["hundradprosent","Að finna 100%"]}[e.id];
+      return {texti:"Skoðaðu veggspjaldið „" + v[1] + "“", slod:"veggspjald.html?v=" + v[0]};
+    },
+    forsidutengill:{texti:"Veggspjald: Prósentureikningur", slod:"veggspjald.html?v=prosentureikningur"}
+  });
+})();
+</script>
+</body>
+</html>

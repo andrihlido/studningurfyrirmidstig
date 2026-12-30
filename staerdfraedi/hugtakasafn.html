@@ -9,10 +9,6 @@
 .wrap{max-width:1180px}
 .hero{display:flex;flex-direction:column;gap:6px;margin:4px 0 20px}
 .hero p{font-size:19px}
-.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
-.filter{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.filter[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
-.search{font:inherit;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);flex:1 1 220px;max-width:340px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .hugtak{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
 .hugtak h2{margin:0;font-size:22px}
@@ -28,43 +24,45 @@
 </style>
 </head>
 <body class="fag-staerdfraedi">
-<div class="wrap">
+<script src="../efni.js"></script>
+<script src="kaflar.js"></script>
+<main class="wrap">
   <a class="heim" href="../index.html">← Forsíða</a>
   <header class="hero">
-    <h1>Hugtakasafn</h1>
-    <p class="muted">Orð og hugtök úr Stiku 3a með skýringu, dæmi og mynd.</p>
+    <div class="titilrod">
+      <h1>Hugtakasafn</h1>
+      <label for="leit" class="sr-only">Leita</label>
+      <input class="search" id="leit" type="search" placeholder="Leita, t.d. geisli" autocomplete="off">
+    </div>
+    <p class="muted">Orð og hugtök úr Stiku 3a og 3b með skýringu, dæmi og mynd.</p>
   </header>
-  <div class="tools">
-    <div class="row" id="filters" role="group" aria-label="Velja kafla"></div>
-    <label for="leit" class="sr-only">Leita</label>
-    <input class="search" id="leit" type="search" placeholder="Leita, t.d. geisli" autocomplete="off">
-  </div>
-  <main class="grid" id="listi"></main>
-</div>
+  <div class="sia" id="filters" role="group" aria-label="Velja kafla"></div>
+  <div class="grid" id="listi"></div>
+</main>
 <script src="myndir.js"></script>
 <script src="veggspjold.js"></script>
 <script src="myndbond.js"></script>
 <script>
 (function(){
   "use strict";
-  var KAFLAR = {1:"Tölur", 2:"Tölfræði og líkur", 3:"Margföldun og deiling", 4:"Rúmfræði"};
+  /* einnig: aðrir kaflar þar sem hugtakið birtist líka, t.d. einnig:[8] */
   var H = [
     /* 1. kafli */
     {o:"Sætisgildi", k:1, s:"Gildi tölustafs fer eftir því í hvaða sæti hann er.", d:"Í tölunni 25 308 táknar tölustafurinn 5 töluna 5 000 vegna þess að hann er í þúsundasætinu.", m:{teg:"saeti", tala:"25308", merkt:[1]}, v:"tugakerfid"},
     {o:"Að leysa tölu upp eftir sætum", k:1, s:"Að skrá hvað hver tölustafur táknar.", d:"78 412,564 = 70 000 + 8 000 + 400 + 10 + 2 + 0,5 + 0,06 + 0,004", v:"tugakerfid"},
-    {o:"Tugabrot", k:1, s:"Tala með kommu. Aftan við kommuna koma tíundu hlutar, hundraðshlutar og þúsundustu hlutar.", d:"0,1 = 0,10: 1 tíundi hluti = 10 hundraðshlutar", m:{teg:"saeti", tala:"3,25"}, v:"tugakerfid"},
+    {o:"Tugabrot", k:1, s:"Tala með kommu. Aftan við kommuna koma tíundu hlutar, hundraðshlutar og þúsundustu hlutar.", d:"0,1 = 0,10 því að einn tíundi hluti er sama og 10 hundraðshlutar.", m:{teg:"saeti", tala:"3,25"}, v:"tugakerfid"},
     {o:"Negatífar tölur", k:1, s:"Tölur sem eru minni en 0. Tölur sem eru stærri en 0 kallast pósitífar tölur.", d:"Mismunurinn á −20 og 15 er 35.", m:{teg:"talnalina", fra:-5, til:5, merki:[-5,-2]}, v:"negatifar"},
     {o:"Námundun og slumpreikningur", k:1, s:"Að námunda er að finna nálæga tölu sem er þægilegri, t.d. að næstu heilu tölu, næsta tíunda hluta eða næsta hundraði. Í slumpreikningi er reiknað með námunduðum tölum.", d:"17,48 kg námundað að næsta tíunda hluta er 17,5 kg.", v:"namundun"},
-    {o:"Talnaruna", k:1, s:"Tölur í röð sem fylgja ákveðinni reglu.", d:"0,001 – 0,004 – 0,007 – 0,010 … Reglan er að leggja 0,003 við.", v:"talnarunur"},
+    {o:"Talnaruna", k:1, einnig:[8], s:"Tölur í röð sem fylgja ákveðinni reglu.", d:"0,001 – 0,004 – 0,007 – 0,010 … Reglan er að leggja 0,003 við.", v:"talnarunur"},
     {o:"Summa", k:1, s:"Svarið þegar tölur eru lagðar saman.", d:"6 + 4 = 10. Summan er 10."},
     {o:"Mismunur", k:1, s:"Svarið þegar tala er dregin frá annarri tölu.", d:"10 − 4 = 6. Mismunurinn er 6."},
     {o:"Svigar í reikningi", k:1, s:"Það sem er inni í sviga er reiknað fyrst.", d:"65 − (32 − 17) = 65 − 15 = 50", v:"forgangsrod", l:{t:"Forgangsröð reikniaðgerða", s:"forgangsrod.html"}},
     {o:"Milljón og milljarður", k:1, s:"Milljón er þúsund þúsund. Milljarður er þúsund milljónir.", d:"1 milljón = 1 000 000 og 1 milljarður = 1 000 000 000"},
     /* 2. kafli */
     {o:"Gögn", k:2, s:"Upplýsingar sem er safnað í tölfræðilegri könnun. Þeim er safnað með athugunum, spurningakönnunum eða tilraunum."},
-    {o:"Tíðasta gildi", k:2, s:"Talan sem kemur oftast fyrir.", d:"5,42 – 5,42 – 5,43 – 5,46 – 5,47: tíðasta gildið er 5,42.", v:"midsaekni"},
-    {o:"Miðgildi", k:2, s:"Talan í miðjunni þegar tölunum er raðað í stækkandi röð. Ef tvær tölur eru í miðjunni er miðgildið talan mitt á milli þeirra.", d:"5,42 – 5,42 – 5,43 – 5,46 – 5,47: miðgildið er 5,43.", v:"midsaekni"},
-    {o:"Meðaltal", k:2, s:"Gildið sem fæst ef öllum tölunum í safni er skipt jafnt. Leggðu allar tölurnar saman og deildu með fjölda talnanna.", d:"4, 3 og 8: (4 + 3 + 8) : 3 = 15 : 3 = 5", m:{teg:"sulurit", gildi:[4,3,8], max:8, lina:5}, v:"midsaekni"},
+    {o:"Tíðasta gildi", k:2, s:"Talan sem kemur oftast fyrir.", d:"5,42 – 5,42 – 5,43 – 5,46 – 5,47: tíðasta gildið er 5,42.", v:"midsaekni", l:{t:"Tíðasta gildi, miðgildi og meðaltal", s:"midgildi-og-medaltal.html?efni=tidasta-gildi"}},
+    {o:"Miðgildi", k:2, s:"Talan í miðjunni þegar tölunum er raðað í stækkandi röð. Ef tvær tölur eru í miðjunni er miðgildið talan mitt á milli þeirra.", d:"5,42 – 5,42 – 5,43 – 5,46 – 5,47: miðgildið er 5,43.", v:"midsaekni", l:{t:"Tíðasta gildi, miðgildi og meðaltal", s:"midgildi-og-medaltal.html?efni=midgildi,tvaer-i-midjunni"}},
+    {o:"Meðaltal", k:2, s:"Gildið sem fæst ef öllum tölunum í safni er skipt jafnt. Leggðu allar tölurnar saman og deildu með fjölda talnanna.", d:"Meðaltal talnanna 4, 3 og 8 er (4 + 3 + 8) : 3 = 15 : 3 = 5.", m:{teg:"sulurit", gildi:[4,3,8], max:8, lina:5}, v:"midsaekni", l:{t:"Tíðasta gildi, miðgildi og meðaltal", s:"midgildi-og-medaltal.html?efni=medaltal"}},
     {o:"Miðsækni", k:2, s:"Tíðasta gildi, miðgildi og meðaltal eru gildi sem lýsa miðsækni. Þau segja til um hvar „miðjan“ er í safni gagna.", v:"midsaekni"},
     {o:"Tíðnitafla", k:2, s:"Tafla sem sýnir hve oft hvert gildi kemur fyrir. Oft eru talningarstrik skráð fyrst og svo talin.", m:{teg:"tafla", haus:["Litur","Fjöldi"], radir:[["Rauður","4"],["Blár","7"],["Grænn","2"]]}},
     {o:"Súlurit", k:2, s:"Í súluriti eru rétthyrndar súlur, ein súla fyrir hvern flokk. Hæð súlunnar sýnir fjöldann.", m:{teg:"sulurit", gildi:[4,2,5,3]}, v:"myndrit"},
@@ -73,7 +71,7 @@
     {o:"Líkur", k:2, s:"Líkur segja til um möguleikana á því að atburður eigi sér stað. Þær eru skráðar með tölu frá 0 upp í 1.", d:"4 af 10 plómum eru gular. Líkurnar á að fá gula plómu eru {4/10} = {2/5}.", m:{teg:"plomur", gular:4, raudar:6, merkja:true}, v:"likur"},
     /* 3. kafli */
     {o:"Hlutfall", k:3, s:"Hlutfall sýnir samanburð á tveimur söfnum, t.d. 3 : 2. Röðin skiptir máli.", d:"12 : 8 fullstytt er 3 : 2.", v:"hlutfoll"},
-    {o:"Hraði", k:3, s:"Hraði segir hve langt er farið á ákveðnum tíma.", d:"50 m á 5 sekúndum: 50 : 5 = 10. Hraðinn er 10 m/sek."},
+    {o:"Hraði", k:3, s:"Hraði segir hve langt er farið á ákveðnum tíma.", d:"Anna hleypur 50 m á 5 sekúndum. Hraðinn er 50 : 5 = 10 m/sek."},
     {o:"Fjöldi möguleika", k:3, s:"Þegar pör eru mynduð úr tveimur hópum er fjöldi mismunandi para fundinn með því að margfalda saman fjöldann í hópunum.", d:"3 stelpur og 2 strákar: 3 · 2 = 6 pör.", v:"moguleikar"},
     {o:"Þáttur og margfeldi", k:3, s:"Tölurnar sem eru margfaldaðar saman kallast þættir. Svarið kallast margfeldi.", d:"þáttur · þáttur = margfeldi: 4 · 6 = 24", v:"frumtolur"},
     {o:"Þættir tölu", k:3, s:"Tölurnar sem ganga upp í töluna án afgangs.", d:"Þættir tölunnar 12 eru 1, 2, 3, 4, 6 og 12.", v:"frumtolur"},
@@ -82,21 +80,21 @@
     {o:"Rúðunet", k:3, s:"Tölunum er skipt í hluta og hver reitur margfaldaður. Svo er allt lagt saman.", d:"22 · 12 = 200 + 20 + 40 + 4 = 264", m:{teg:"rudunet", a:[20,2], b:[10,2]}, v:"margfoldun"},
     {o:"Afgangur", k:3, s:"Það sem er eftir þegar deilingu er lokið. Afgangurinn er alltaf minni en talan sem deilt er með.", d:"447 : 6 = 74 og 3 afgangs.", v:"deiling"},
     {o:"Forgangsröð reikniaðgerða", k:3, s:"Svigar fyrst, síðan margföldun og deiling, síðast samlagning og frádráttur.", d:"60 + 5 · 4 = 60 + 20 = 80", v:"forgangsrod", l:{t:"Forgangsröð reikniaðgerða", s:"forgangsrod.html"}},
-    {o:"Jafna", k:3, s:"Í jöfnu er jafnaðarmerki. Það sem stendur vinstra megin við merkið er jafnt því sem stendur hægra megin.", d:"x + 12 = 30 er jafna. Vinstri hliðin er x + 12 og hægri hliðin er 30.", v:"jofnur", l:{t:"Hvaða tölu táknar x?", s:"hvada-tolu-taknar-x.html"}},
-    {o:"Jafnaðarmerki", k:3, s:"Merkið =. Það segir að báðar hliðar þess séu jafnar.", d:"3 · 4 = 12. Báðar hliðarnar eru 12.", v:"jofnur", l:{t:"Hvaða tölu táknar x?", s:"hvada-tolu-taknar-x.html"}},
-    {o:"Óþekkt tala", k:3, s:"Tala sem við vitum ekki hver er. Hún er oft táknuð með bókstaf, t.d. x.", d:"Í jöfnunni x + 12 = 30 táknar x töluna 18, því að 18 + 12 = 30.", v:"jofnur", l:{t:"Hvaða tölu táknar x?", s:"hvada-tolu-taknar-x.html"}},
+    {o:"Jafna", k:3, einnig:[8], s:"Í jöfnu er jöfnumerki. Það sem stendur vinstra megin við merkið er jafnt því sem stendur hægra megin.", d:"_x_ + 12 = 30 er jafna. Vinstri hliðin er _x_ + 12 og hægri hliðin er 30.", v:"jofnur", l:{t:"Hvaða tölu táknar x?", s:"hvada-tolu-taknar-x.html"}},
+    {o:"Jöfnumerki", k:3, einnig:[8], s:"Merkið =. Það segir að jafn mikið sé báðum megin við það. Merkið er líka kallað jafnaðarmerki.", d:"3 · 4 = 12. Báðar hliðarnar eru 12.", v:"jofnur", l:{t:"Hvaða tölu táknar x?", s:"hvada-tolu-taknar-x.html"}},
+    {o:"Óþekkt tala", k:3, einnig:[8], s:"Tala sem við vitum ekki hver er. Hún er oft táknuð með bókstaf, t.d. _x_.", d:"Í jöfnunni _x_ + 12 = 30 táknar _x_ töluna 18, því að 18 + 12 = 30.", v:"jofnur", l:{t:"Hvaða tölu táknar x?", s:"hvada-tolu-taknar-x.html"}},
     /* 4. kafli */
     {o:"Horn", k:4, s:"Horn myndast af tveimur strikum með sameiginlegan upphafspunkt.", m:{teg:"horn", horn:50}},
     {o:"Rétt horn", k:4, s:"Horn sem er 90°. Það er merkt með litlum ferningi.", m:{teg:"horn", horn:90}},
     {o:"Hvasst horn", k:4, s:"Horn sem er minna en 90°.", m:{teg:"horn", horn:40, merki:"40°"}},
     {o:"Gleitt horn", k:4, s:"Horn sem er stærra en 90°.", m:{teg:"horn", horn:130, merki:"130°"}},
     {o:"Gráðubogi", k:4, s:"Áhald til að mæla og teikna horn. Á honum eru tveir kvarðar. Lestu af þeim sem byrjar á 0 við annan arm hornsins."},
-    {o:"Grannhorn", k:4, s:"Tvö horn hlið við hlið á beinu striki. Þau eru samtals 180°.", m:{teg:"grannhorn", t:60}},
-    {o:"Topphorn", k:4, s:"Þegar tvö bein strik skerast myndast fjögur horn. Horn sem snúa hvort á móti öðru kallast topphorn og eru jafn stór.", d:"∠a = ∠c og ∠b = ∠d", m:{teg:"topphorn", t:50}},
+    {o:"Grannhorn", k:4, s:"Tvö horn hlið við hlið á beinu striki. Þau eru samtals 180°.", m:{teg:"grannhorn", t:60}, l:{t:"Að finna horn", s:"ad-finna-horn.html?efni=beint-strik"}},
+    {o:"Topphorn", k:4, s:"Þegar tvö bein strik skerast myndast fjögur horn. Horn sem snúa hvort á móti öðru kallast topphorn og eru jafn stór.", d:"∠a = ∠c og ∠b = ∠d", m:{teg:"topphorn", t:50}, l:{t:"Að finna horn", s:"ad-finna-horn.html?efni=topphorn"}},
     {o:"Hornréttar línur", k:4, s:"Tvær línur sem skerast þannig að rétt horn, 90°, myndast eru hornréttar hvor á aðra.", m:{teg:"hornrett"}},
     {o:"Samsíða línur", k:4, s:"Strik eða línur sem skerast aldrei.", m:{teg:"samsida"}},
     {o:"Hornalína", k:4, s:"Strik milli tveggja gagnstæðra horna í marghyrningi, þó ekki strik sem mynda hliðar hans.", m:{teg:"form", w:230, h:160, pts:[[25,130],[155,130],[205,40],[75,40]], hornalina:[0,2], nofn:["A","B","C","D"]}},
-    {o:"Réttsælis og rangsælis", k:4, s:"Réttsælis er í sömu átt og vísarnir á klukku. Rangsælis er í öfuga átt. Snúningur er mældur í gráðum.", m:{teg:"att"}},
+    {o:"Réttsælis og rangsælis", k:4, einnig:[8], s:"Réttsælis er í sömu átt og vísarnir á klukku. Rangsælis er í öfuga átt. Snúningur er mældur í gráðum.", m:{teg:"att"}},
     {o:"Hringferill", k:4, s:"Línan sem afmarkar hringinn. Alls staðar er jafn langt frá miðju hringsins að hringferlinum.", m:{teg:"hringur", merkt:"ferill"}, v:"hringur"},
     {o:"Miðja hrings", k:4, s:"Punkturinn sem er jafn langt frá öllum punktum á hringferlinum.", m:{teg:"hringur", merkt:"midja"}, v:"hringur"},
     {o:"Geisli", k:4, s:"Fjarlægðin frá miðju hrings að hringferlinum.", d:"Þvermálið er tvöfalt lengra en geislinn.", m:{teg:"hringur", merkt:"geisli"}, v:"hringur"},
@@ -106,10 +104,10 @@
     {o:"Hringfari", k:4, s:"Áhald til að teikna hringi og boga. Bilið milli armanna er geisli hringsins.", v:"hringur"},
     {o:"Miðþverill", k:4, s:"Strik sem er mitt á milli A og B og hornrétt á strikið AB.", m:{teg:"midthverill"}},
     {o:"Marghyrningur", k:4, s:"Flatarmynd sem afmarkast af beinum strikum, t.d. þríhyrningur, ferhyrningur og fimmhyrningur.", m:{teg:"form", w:220, h:150, pts:[[45,135],[165,135],[195,70],[105,15],[15,70]]}},
-    {o:"Hornasumma", k:4, s:"Summa allra hornanna í marghyrningi. Í þríhyrningi er hún 180° og í ferhyrningi 360°.", d:"∠A + ∠B + ∠C = 180°", m:{teg:"thri", A:50, B:70, merki:{A:"50°", B:"70°", C:"60°"}, w:260, h:170, pad:34}, v:"hornasumma"},
+    {o:"Hornasumma", k:4, s:"Summa allra hornanna í marghyrningi. Í þríhyrningi er hún 180° og í ferhyrningi 360°.", d:"∠A + ∠B + ∠C = 180°", m:{teg:"thri", A:50, B:70, merki:{A:"50°", B:"70°", C:"60°"}, w:260, h:170, pad:34}, v:"hornasumma", l:{t:"Að finna horn", s:"ad-finna-horn.html?efni=thrihyrningar,ferhyrningar"}},
     {o:"Rétthyrndur þríhyrningur", k:4, s:"Þríhyrningur með eitt rétt horn.", d:"∠A = 90°", m:{teg:"thri", A:90, B:35, rett:"A", w:240, h:160, pad:30}, v:"formin"},
     {o:"Jafnhliða þríhyrningur", k:4, s:"Allar hliðar eru jafn langar og öll hornin eru 60°.", d:"∠A = ∠B = ∠C og AB = BC = AC", m:{teg:"thri", A:60, B:60, jafnar:[0,1,2], w:240, h:170, pad:30}, v:"formin"},
-    {o:"Jafnarma þríhyrningur", k:4, s:"Tvær hliðar eru jafn langar og tvö horn eru jafn stór.", d:"∠A = ∠B og AC = BC", m:{teg:"thri", A:70, B:70, jafnar:[1,2], w:240, h:170, pad:30}, v:"formin"},
+    {o:"Jafnarma þríhyrningur", k:4, s:"Tvær hliðar eru jafn langar og tvö horn eru jafn stór.", d:"∠A = ∠B og AC = BC", m:{teg:"thri", A:70, B:70, jafnar:[1,2], w:240, h:170, pad:30}, v:"formin", l:{t:"Að finna horn", s:"ad-finna-horn.html?efni=jafnarma"}},
     {o:"Rétthyrningur", k:4, s:"Ferhyrningur með fjögur rétt horn.", m:{teg:"form", w:220, h:150, pts:[[25,125],[195,125],[195,35],[25,35]], rett:[0,1,2,3]}, v:"formin"},
     {o:"Ferningur", k:4, s:"Rétthyrningur þar sem allar hliðar eru jafn langar.", m:{teg:"form", w:220, h:150, pts:[[60,135],[160,135],[160,35],[60,35]], rett:[0,1,2,3], jafnar:[[0,1],[1,1],[2,1],[3,1]]}, v:"formin"},
     {o:"Samsíðungur", k:4, s:"Ferhyrningur með tvö pör af samsíða hliðum. Gagnstæð horn eru jafn stór og gagnstæðar hliðar jafn langar.", d:"∠A = ∠C og ∠B = ∠D", m:{teg:"form", w:230, h:160, pts:[[25,130],[155,130],[205,40],[75,40]], samsida:[[0,1],[2,1],[1,2],[3,2]], nofn:["A","B","C","D"]}, v:"formin"},
@@ -117,42 +115,112 @@
     {o:"Trapisa", k:4, s:"Ferhyrningur með eitt par af samsíða hliðum.", m:{teg:"form", w:230, h:150, pts:[[20,125],[210,125],[165,45],[65,45]], samsida:[[0,1],[2,1]]}, v:"formin"},
     {o:"Eins form", k:4, s:"Myndir sem hafa sama form og eru af sömu stærð. Þær hafa jafn langar hliðar og jafn stór horn.", m:[{teg:"form", w:118, h:100, pts:[[12,84],[104,84],[44,18]]},{teg:"form", w:118, h:100, pts:[[12,84],[104,84],[44,18]]}]},
     {o:"Einslaga form", k:4, s:"Myndir sem hafa sama form en eru misstórar. Hornin eru jafn stór og allar hliðarnar margfaldaðar með sömu tölu.", m:{teg:"einslaga", a:[2,3,"2 cm","3 cm"], b:[4,6,"4 cm","6 cm"], sc:16}, v:"maelikvardi"},
-    {o:"Mælikvarði", k:4, s:"Segir hve mörgum sinnum lengdir hafa verið stækkaðar eða minnkaðar. Fyrri talan á við teikninguna og seinni talan raunveruleikann.", d:"1 : 100 er minnkun og 2 : 1 er stækkun.", v:"maelikvardi"}
+    {o:"Mælikvarði", k:4, s:"Segir hve mörgum sinnum lengdir hafa verið stækkaðar eða minnkaðar. Fyrri talan á við teikninguna og seinni talan raunveruleikann.", d:"1 : 100 er minnkun og 2 : 1 er stækkun.", v:"maelikvardi"},
+    /* 5. kafli */
+    {o:"Mælieiningar", k:5, s:"Einingar sem notaðar eru við mælingar. Lengd er mæld í millimetrum (mm), sentimetrum (cm), desimetrum (dm), metrum (m) og kílómetrum (km). Þegar farið er í minni einingu er margfaldað en deilt þegar farið er í stærri einingu.", d:"1 m = 10 dm = 100 cm = 1 000 mm og 1 km = 1 000 m", m:{teg:"einingar", einingar:["m","dm","cm","mm"], bil:44}, v:"maelieiningar"},
+    {o:"Ummál", k:5, s:"Lengdin allan hringinn í kringum mynd. Ummálið er fundið með því að leggja saman lengdir allra hliðanna.", d:"Ef _l_ = 9 m og _b_ = 7 m er ummál rétthyrningsins 9 + 7 + 9 + 7 = 32 m.", m:{teg:"flatarmynd", pts:[[0,0],[9,0],[9,7],[0,7]], hlidar:{0:"9 m", 1:"7 m", 2:"9 m", 3:"7 m"}, max:[150,110]}, v:"flatarmal"},
+    {o:"Reglulegur marghyrningur", k:5, s:"Í reglulegum marghyrningi eru allar hliðarnar jafn langar og öll hornin jafn stór. Ummálið er lengd einnar hliðar sinnum fjöldi hliðanna.", d:"Reglulegur fimmhyrningur með 12 cm langar hliðar: _U_ = 5 · 12 = 60 cm", m:{teg:"flatarmynd", pts:[[0,0],[4,0],[5.236,3.804],[2,6.155],[-1.236,3.804]], jafnar:[[0,1],[1,1],[2,1],[3,1],[4,1]], hlidar:{0:"12 cm"}, max:[140,110]}, v:"flatarmal"},
+    {o:"Flatarmál", k:5, s:"Stærð flatar. Flatarmál er mælt í einingum eins og fersentimetrum (cm²), fermetrum (m²) og ferkílómetrum (km²).", d:"Ef _l_ = 6 cm og _b_ = 3 cm er flatarmál rétthyrningsins 6 · 3 = 18 cm².", m:{teg:"flatarmynd", pts:[[0,0],[6,0],[6,3],[0,3]], rudunet:"inni", hlidar:{0:"6 cm", 3:"3 cm"}, max:[170,90]}, v:"flatarmal"},
+    {o:"Formúla", k:5, einnig:[8], s:"Reikniregla sem er skrifuð með tölum og bókstöfum. Formúla sýnir tengsl milli stærða. Í henni er jöfnumerki.", d:"_F_ = _l_ · _b_. Ef lengdin _l_ og breiddin _b_ eru þekktar getum við reiknað út flatarmálið _F_.", v:"flatarmal"},
+    {o:"Grunnlína og hæð", k:5, s:"Í þríhyrningi eru notuð heitin grunnlína (_g_) og hæð (_h_). Grunnlínan og hæðin eru hornréttar hvor á aðra.", m:{teg:"flatarmynd", pts:[[0,0],[8,0],[3,4]], strik:[{a:[3,4], b:[3,0], merki:"_h_", rettVid:[8,0]}], hlidar:{0:"_g_"}, max:[170,90]}, v:"thrihyrningur"},
+    {o:"Flatarmál þríhyrnings", k:5, s:"Flatarmál þríhyrnings er helmingurinn af flatarmáli rétthyrnings með sömu grunnlínu og hæð: _F_ = {_g_ · _h_/2}", d:"Ef _g_ = 8 cm og _h_ = 4 cm er _F_ = {8 · 4/2} = 16 cm².", m:{teg:"flatarmynd", pts:[[0,0],[8,0],[8,4],[0,4]], fylla:"#FFFFFF", svaedi:[{pts:[[0,0],[8,0],[3,4]], lit:"#FCEFB4", utlina:true}], strik:[{a:[3,4], b:[3,0], rettVid:[8,0]}], hlidar:{0:"8 cm", 1:"4 cm"}, max:[170,90]}, v:"thrihyrningur"},
+    {o:"Flatarmál samsíðungs", k:5, s:"Ef þríhyrningurinn öðrum megin er fluttur yfir á hina hliðina verður samsíðungurinn að rétthyrningi: _F_ = _g_ · _h_.", d:"Ef _g_ = 6 cm og _h_ = 4 cm er _F_ = 6 · 4 = 24 cm².", m:{teg:"flatarmynd", pts:[[0,0],[6,0],[8,4],[2,4]], svaedi:[{pts:[[0,0],[2,0],[2,4]], lit:"#E3D7F3", utlina:true},{pts:[[6,0],[8,0],[8,4]], strikad:true}], strik:[{a:[2,4], b:[2,0]}], orv:{fra:[1,0], til:[7,0]}, max:[170,80]}, v:"thrihyrningur"},
+    {o:"Samsett mynd", k:5, s:"Mynd sem er sett saman úr einföldum myndum, t.d. rétthyrningum og þríhyrningum. Myndinni er skipt í hluta og flatarmál hlutanna lagt saman.", d:"3 · 6 + 5 · 4 = 18 + 20 = 38 m²", m:{teg:"flatarmynd", pts:[[0,0],[8,0],[8,4],[3,4],[3,6],[0,6]], svaedi:[{pts:[[0,0],[3,0],[3,6],[0,6]], lit:"#BFE3F5"},{pts:[[3,0],[8,0],[8,4],[3,4]], lit:"#F9D0E1"}], strik:[{a:[3,4], b:[3,0]}], hlidar:{0:"8 m", 1:"4 m", 4:"3 m", 5:"6 m"}, max:[150,100]}, v:"samsettar"},
+    {o:"Réttstrendingur", k:5, s:"Þrívítt form þar sem allir hliðarfletir eru hornréttir á rétthyrnda grunnfleti. Við getum kallað réttstrendinginn kassa.", m:{teg:"kassi", l:6, b:4, h:3, falin:true, max:[170,110]}, v:"yfirbord"},
+    {o:"Teningur", k:5, s:"Réttstrendingur þar sem allar hliðarnar eru jafn langar. Fletirnir sex eru eins ferningar.", d:"Rúmmál tenings: _R_ = _a_ · _a_ · _a_", m:{teg:"kassi", l:4, b:4, h:4, merki:{l:"_a_"}, max:[120,110]}, v:"rummal"},
+    {o:"Þrístrendingur", k:5, s:"Þrívítt form sem hefur þríhyrnda grunnfleti. Hliðarfletirnir eru rétthyrningar."},
+    {o:"Píramídi", k:5, s:"Þrívítt form með marghyrndan botn og þríhyrnda hliðarfleti sem mætast í einum punkti efst.", d:"Píramídi með ferningslaga botn hefur fimm fleti.", m:{teg:"piramidi", a:5, hT:4, max:[160,120]}, v:"yfirbord"},
+    {o:"Útflatt form", k:5, s:"Allir fletir þrívíðs forms teiknaðir hlið við hlið. Ef útflatta formið er klippt út og brotið saman verður það aftur þrívítt.", m:{teg:"utflatt", l:6.5, b:4, h:3, max:[230,130]}, v:"yfirbord"},
+    {o:"Yfirborðsflatarmál", k:5, s:"Samanlagt flatarmál allra flata þrívíðs forms.", d:"Ef _l_ = 6,5 cm, _b_ = 4,0 cm og _h_ = 3,0 cm er yfirborðsflatarmál kassans 52 + 39 + 24 = 115 cm².", m:{teg:"kassi", l:6.5, b:4, h:3, litir:true, max:[170,110]}, v:"yfirbord"},
+    {o:"Rúmmál", k:5, s:"Stærð rúmmyndar. Rúmmál er mælt í rúmsentimetrum (cm³), rúmdesimetrum (dm³) og rúmmetrum (m³).", d:"_R_ = _l_ · _b_ · _h_. Ef _l_ = 6 cm, _b_ = 3 cm og _h_ = 5 cm er rúmmál kassans 6 · 3 · 5 = 90 cm³.", m:{teg:"kubbar", l:6, b:3, h:5, kv:18}, v:"rummal"},
+    {o:"Lítri", k:5, s:"1 lítri er jafn mikið og 1 dm³, þ.e. teningur með 10 cm langar hliðar.", d:"Ílát sem er 15 dm³ rúmar 15 lítra.", m:{teg:"kassi", l:10, b:10, h:10, merki:{l:"10 cm", h:"10 cm"}, textar:{fram:"1 dm³"}, max:[120,110]}, v:"rummal"},
+    {o:"Tímaeiningar", k:5, s:"Tími er mældur í klukkustundum (klst.), mínútum (mín.) og sekúndum (sek.).", d:"1 klst. = 60 mín. og 1 mín. = 60 sek. Korter er 15 mín.", m:{teg:"klukka", t:"14:15", r:56}, v:"timi"},
+    {o:"Brottfarartími og komutími", k:5, s:"Brottfarartími segir hvenær lagt er af stað. Komutími segir hvenær komið er á áfangastað.", d:"Brottfarartími kl. 07:20 og komutími kl. 10:20. Ferðin tók 3 klst.", m:{teg:"timalina", fra:"07:20", til:"10:20", hopp:[{fra:"07:20", til:"10:20", t:"3 klst."}], breidd:300}, v:"timi"},
+    {o:"Vegalengd", k:5, s:"Hve langt er farið. Við finnum vegalengdina með því að margfalda hraðann með tímanum sem ferðin tekur.", d:"Maður hjólar 15 km á klukkustund í 3 klst. Vegalengdin er 3 · 15 = 45 km.", v:"hradi"},
+    {o:"Meðalhraði", k:5, s:"Hraðinn að meðaltali á allri leiðinni. Við finnum meðalhraðann með því að deila í vegalengdina með tímanum sem ferðin tekur.", d:"Bíl er ekið 420 km á 6 klst. Meðalhraðinn er 420 : 6 = 70 km/klst.", v:"hradi"},
+    {o:"km/klst. og m/sek.", k:5, s:"km/klst. segir hve marga kílómetra er farið á einni klukkustund. m/sek. segir hve marga metra er farið á einni sekúndu.", d:"Lára hleypur 60 m á 10 sekúndum. Hraðinn er 60 : 10 = 6 m/sek.", m:{teg:"ferdarit", klst:3, km:240, skref:80, linur:[{pts:[[0,0],[3,240]]}], lesa:[[1,80]], breidd:250}, v:"hradi"},
+    /* 6. kafli */
+    {o:"Almennt brot", k:6, s:"Tala sem sýnir hluta af heild eða hluta af safni. Talan fyrir ofan strikið er teljari og talan fyrir neðan strikið er nefnari.", d:"Ef 3 hlutar af 8 eru litaðir er litaði hlutinn {3/8}.", m:{teg:"brotamynd", form:"hringur", n:8, heildir:[3], merki:["{3/8}"], sk:40}, v:"brot"},
+    {o:"Teljari og nefnari", k:6, s:"Nefnarinn segir í hve marga jafn stóra hluta heildinni er skipt. Teljarinn segir hve marga af þessum hlutum brotið sýnir.", d:"Í brotinu {2/5} er 2 teljari og 5 nefnari.", m:{teg:"brotamynd", form:"rett", n:5, heildir:[2], merki:["{2/5}"], sk:30}, v:"brot"},
+    {o:"Helmingur, þriðjungur og fjórðungur", k:6, s:"Heiti á brotunum {1/2}, {1/3} og {1/4}.", d:"Helmingurinn af 200 kr. er 100 kr. og fjórðungurinn er 50 kr.", m:{teg:"brotamynd", form:"hringur", n:[2,3,4], heildir:[1,1,1], merki:["{1/2}","{1/3}","{1/4}"], sk:32}, v:"brot"},
+    {o:"Jafngild brot", k:6, s:"Brot sem eru jafn stór. Þegar brot er lengt eða stytt kemur fram nýtt brot sem er jafngilt fyrra brotinu.", d:"{1/2} = {2/4} = {3/6}", m:{teg:"brotamynd", form:"hringur", n:[2,4,6], heildir:[1,2,3], sk:32}, v:"jafngild"},
+    {o:"Lenging", k:6, s:"Við lengjum brot með því að margfalda teljara og nefnara með sömu tölu.", d:"{3/4} = {3 · 25/4 · 25} = {75/100}", v:"jafngild"},
+    {o:"Stytting", k:6, s:"Við styttum brot með því að deila í teljara og nefnara með sömu tölu. Brot er fullstytt þegar ekki er hægt að stytta það meira.", d:"{75/100} = {75 : 25/100 : 25} = {3/4}", v:"jafngild"},
+    {o:"Samnefnd brot", k:6, s:"Brot sem hafa sama nefnara. Þá má leggja saman teljarana eða draga annan frá hinum. Brot með ólíka nefnara eru ósamnefnd.", d:"{3/12} + {4/12} = {7/12}", v:"brotsamlagning"},
+    {o:"Samnefnari", k:6, s:"Tala sem allir nefnararnir ganga upp í. Brotin eru lengd þannig að samnefnarinn verði nefnari þeirra allra.", d:"Talan 20 er samnefnari brotanna {3/4}, {2/5} og {7/10} því að 4, 5 og 10 ganga allir upp í 20.", v:"brotsamlagning"},
+    {o:"Prósent", k:6, s:"Prósent þýðir af hundraði eða hundraðshluti. 1 prósent = 1% = {1/100} = 0,01.", d:"40 af 100 = {40/100} = 0,40 = 40%", m:{teg:"prosentunet", litir:[[40,"bla"]], sk:12}, v:"prosent"},
+    {o:"Heild", k:6, s:"Allur hópurinn, allt verðið eða allt magnið sem við finnum hluta af. Heildin er alltaf 100%.", d:"Ef skyrta kostar 500 kr. eru 500 kr. 100%.", m:{teg:"strimill", n:10, litad:0, ofan:[{vid:0,t:"0"},{vid:10,t:"500 kr."}], nedan:[{vid:0,t:"0%"},{vid:10,t:"100%"}], breidd:300}, v:"prosentureikningur"},
+    {o:"Afsláttur", k:6, s:"Afsláttur er það sem við sleppum við að borga. Hann er oft gefinn upp í prósentum.", d:"Skyrta kostar 500 kr. og afslátturinn er 20%. Þá er 1% af verðinu 5 kr. og afslátturinn er 20 · 5 = 100 kr. Það þarf að borga 500 − 100 = 400 kr.", v:"prosentureikningur"},
+    /* 7. kafli – Reikningur */
+    {o:"Virðisaukaskattur", k:7, s:"Skattur sem bætist við verð á vöru eða þjónustu. Hann er reiknaður sem prósent af verðinu.", d:"Viðgerð kostar 2 400 kr. og skatturinn er 25%. Þá er skatturinn 600 kr. og viðgerðin kostar samtals 3 000 kr.", v:"verdbreytingar"},
+    {o:"Vextir", k:7, s:"Peningar sem bankinn borgar þér fyrir að geyma peninga hjá honum. Ef þú tekur lán borgar þú bankanum vexti. Vextir eru gefnir upp í prósentum.", d:"Þú leggur 10 000 kr. í banka og færð 6% vexti á ári. Eftir eitt ár hefur þú fengið 600 kr. í vexti."},
+    {o:"Tekjur, gjöld og hagnaður", k:7, s:"Tekjur eru peningar sem koma inn og gjöld eru peningar sem fara út. Hagnaður er mismunurinn á tekjum og gjöldum.", d:"Tekjurnar eru 6 200 kr. og gjöldin 2 500 kr. Hagnaðurinn er 6 200 − 2 500 = 3 700 kr."},
+    {o:"Um það bil (≈)", k:7, s:"Táknið ≈ er notað þegar tala er námunduð. Það merkir að tölurnar eru næstum því jafn stórar.", d:"6 890 ≈ 7 000", v:"slump"},
+    {o:"Reikniaðgerðirnar fjórar", k:7, s:"Samlagning, frádráttur, margföldun og deiling. Svarið í samlagningu kallast summa, svarið í frádrætti mismunur og svarið í margföldun margfeldi.", m:{teg:"tafla", haus:["Reikniaðgerð","Dæmi"], radir:[["Samlagning","6 + 2 = 8"],["Frádráttur","6 − 2 = 4"],["Margföldun","6 · 2 = 12"],["Deiling","6 : 2 = 3"]]}},
+    {o:"Að geyma", k:7, s:"Þegar svarið í dálki verður 10 eða meira skiptum við tíu einingum í einn tug eða tíu tugum í eitt hundrað og geymum það í næsta dálki.", d:"8 + 6 = 14 einingar. Við skrifum 4 og geymum 1 tug.", m:{teg:"lodrett", a:"38", b:"26", adgerd:"+", svar:"64", geymt:{1:"1"}}, v:"samlagning"},
+    {o:"Að taka til láns", k:7, s:"Þegar ekki er hægt að draga frá í einum dálki tökum við 1 til láns úr næsta sæti og skiptum því í 10.", d:"Við getum ekki dregið 8 frá 4. Við tökum 1 tug til láns og þá verður dæmið 14 − 8 = 6.", m:{teg:"lodrett", a:"64", b:"38", adgerd:"−", svar:"26", geymt:{0:"10"}, lan:[1]}, v:"samlagning"},
+    {o:"Pósitíf tala", k:7, s:"Tala sem er stærri en 0. Á talnalínu eru pósitífar tölur hægra megin við 0.", d:"3 er pósitíf tala og −3 er negatíf tala. Talan 0 er hvorki pósitíf né negatíf.", m:{teg:"talnalina", fra:-5, til:5, merki:[-3,3]}, v:"negreikningur"},
+    {o:"Ræðar tölur", k:7, s:"Allar tölur sem hægt er að skrifa sem almennt brot. Heilar tölur, tugabrot, almenn brot og negatífar tölur eru dæmi um ræðar tölur.", d:"5 = {5/1}, 0,3 = {3/10} og −2 = −{2/1}"},
+    {o:"Formerki", k:7, s:"Plús eða mínus framan við tölu. Formerkið segir til um hvort talan er pósitíf eða negatíf. Ef ekkert formerki er framan við tölu er hún pósitíf.", d:"7 + (−4) = 7 − 4 = 3 og 6 − (−2) = 6 + 2 = 8", v:"negreikningur"},
+    {o:"Orðadæmi og talnadæmi", k:7, s:"Í orðadæmi er sagt með orðum hvað á að reikna. Í talnadæmi eru aðeins tölur og reiknimerki.", d:"Orðadæmi: Hekla á 900 kr. og kaupir bók á 560 kr. Hve mikið á hún eftir? Talnadæmi: 900 − 560", v:"svigar", l:{t:"Svigar í reikningi", s:"svigar-i-reikningi.html"}},
+    {o:"Liður", k:7, s:"Hluti dæmis sem er lagður við eða dreginn frá. Plús og mínus skilja liðina að.", d:"Í dæminu 60 + 5 · 4 eru tveir liðir, 60 og 5 · 4.", v:"margirlidir"},
+    {o:"Milliútreikningur", k:7, s:"Útreikningur sem þú skráir á leiðinni að svarinu. Þá er auðveldara að finna villur og sjá hvernig þú hugsaðir.", m:{teg:"jofnur", jafnt:true, linur:[{s:"90 − 6 · 7"},{s:"[90 − 42]", a:"milliútreikningur"},{s:"48"}]}, v:"margirlidir"},
+    {o:"Víxlregla", k:7, s:"Það má víxla tölunum þegar lagt er saman og þegar margfaldað er. Svarið breytist ekki.", d:"3 + 28 = 28 + 3 og 3 · 5 = 5 · 3", v:"reiknireglur"},
+    {o:"Tengiregla", k:7, s:"Þegar aðeins er lagt saman eða aðeins margfaldað ræður þú hvaða tölur þú reiknar saman fyrst.", d:"(17 + 6) + 4 = 17 + (6 + 4) = 27", v:"reiknireglur"},
+    {o:"Dreifiregla", k:7, s:"Það má margfalda hvorn lið í sviganum fyrir sig og leggja svo saman.", d:"(10 + 3) · 6 = 10 · 6 + 3 · 6 = 60 + 18 = 78", m:{teg:"rudunet", a:[10,3], b:[6]}, v:"reiknireglur"},
+    {o:"Töflureiknir", k:7, s:"Forrit í tölvu þar sem tölur og texti eru skráð í reiti. Hver reitur fær heiti eftir dálki og röð.", d:"Merkti reiturinn heitir B2.", m:{teg:"toflureiknir", dalkar:["A","B","C"], radir:[["","",""],["","",""],["","",""]], merkt:["B2"]}, v:"toflureiknir"},
+    {o:"Formúla í töflureikni", k:7, s:"Segir töflureikninum hvað hann á að reikna. Formúla byrjar alltaf á jöfnumerki og í henni eru heiti reita í stað talna.", d:"=B3−C3 dregur töluna í reit C3 frá tölunni í reit B3.", v:"toflureiknir"},
+    /* 8. kafli – Mynstur og algebra */
+    {o:"Flutningur", k:8, s:"Að færa mynd með hliðrun, speglun eða snúningi. Stærð og lögun myndarinnar breytast ekki við flutning.", m:[{teg:"hnitakerfi", asar:false, x:[0,8], y:[0,5], sk:11, myndir:[{pts:[[1,1],[3,1],[1,4]]},{pts:[[5,1],[7,1],[5,4]], ny:true}], texti:"hliðrun"},{teg:"hnitakerfi", asar:false, x:[0,8], y:[0,5], sk:11, spegill:[[4,0],[4,5]], myndir:[{pts:[[1,1],[3,1],[1,4]]},{pts:[[7,1],[5,1],[7,4]], ny:true}], texti:"speglun"},{teg:"hnitakerfi", asar:false, x:[0,7], y:[0,5], sk:11, myndir:[{pts:[[4,1],[6,1],[4,4]]},{pts:[[4,1],[4,3],[1,1]], ny:true}], punktar:[{p:[4,1], r:3}], texti:"snúningur"}], v:"flutningar"},
+    {o:"Eins myndir", k:8, s:"Tvær myndir eru eins ef þær hafa sama form og sömu stærð. Ef önnur er lögð ofan á hina passa þær nákvæmlega saman.", d:"Við flutning fæst alltaf eins mynd.", m:{teg:"hnitakerfi", asar:false, x:[0,8], y:[0,5], sk:20, myndir:[{pts:[[1,1],[3,1],[3,2],[2,2],[2,4],[1,4]]},{pts:[[7,4],[5,4],[5,3],[6,3],[6,1],[7,1]], ny:true}]}, v:"flutningar"},
+    {o:"Hliðrun", k:8, s:"Flutningur þar sem allir punktar myndarinnar færast í sömu átt og jafn langt. Myndin snýr eins og áður.", d:"Myndinni hefur verið hliðrað fimm reiti til hægri og einn reit niður.", m:{teg:"hnitakerfi", asar:false, x:[0,10], y:[0,5], sk:20, myndir:[{pts:[[1,2],[3,2],[1,4]]},{pts:[[6,1],[8,1],[6,3]], ny:true}], leid:[{fra:[1,2], til:[6,1], undir:true}]}, v:"hlidrun", l:{t:"Flutningar í hnitakerfi", s:"flutningar.html?efni=hlidrun"}},
+    {o:"Lárétt hliðrun, lóðrétt hliðrun og hliðrun á ská", k:8, s:"Lárétt hliðrun er samsíða x-ásnum og lóðrétt hliðrun er samsíða y-ásnum. Við hliðrun á ská færist myndin bæði til hliðar og upp eða niður.", d:"Ef mynd færist fjóra reiti til hægri er það lárétt hliðrun. Ef hún færist fjóra reiti til hægri og tvo reiti upp er það hliðrun á ská.", v:"hlidrun"},
+    {o:"A¹ („A merkt“)", k:8, s:"Punktur sem hefur verið fluttur fær sama bókstaf og áður en er merktur. A¹ er lesið „A merkt“.", d:"Punkturinn A færist í A¹, B færist í B¹ og C færist í C¹.", m:{teg:"hnitakerfi", asar:false, x:[0,12], y:[0,5], sk:20, myndir:[{pts:[[1,1],[4,1],[2,4]], nofn:["A","B","C"]},{pts:[[7,1],[10,1],[8,4]], nofn:["A","B","C"], ny:true}]}, v:"hlidrun"},
+    {o:"Speglun", k:8, s:"Flutningur þar sem fram kemur spegilmynd hinum megin við spegilás. Punktur og spegilmynd hans eru í sömu fjarlægð frá spegilásnum.", m:{teg:"hnitakerfi", asar:false, x:[0,10], y:[0,5], sk:20, spegill:[[5,0],[5,5]], myndir:[{pts:[[1,1],[4,1],[2,4]]},{pts:[[9,1],[6,1],[8,4]], ny:true}], strik:[{fra:[2,4], til:[8,4]}]}, v:"speglun", l:{t:"Flutningar í hnitakerfi", s:"flutningar.html?efni=speglun"}},
+    {o:"Spegilás", k:8, s:"Línan sem mynd er spegluð um. Samhverf mynd hefur einn eða fleiri spegilása.", d:"Rétthyrningur hefur tvo spegilása og ferningur hefur fjóra.", m:{teg:"flatarmynd", pts:[[0,0],[6,0],[6,3.5],[0,3.5]], strik:[{a:[3,-0.7], b:[3,4.2], stil:"stroke:var(--acc);stroke-width:2.6;stroke-dasharray:7 5"},{a:[-0.7,1.75], b:[6.7,1.75], stil:"stroke:var(--acc);stroke-width:2.6;stroke-dasharray:7 5"}], padX:16, padY:12, max:[150,90]}, v:"speglun"},
+    {o:"Samhverfa", k:8, s:"Mynd er samhverf ef hægt er að spegla hana um línu þannig að hún verði alveg eins og áður. Samhverfa er eiginleiki myndar en speglun er flutningur.", d:"Jafnarma þríhyrningur er samhverfur. Hann hefur einn spegilás.", m:{teg:"flatarmynd", pts:[[0,0],[4,0],[2,4.4]], strik:[{a:[2,-0.7], b:[2,5], stil:"stroke:var(--acc);stroke-width:2.6;stroke-dasharray:7 5"}], padX:16, padY:12, max:[120,110]}, v:"speglun"},
+    {o:"Snúningur", k:8, s:"Flutningur þar sem myndinni er snúið ákveðinn fjölda gráða um punkt.", d:"Myndinni hefur verið snúið 90° rangsælis.", m:{teg:"hnitakerfi", asar:false, x:[0,7], y:[0,5], sk:22, myndir:[{pts:[[4,1],[6,1],[6,2],[5,2],[5,4],[4,4]]},{pts:[[4,1],[4,3],[3,3],[3,2],[1,2],[1,1]], ny:true}], snun:[{um:[4,1], fra:[5,4], horn:90}]}, v:"snuningur", l:{t:"Flutningar í hnitakerfi", s:"flutningar.html?efni=snuningur"}},
+    {o:"Snúningspunktur og snúningshorn", k:8, s:"Snúningspunktur er punkturinn sem myndinni er snúið um. Snúningshornið segir hve margar gráður henni er snúið.", d:"Þegar sex eins myndir fylla heilan hring er snúningshornið 360° : 6 = 60°.", m:{teg:"rosetta", n:6, r:58}, v:"snuningur"},
+    {o:"Hnitakerfi", k:8, s:"Tvær talnalínur sem skerast hornrétt. Í hnitakerfi er hægt að segja nákvæmlega hvar punktur er.", m:{teg:"hnitakerfi", x:[-4,4], y:[-3,3], sk:16, punktar:[{p:[3,2]},{p:[-2,1]},{p:[-3,-2]},{p:[1,-2]}]}, v:"hnitakerfi"},
+    {o:"x-ás og y-ás", k:8, s:"Talnalínurnar í hnitakerfi. x-ásinn er láréttur og y-ásinn er lóðréttur.", d:"Vinstra megin við 0 á x-ásnum og fyrir neðan 0 á y-ásnum eru negatífar tölur.", v:"hnitakerfi"},
+    {o:"Hnit", k:8, s:"Tvær tölur sem sýna hvar punktur er í hnitakerfi. x-hnitið er skrifað á undan y-hnitinu.", d:"Punkturinn A er í (3, 2). x-hnitið er 3 og y-hnitið er 2.", m:{teg:"hnitakerfi", x:[-1,5], y:[-1,3], sk:22, leid:[{fra:[0,0], til:[3,2]}], punktar:[{p:[3,2], t:"A"}]}, v:"hnitakerfi", l:{t:"Flutningar í hnitakerfi", s:"flutningar.html?efni=hnit"}},
+    {o:"Upphafspunktur", k:8, s:"Punkturinn (0, 0) í hnitakerfi. Þar skerast x-ásinn og y-ásinn.", m:{teg:"hnitakerfi", x:[-3,3], y:[-2,2], sk:20, punktar:[{p:[0,0]}]}, v:"hnitakerfi"},
+    {o:"Hornpunktur", k:8, s:"Punktur þar sem tvær hliðar marghyrnings mætast.", d:"Þríhyrningurinn ABC hefur hornpunktana A, B og C.", m:{teg:"form", w:210, h:140, pts:[[30,112],[180,112],[85,30]], nofn:["A","B","C"]}},
+    {o:"Mynstur", k:8, s:"Myndir eða tölur sem endurtaka sig eða breytast eftir ákveðinni reglu. Það er hægt að búa til mynstur með hliðrun, speglun eða snúningi.", m:{teg:"hnitakerfi", asar:false, x:[0,13], y:[0,5], sk:17, myndir:[{pts:[[1,1],[3,1],[3,2],[2,2],[2,4],[1,4]]},{pts:[[4,1],[6,1],[6,2],[5,2],[5,4],[4,4]], ny:true},{pts:[[7,1],[9,1],[9,2],[8,2],[8,4],[7,4]], ny:true},{pts:[[10,1],[12,1],[12,2],[11,2],[11,4],[10,4]], ny:true}]}, v:"flutningar"},
+    {o:"Myndtölur", k:8, s:"Tölur sem hægt er að sýna með myndum. Myndirnar stækka í ákveðnu mynstri.", d:"Í fyrstu þremur myndunum eru 4, 7 og 10 reitir.", m:{teg:"myndarod", mynstur:"te", sk:13}, v:"myndtolur", l:{t:"Reiknireglur og formúlur", s:"reiknireglur-og-formulur.html?efni=myndtolur"}},
+    {o:"Myndnúmer og tölunúmer", k:8, s:"Segir hvar í röðinni mynd eða tala er. Oft er bókstafurinn _n_ notaður fyrir númerið.", d:"Í talnarununni 8 – 16 – 24 er 24 tala númer 3. Þá er _n_ = 3 og _T_ = 24.", v:"talnamynstur"},
+    {o:"Ferningstala", k:8, s:"Tala sem fæst þegar heil tala er margfölduð með sjálfri sér. Það er hægt að raða jafn mörgum reitum í ferning.", d:"1 · 1 = 1, 2 · 2 = 4 og 3 · 3 = 9", m:{teg:"myndarod", mynstur:"ferningur", sk:16}, v:"myndtolur"},
+    {o:"Reikniregla", k:8, s:"Regla sem segir hvernig á að reikna, t.d. til að finna hvaða tölu sem er í talnarunu. Hana má skrifa með orðum eða með tölum og bókstöfum.", d:"„Margfaldaðu tölunúmerið með 3 og bættu 2 við“ er sama reikniregla og _T_ = 3 · _n_ + 2.", v:"talnamynstur", l:{t:"Reiknireglur og formúlur", s:"reiknireglur-og-formulur.html?efni=talnarunur"}},
+    {o:"Algebra", k:8, s:"Hluti stærðfræðinnar þar sem bókstafir eru notaðir í staðinn fyrir tölur.", d:"Í formúlunni _T_ = 4 · _n_ + 1 má setja hvaða tölunúmer sem er í staðinn fyrir _n_. Í jöfnunni _x_ + 8 = 20 táknar _x_ ákveðna tölu.", v:"formulur"},
+    {o:"Að margfalda með _x_", k:8, s:"Það þarf ekki að skrifa margföldunarmerki á milli tölu og _x_. Talan fyrir framan _x_ sýnir hve mörg _x_-in eru.", d:"4_x_ = 4 · _x_ = _x_ + _x_ + _x_ + _x_", v:"vog", l:{t:"Jöfnur á vog", s:"jofnur-a-vog.html?efni=nokkur-x"}}
   ];
   /* Heiti veggspjaldanna eru sótt í veggspjold.js */
   var VEGG = {};
   Object.keys(window.VEGGSPJOLD || {}).forEach(function(k){ VEGG[k] = window.VEGGSPJOLD[k].titill; });
 
-  var m0 = /kafli-(\d)/.exec(location.hash), state = {k: m0 ? Number(m0[1]) : 0, leit:""};
-  function filters(){
-    var box = document.getElementById("filters"); box.innerHTML = "";
-    [[0, "Allir kaflar"], [1, "1. kafli"], [2, "2. kafli"], [3, "3. kafli"], [4, "4. kafli"]].forEach(function(f){
-      var b = document.createElement("button"); b.type = "button"; b.className = "filter"; b.textContent = f[1];
-      if(f[0]) b.title = KAFLAR[f[0]];
-      b.setAttribute("aria-pressed", String(state.k === f[0]));
-      b.addEventListener("click", function(){ state.k = f[0]; history.replaceState(null, "", f[0] ? "#kafli-" + f[0] : location.pathname); filters(); listi(); });
-      box.appendChild(b);
-    });
-  }
-  function listi(){
+  function listi(k, leit){
     var fmt = MYNDIR.fmt, h = "";
-    H.filter(function(x){
-      if(state.k && x.k !== state.k) return false;
-      if(!state.leit) return true;
-      return (x.o + " " + x.s + " " + (x.d || "")).toLowerCase().indexOf(state.leit) !== -1;
+    function lika(x){ return (x.einnig || []).indexOf(k) !== -1; }
+    /* Hugtök kaflans sjálfs koma á undan þeim sem eru skráð í öðrum kafla */
+    var valin = !k ? H : H.filter(function(x){ return x.k === k; }).concat(H.filter(function(x){ return x.k !== k && lika(x); }));
+    valin.filter(function(x){
+      if(!leit) return true;
+      return (x.o + " " + x.s + " " + (x.d || "")).replace(/_([A-Za-z])_/g, "$1").toLowerCase().indexOf(leit) !== -1;
     }).forEach(function(x){
       var mb = window.MYNDBOND ? MYNDBOND.fyrirHugtak(x.o) : [];
-      h += "<article class=\"hugtak\"><span class=\"tag\">" + x.k + ". kafli · " + KAFLAR[x.k] + "</span><h2>" + x.o + "</h2><p class=\"s\">" + fmt(x.s) + "</p>" +
+      /* Hugtak úr öðrum kafla fær lit kaflans sem er valinn */
+      var litur = k || x.k;
+      h += "<article class=\"hugtak kafli-" + litur + "\"><span class=\"tag\">" + (x.einnig ? x.k + ". og " + x.einnig.join(". og ") + ". kafli" : x.k + ". kafli · " + KAFLAR.flokkur(x.k).heiti) + "</span><h2>" + fmt(x.o) + "</h2><p class=\"s\">" + fmt(x.s) + "</p>" +
            (x.d ? "<p class=\"d\">" + fmt(x.d) + "</p>" : "") + (x.m ? "<div class=\"myndir\">" + MYNDIR.teikna(x.m) + "</div>" : "") +
            (x.v || x.l || mb.length ? "<div class=\"tenglar\">" +
-             (x.v ? "<a href=\"veggspjald.html?v=" + x.v + "\">Veggspjald: " + VEGG[x.v] + " →</a>" : "") +
-             (x.l ? "<a href=\"" + x.l.s + "\">Aðferð: " + x.l.t + " →</a>" : "") +
-             mb.map(function(v){ return MYNDBOND.tengill(v, "mb-texti", "Myndband: " + v.titill + " ↗"); }).join("") + "</div>" : "") + "</article>";
+             (x.v ? "<a href=\"" + KAFLAR.slod("veggspjald.html?v=" + x.v, litur) + "\">Veggspjald: " + VEGG[x.v] + "&nbsp;→</a>" : "") +
+             (x.l ? "<a href=\"" + KAFLAR.slod(x.l.s, litur) + "\">Aðferð: " + x.l.t + "&nbsp;→</a>" : "") +
+             mb.map(function(v){ return MYNDBOND.tengill(v, "mb-texti", "Myndband: " + v.titill + "&nbsp;↗"); }).join("") + "</div>" : "") + "</article>";
     });
     document.getElementById("listi").innerHTML = h || "<p class=\"tomt\">Ekkert fannst. Prófaðu annað leitarorð.</p>";
   }
-  document.getElementById("leit").addEventListener("input", function(e){ state.leit = e.target.value.trim().toLowerCase(); listi(); });
-  filters(); listi();
+  KAFLAR.sia({hnappar:document.getElementById("filters"), leit:document.getElementById("leit"),
+              kaflar:FLOKKAR.map(function(f){ return f.kafli; }), breytt:listi});
 })();
 </script>
 </body>

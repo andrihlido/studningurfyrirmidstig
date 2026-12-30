@@ -15,7 +15,15 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .kafli{margin:30px 0 14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .kafli h2{margin:0;font-size:26px}
 .kafli p{color:var(--muted)}
-.daemi{font-size:22px;font-weight:700;background:var(--acc-bg);color:var(--acc-dark);border-radius:12px;padding:10px 16px;display:inline-block;margin-bottom:14px}
+.daemi-rod{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-bottom:14px}
+.daemi-rod p{color:var(--muted);font-size:18px}
+.daemi{display:flex;align-items:center;gap:6px 14px;width:fit-content;max-width:100%;font-size:22px;font-weight:700;background:var(--or-bg);color:var(--or-dark);border:2.5px solid var(--or);border-radius:14px;padding:10px 18px 10px 12px}
+.daemi .merki{flex:none;background:var(--or);color:#fff;font-size:15px;border-radius:999px;padding:4px 13px}
+.daemi.nytt{background:var(--vs-bg);color:var(--vs-ink);border-color:var(--vs-acc)}
+.daemi.nytt .merki{background:var(--vs-ink)}
+.daemi.litid{display:block;width:auto;font-size:18px;line-height:1.55;border-width:2px;border-radius:12px;padding:8px 12px}
+.daemi.litid .merki{display:inline-block;font-size:13px;padding:2px 10px;margin-right:6px;line-height:1.4}
+.nytt .leid-tag{color:var(--vs-ink);background:var(--vs-tag)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .spjald{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;break-inside:avoid}
@@ -29,20 +37,21 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .villa-box{border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;font-size:18px;font-weight:700}
 .villa-box .h{font-size:14px;font-weight:700;letter-spacing:.02em}
 .rangt{background:#FDECEC;color:#8A1C1C}
-.samhengi{font-weight:700;font-size:18px}
+.samhengi{align-self:flex-start;font-weight:700;font-size:18px;background:var(--soft,#EEF0F5);border:1.5px solid #C9CEDA;border-radius:10px;padding:5px 12px}
 .rett{background:var(--ok-bg);color:#14532D}
 .aefa{margin-top:30px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--acc-bg);border:2px solid var(--acc-line);border-radius:16px;padding:18px 22px}
 .aefa h2{margin:0}
 .vs-mb .mb-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-.kaflahopur{margin-bottom:28px}
-.kaflahopur h2{display:flex;align-items:center;gap:12px;font-size:24px;margin:0 0 12px}
-.kaflahopur .knr{flex:none;width:40px;height:40px;border-radius:12px;background:var(--acc);color:#fff;font-size:20px;display:inline-flex;align-items:center;justify-content:center}
-.listi{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.listi a{display:flex;flex-direction:column;gap:8px;background:var(--vs-bg);border:1.5px solid var(--vs-line);border-left:6px solid var(--vs-acc);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none}
-.listi a:hover{box-shadow:0 2px 8px rgba(31,42,68,.1)}
-.listi h3{margin:0;font-size:21px}
+/* Listi yfir öll veggspjöldin */
+.vs-head.listahaus{margin-bottom:16px}
+.kaflahopur{margin-bottom:30px}
+.listi{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.listi a{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1.5px solid var(--acc-line);border-left:6px solid var(--acc);border-radius:14px;padding:12px 16px;color:var(--ink);text-decoration:none}
+.listi a:hover{background:var(--acc-bg);box-shadow:0 2px 8px rgba(31,42,68,.1)}
+.listi h3{margin:0;font-size:19px;line-height:1.3}
 .listi p{color:var(--muted);font-size:16px}
-@media (max-width:760px){ .grid2{grid-template-columns:minmax(0,1fr)} .vs-head p{font-size:18px} }
+.tomt{color:var(--muted)}
+@media (max-width:760px){ .grid2{grid-template-columns:minmax(0,1fr)} .vs-head p{font-size:18px} .daemi{flex-direction:column;align-items:flex-start;font-size:20px;padding:12px 14px} }
 
 @page{margin:10mm}
 @media print{
@@ -55,17 +64,18 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   .grid2,.grid-auto{gap:10px}
   .grid-auto{grid-template-columns:repeat(4,minmax(0,1fr))}
   .grid2{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .kafli,.daemi{break-after:avoid}
+  .kafli,.daemi-rod{break-after:avoid}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
 <body class="fag-staerdfraedi">
-<div class="wrap">
-  <a class="heim" href="../index.html">← Forsíða</a>
-  <main id="efni"></main>
-</div>
 <script src="../efni.js"></script>
+<script src="kaflar.js"></script>
+<main class="wrap">
+  <a class="heim" href="../index.html">← Forsíða</a>
+  <div id="efni"></div>
+</main>
 <script src="myndir.js"></script>
 <script src="veggspjold.js"></script>
 <script src="myndbond.js"></script>
@@ -83,44 +93,78 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   if(!v){
     /* Listi yfir öll veggspjöld, flokkaður eftir köflum eins og á forsíðunni */
     document.title = "Veggspjöld";
-    out += "<header class=\"vs-head\"><h1>Veggspjöld</h1><p>Aðferðir skref fyrir skref og ólíkar leiðir að sama svari.</p></header>";
-    var F = window.FLOKKAR || [], E = window.EFNI || [], notud = {};
-    function spjald(k){ notud[k] = true; return "<a href=\"veggspjald.html?v=" + k + "\"><h3>" + V[k].titill + "</h3><p>" + fmt(V[k].inngangur) + "</p></a>"; }
-    F.forEach(function(f){
-      var ids = E.filter(function(e){ return e.tegund === "utskyring" && e.flokkar.indexOf(f.id) !== -1; })
-                 .map(function(e){ var m = /[?&]v=([^&#]+)/.exec(e.slod); return m && m[1]; })
-                 .filter(function(k){ return k && V[k]; });
-      if(!ids.length) return;
-      out += "<section class=\"kaflahopur\"><h2><span class=\"knr\" aria-hidden=\"true\">" + f.kafli + "</span>" + f.heiti + "</h2><div class=\"listi\">" + ids.map(spjald).join("") + "</div></section>";
+    document.getElementById("efni").innerHTML =
+      "<header class=\"vs-head listahaus\"><div class=\"titilrod\"><h1>Veggspjöld</h1><label for=\"leit\" class=\"sr-only\">Leita</label>" +
+      "<input class=\"search\" id=\"leit\" type=\"search\" placeholder=\"Leita, t.d. deiling\" autocomplete=\"off\"></div>" +
+      "<p>Aðferðir skref fyrir skref og ólíkar leiðir að sama svari.</p></header>" +
+      "<div class=\"sia\" id=\"filters\" role=\"group\" aria-label=\"Velja kafla\"></div><div id=\"listi\"></div>";
+    /* Leitað er í heitum, inngangi og fyrirsögnum á veggspjaldinu */
+    function leitartexti(p, lysing){
+      return [p.titill, p.inngangur, lysing, p.auka ? p.auka.titill : ""].concat(p.skref.lidir.map(function(s){ return s.t; }), p.leidir ? p.leidir.lidir.map(function(s){ return s.t; }) : []).join(" ").toLowerCase();
+    }
+    var F = window.FLOKKAR || [], E = (window.EFNI || []).filter(function(e){ return e.tegund === "utskyring"; });
+    KAFLAR.sia({
+      hnappar:document.getElementById("filters"), leit:document.getElementById("leit"), kaflar:F.map(function(f){ return f.kafli; }),
+      breytt:function(k, leit){
+        var h = "";
+        F.forEach(function(f){
+          if(k && k !== f.kafli) return;
+          /* Fyrst veggspjöld sem eiga heima í kaflanum og svo þau sem nýtast líka þar. Í leit að öllu kemur hvert veggspjald aðeins einu sinni. */
+          var ur = E.filter(function(e){ return e.flokkar[0] === f.id; }).concat(leit && !k ? [] : E.filter(function(e){ return e.flokkar.indexOf(f.id) > 0; }));
+          ur = ur.map(function(e){ var m = /[?&]v=([^&#]+)/.exec(e.slod); return {v:m && m[1], lysing:e.lysing}; }).filter(function(x){
+            return V[x.v] && (!leit || leitartexti(V[x.v], x.lysing).indexOf(leit) !== -1);
+          });
+          if(!ur.length) return;
+          h += "<section class=\"kaflahopur kafli-" + f.kafli + "\">" + KAFLAR.fyrirsogn(f.kafli, ur.length + (ur.length % 10 === 1 && ur.length !== 11 ? " veggspjald" : " veggspjöld")) + "<div class=\"listi\">" +
+               ur.map(function(x){ return "<a href=\"" + KAFLAR.slod("veggspjald.html?v=" + x.v, f.kafli) + "\"><h3>" + V[x.v].titill + "</h3><p>" + fmt(x.lysing) + "</p></a>"; }).join("") + "</div></section>";
+        });
+        document.getElementById("listi").innerHTML = h || "<p class=\"tomt\">Ekkert fannst. Prófaðu annað leitarorð.</p>";
+      }
     });
-    var annad = Object.keys(V).filter(function(k){ return !notud[k]; });
-    if(annad.length) out += "<section class=\"kaflahopur\"><h2>Annað</h2><div class=\"listi\">" + annad.map(spjald).join("") + "</div></section>";
-    document.getElementById("efni").innerHTML = out;
     return;
   }
 
+  /* Dæmið í ramma. teg: "efst" er dæmið sem veggspjaldið byrjar á. Annars er það nýtt dæmi (blár rammi) eða sama dæmi og efst */
+  function daemi(o, efst){
+    if(!o.daemi) return "";
+    return "<div class=\"daemi" + (o.nytt ? " nytt" : "") + "\"><span class=\"merki\">" + (o.merki || (efst ? "Dæmi" : o.nytt ? "Nýtt dæmi" : "Sama dæmi og efst")) + "</span><span class=\"t\">" + fmt(o.daemi) + "</span></div>";
+  }
+  /* Lítill rammi í spjaldi þar sem skipt er um dæmi inni í skrefunum */
+  function litid(l, alltaf){
+    if(!l.daemi) return "";
+    return "<div class=\"daemi litid nytt\"><span class=\"merki\">" + (l.merki || (alltaf || v.skref.daemi ? "Nýtt dæmi" : "Dæmi")) + "</span> " + fmt(l.daemi) + "</div>";
+  }
+  function rod(o, x, efst){
+    var d = daemi(o, efst);
+    return d || x ? "<div class=\"daemi-rod\">" + d + (x ? "<p>" + fmt(x) + "</p>" : "") + "</div>" : "";
+  }
+
+  /* Æfingar sem eru í kaflanum sem nemandinn er í (allar ef engin er í honum) */
+  var aefa = v.aefa || [], urKafla = aefa.filter(function(a){ return KAFLAR.i(a.slod, KAFLAR.her); });
+  if(urKafla.length) aefa = urKafla;
+
   document.title = v.titill;
   out += "<header class=\"vs-head\"><span class=\"tag\">Veggspjald</span><h1>" + v.titill + "</h1><p>" + fmt(v.inngangur) + "</p>" +
-         "<div class=\"vs-actions\">" + (v.aefa && v.aefa[0] ? "<a class=\"btn acc\" href=\"" + v.aefa[0].slod + "\">Æfðu þig</a>" : "") +
-         "<a class=\"btn ghost\" href=\"prenta.html?v=" + id + "\">Prenta veggspjald</a></div></header>";
+         "<div class=\"vs-actions\">" + (aefa.length ? "<a class=\"btn acc\" href=\"" + KAFLAR.slod(aefa[0].slod, KAFLAR.her) + "\">Æfðu þig</a>" : "") +
+         "<a class=\"btn ghost\" href=\"" + KAFLAR.slod("prenta.html?v=" + id, KAFLAR.her) + "\">Prenta veggspjald</a></div></header>";
 
   out += "<div class=\"kafli\"><h2>" + (v.skref.titill || "Skref fyrir skref") + "</h2></div>";
-  if(v.skref.daemi) out += "<div class=\"daemi\">" + fmt(v.skref.daemi) + "</div>";
+  out += rod(v.skref, "", true);
   out += "<div class=\"grid2\">";
   v.skref.lidir.forEach(function(s, i){
-    out += "<section class=\"spjald\"><h3>" + (v.skref.numer === false ? "" : "<span class=\"nr\">" + (i + 1) + "</span>") + s.t + "</h3><p class=\"x\">" + fmt(s.x) + "</p>" + MY.teikna(s.m) + "</section>";
+    out += "<section class=\"spjald\"><h3>" + (v.skref.numer === false ? "" : "<span class=\"nr\">" + (i + 1) + "</span>") + fmt(s.t) + "</h3>" + litid(s) + "<p class=\"x\">" + fmt(s.x) + "</p>" + MY.teikna(s.m) + "</section>";
   });
   out += "</div>";
 
   if(v.auka){
-    out += "<div class=\"kafli\"><h2>" + v.auka.titill + "</h2></div>";
+    out += "<div class=\"kafli\"><h2>" + fmt(v.auka.titill) + "</h2></div>" + rod(v.auka, "");
     out += "<section class=\"spjald\"><p class=\"x\">" + fmt(v.auka.x) + "</p><div class=\"grid-auto\">" + MY.teikna(v.auka.m) + "</div></section>";
   }
 
   if(v.leidir){
-  out += "<div class=\"kafli\"><h2>Ólíkar leiðir að sama svari</h2><p>" + fmt(v.leidir.x) + "</p></div><div class=\"grid-auto\">";
+  out += "<div class=\"kafli\"><h2>" + (v.leidir.heiti || "Ólíkar leiðir að sama svari") + "</h2></div>" + rod(v.leidir, v.leidir.x) + "<div class=\"grid-auto" + (v.leidir.nytt ? " nytt" : "") + "\">";
   v.leidir.lidir.forEach(function(l, i){
-    out += "<section class=\"spjald\"><span class=\"leid-tag\">Leið " + BOKSTAFIR[i] + "</span><h3>" + l.t + "</h3><p class=\"x\">" + fmt(l.x) + "</p>" + MY.teikna(l.m) +
+    out += "<section class=\"spjald\">" + (v.leidir.numer === false ? "" : "<span class=\"leid-tag\">Leið " + BOKSTAFIR[i] + "</span>") + "<h3>" + fmt(l.t) + "</h3>" + litid(l, true) + (l.x ? "<p class=\"x\">" + fmt(l.x) + "</p>" : "") + MY.teikna(l.m) +
            "<p class=\"svar\">" + merkja(l.svar.replace(/(= )?([^=]+)$/, function(m0, eq, last){ return (eq || "") + "[" + last + "]"; })) + "</p></section>";
   });
   out += "</div>";
@@ -130,7 +174,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   if(v.villur && v.villur.length){
   out += "<div class=\"kafli\"><h2>Algengar villur</h2></div><div class=\"grid-auto\">";
   v.villur.forEach(function(w){
-    out += "<section class=\"spjald\"><h3>" + w.t + "</h3>" + (w.samhengi ? "<p class=\"samhengi\">" + fmt(w.samhengi) + "</p>" : "") +
+    out += "<section class=\"spjald\"><h3>" + fmt(w.t) + "</h3>" + (w.samhengi ? "<p class=\"samhengi\">" + fmt(w.samhengi) + "</p>" : "") +
            "<div class=\"villa-box rangt\"><span class=\"h\">✗ Rangt</span>" + linur(w.rangt) + "</div>" +
            "<div class=\"villa-box rett\"><span class=\"h\">✓ Rétt</span>" + w.rett.map(function(l){ return "<span>" + fmt(l) + "</span>"; }).join("") + "</div>" +
            (w.m ? MY.teikna(w.m) : "") + "<p class=\"x\">" + fmt(w.x) + "</p></section>";
@@ -144,8 +188,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
            "<div class=\"mb-grid\">" + mb.map(MYNDBOND.spjald).join("") + "</div></section>";
   }
 
-  if(v.aefa && v.aefa.length){
-    out += "<div class=\"aefa\"><h2>Æfðu þig</h2><div class=\"row\">" + v.aefa.map(function(a){ return "<a class=\"btn acc\" href=\"" + a.slod + "\">" + a.heiti + "</a>"; }).join("") + "</div></div>";
+  if(aefa.length){
+    out += "<div class=\"aefa\"><h2>Æfðu þig</h2><div class=\"row\">" + aefa.map(function(a){ return "<a class=\"btn acc\" href=\"" + KAFLAR.slod(a.slod, KAFLAR.her) + "\">" + a.heiti + "</a>"; }).join("") + "</div></div>";
   }
   document.getElementById("efni").innerHTML = out;
 })();

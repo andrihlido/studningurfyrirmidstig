@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flutningar í hnitakerfi</title>
+<link rel="stylesheet" href="../sameiginlegt.css">
+<link rel="stylesheet" href="leikjarammi.css">
+</head>
+<body class="fag-staerdfraedi">
+<script src="../efni.js"></script>
+<script src="kaflar.js"></script>
+<main class="wrap">
+  <a class="heim" href="../index.html">← Forsíða</a>
+  <!-- Upphafsskjár og lokaskjár eru teiknaðir af leikjarammi.js og leikskjárinn af skrefadferd.js -->
+  <section id="upphaf"></section>
+  <section id="leikur" class="hidden"></section>
+  <section id="lok" class="hidden"></section>
+</main>
+
+<script src="myndir.js"></script>
+<script src="myndbond.js"></script>
+<script src="leikjarammi.js"></script>
+<script src="skrefadferd.js"></script>
+<script>
+(function(){
+  "use strict";
+  function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+  function velja(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+  function T(x){ return (x < 0 ? "−" : "") + Math.abs(x); }
+  function H(p){ return "(" + T(p[0]) + ", " + T(p[1]) + ")"; }
+
+  /* Í þolfalli eins og í bókinni: „fjóra reiti til hægri“ */
+  var TOLUR = ["núll", "einn", "tvo", "þrjá", "fjóra", "fimm", "sex", "sjö", "átta", "níu", "tíu", "ellefu", "tólf"];
+  function reiti(n){ return TOLUR[n] + (n === 1 ? " reit" : " reiti"); }
+  function lysa(dx, dy, lodrettFyrst){
+    var a = [];
+    if(dx) a.push(reiti(Math.abs(dx)) + (dx > 0 ? " til hægri" : " til vinstri"));
+    if(dy) a.push(reiti(Math.abs(dy)) + (dy > 0 ? " upp" : " niður"));
+    return (lodrettFyrst ? a.reverse() : a).join(" og ");
+  }
+  /* Stutt lýsing með tölustöfum: „3 til hægri og 2 upp“ */
+  function stutt(dx, dy){
+    var a = [];
+    if(dx) a.push(Math.abs(dx) + (dx > 0 ? " til hægri" : " til vinstri"));
+    if(dy) a.push(Math.abs(dy) + (dy > 0 ? " upp" : " niður"));
+    return a.length ? a.join(" og ") : "engan reit";
+  }
+  var NOFN = ["A", "B", "C", "D"];
+
+  /* Þríhyrningar í fyrsta fjórðungi hnitakerfisins. sx og sy eru 1 eða −1 og flytja þá í annan fjórðung. */
+  var LAGIR = [ [[2,1],[4,3],[1,4]], [[1,2],[4,1],[3,4]], [[1,1],[4,2],[2,4]], [[2,2],[5,1],[4,4]], [[2,1],[5,2],[3,4]], [[1,1],[5,1],[3,4]] ];
+  function thri(sx, sy){ return velja(LAGIR).map(function(p){ return [p[0] * sx, p[1] * sy]; }); }
+
+  /* Hvert fer punkturinn p í dæminu d? */
+  function flytja(d, p){
+    if(d.teg === "hlidrun" || d.teg === "lysa") return [p[0] + d.dx, p[1] + d.dy];
+    if(d.teg === "speglun") return d.um === "y" ? [-p[0], p[1]] : [p[0], -p[1]];
+    return d.horn === 180 ? [-p[0], -p[1]] : [-p[1], p[0]];
+  }
+
+  var EFNI = [
+    { id:"hnit", heiti:"Hnit punkta", lysing:"Lestu fyrst af x-ásnum og svo af y-ásnum.",
+      reglur:["Byrjaðu í upphafspunktinum (0, 0).","Fyrri talan er x-hnitið. Það er negatíf tala vinstra megin við y-ásinn.","Seinni talan er y-hnitið. Það er negatíf tala fyrir neðan x-ásinn."],
+      daemi:{teg:"hnit", a:[-3,2], b:[4,-1]},
+      buatil:[
+        function(){ var y = rnd(1, 4); return {teg:"hnit", a:[rnd(2, 5), y], b:[rnd(1, 3), y === 4 ? 2 : y + 1]}; },
+        function(){ return {teg:"hnit", a:[-rnd(2, 5), rnd(1, 4)], b:[rnd(2, 5), -rnd(1, 4)]}; },
+        function(){ return {teg:"hnit", a:[-rnd(2, 5), -rnd(1, 4)], b:[-rnd(2, 5), rnd(1, 4)]}; },
+        function(){ return Math.random() < 0.5 ? {teg:"hnit", a:[0, -rnd(2, 4)], b:[-rnd(2, 5), 0]} : {teg:"hnit", a:[-rnd(2, 5), 0], b:[0, -rnd(2, 4)]}; }
+      ] },
+
+    { id:"hlidrun", heiti:"Hliðrun", lysing:"Færðu alla hornpunktana í sömu átt og jafn langt.",
+      reglur:["Færðu einn hornpunkt í einu og teldu reitina.","Allir hornpunktarnir færast í sömu átt og jafn langt.","Nýja myndin heitir A¹B¹C¹. A¹ er lesið „A merkt“."],
+      daemi:{teg:"hlidrun", pts:[[-4,1],[-1,2],[-3,4]], dx:5, dy:-5},
+      buatil:[
+        function(){ return {teg:"hlidrun", pts:thri(-1, 1), dx:6, dy:0}; },
+        function(){ return {teg:"hlidrun", pts:thri(1, 1), dx:0, dy:-5}; },
+        function(){ var upp = Math.random() < 0.5; return {teg:"hlidrun", pts:thri(-1, upp ? -1 : 1), dx:6, dy:upp ? 5 : -5}; },
+        function(){
+          var sx = velja([1, -1]), sy = velja([1, -1]), pts = thri(sx, sy), dx = -sx * 6, dy = -sy * 5;
+          return {teg:"lysa", pts:pts, dx:dx, dy:dy};
+        }
+      ] },
+
+    { id:"speglun", heiti:"Speglun", lysing:"Teldu reitina að spegilásnum og jafn marga reiti hinum megin.",
+      reglur:["Teldu reitina frá hornpunkti að spegilásnum.","Spegilmyndin er jafn langt frá spegilásnum hinum megin, beint á móti hornpunktinum.","Gerðu eins við alla hornpunktana og tengdu þá saman."],
+      daemi:{teg:"speglun", um:"y", pts:[[-5,1],[-2,2],[-3,4]]},
+      buatil:[
+        function(){ return {teg:"speglun", um:"y", pts:thri(-1, 1)}; },
+        function(){ return {teg:"speglun", um:"x", pts:thri(velja([1, -1]), 1)}; },
+        function(){ return {teg:"speglun", um:"y", pts:thri(1, -1)}; },
+        function(){ return {teg:"speglun", um:"x", pts:velja([ [[-4,1],[1,1],[3,4],[-2,4]], [[-3,-1],[2,-2],[4,-4],[-1,-4]], [[-2,1],[3,2],[1,4],[-4,3]] ])}; }
+      ] },
+
+    { id:"snuningur", heiti:"Snúningur", lysing:"Snúðu myndinni 180° eða 90° um upphafspunktinn.",
+      reglur:["Teldu reitina frá snúningspunktinum að hornpunktinum.","180° er hálfur hringur. Það sem var til hægri fer til vinstri og það sem var upp fer niður.","90° er fjórðungur úr hring. Við snúning rangsælis fer það sem var til hægri upp og það sem var upp fer til vinstri."],
+      daemi:{teg:"snuningur", horn:180, pts:[[2,1],[5,2],[3,4]]},
+      buatil:[
+        function(){ return {teg:"snuningur", horn:180, pts:thri(1, 1)}; },
+        function(){ return {teg:"snuningur", horn:180, pts:thri(-1, 1)}; },
+        function(){ return {teg:"snuningur", horn:90, pts:thri(1, 1)}; },
+        function(){ return {teg:"snuningur", horn:90, pts:thri(1, -1)}; }
+      ] }
+  ];
+
+  function skrefin(d){
+    var s = [];
+    if(d.teg === "hnit"){
+      d.svarUpphaf = "Hnitin eru"; d.svarTexti = "A " + H(d.a) + " og B " + H(d.b);
+      s.push({spurn:"Hver eru hnit punktsins A?", reitir:[{teg:"tala", neg:true, stutt:true, forskeyti:"A ("}, {teg:"tala", neg:true, stutt:true, forskeyti:",", eining:")"}], svar:d.a.slice(),
+        ab:"Frá upphafspunktinum að A er farið " + lysa(d.a[0], d.a[1]) + "." + (d.a[0] === 0 || d.a[1] === 0 ? " Ef ekkert er farið í aðra áttina er það hnit 0." : d.a[0] < 0 || d.a[1] < 0 ? " Til vinstri og niður eru negatífar tölur." : ""),
+        vidRangt:function(v){ return v[0] === d.a[1] && v[1] === d.a[0] ? "Þú víxlaðir hnitunum. Lestu fyrst af x-ásnum." : ""; }, lina:"A " + H(d.a)});
+      s.push({spurn:"Hvar er punkturinn B " + H(d.b) + "?", reitir:[{teg:"punktur"}], svar:d.b.slice(),
+        ab:"Byrjaðu í upphafspunktinum og farðu " + lysa(d.b[0], d.b[1]) + ".",
+        vidRangt:function(v){ return "Þú valdir " + H(v) + "." + (v[0] === d.b[1] && v[1] === d.b[0] ? " Hnitunum var víxlað. Fyrri talan er á x-ásnum." : ""); }, lina:"B " + H(d.b), lok:true});
+      return s;
+    }
+    if(d.teg === "lysa"){
+      var x = Math.abs(d.dx), y = Math.abs(d.dy), hv = d.dx > 0 ? "hægri" : "vinstri", un = d.dy > 0 ? "upp" : "niður";
+      d.svarUpphaf = "Myndinni er hliðrað"; d.svarTexti = lysa(d.dx, d.dy);
+      s.push({spurn:"Hefur myndin færst til hægri eða vinstri?", reitir:[{teg:"val", svor:["Til hægri", "Til vinstri"]}], svar:[d.dx > 0 ? 0 : 1],
+        ab:"Skoðaðu hvar A er og hvar A¹ er."});
+      s.push({spurn:"Hve marga reiti til " + hv + "?", reitir:[{teg:"tala", eining:"reiti"}], svar:[x],
+        ab:"Teldu reitina frá A að A¹, ekki bilið á milli myndanna.", lina:reiti(x) + " til " + hv});
+      s.push({spurn:"Hefur myndin færst upp eða niður?", reitir:[{teg:"val", svor:["Upp", "Niður"]}], svar:[d.dy > 0 ? 0 : 1],
+        ab:"Skoðaðu hvort A¹ er ofar eða neðar en A."});
+      s.push({spurn:"Hve marga reiti " + un + "?", reitir:[{teg:"tala", eining:"reiti"}], svar:[y],
+        ab:"Berðu saman y-hnitin. A er í " + H(d.pts[0]) + " og A¹ í " + H(flytja(d, d.pts[0])) + ".", lina:lysa(d.dx, d.dy), lok:true});
+      return s;
+    }
+
+    var ny = d.pts.map(function(p){ return flytja(d, p); });
+    d.svarUpphaf = "Nýju hnitin eru";
+    d.svarTexti = ny.map(function(p, i){ return NOFN[i] + "¹ " + H(p); }).join(", ");
+    var A = d.pts[0], fj = d.teg === "speglun" ? Math.abs(A[d.um === "y" ? 0 : 1]) : 0, as = d.um + "-ásnum";
+    if(d.teg === "speglun")
+      s.push({spurn:"Hve margir reitir eru frá A að " + as + "?", reitir:[{teg:"tala"}], svar:[fj],
+        ab:"Teldu reitina " + (d.um === "y" ? "lárétt" : "lóðrétt") + " frá A að spegilásnum.", lina:fj === 1 ? "1 reitur frá A að spegilásnum" : fj + " reitir frá A að spegilásnum"});
+    if(d.teg === "snuningur"){
+      var rett = stutt(A[0], A[1]), rangt = stutt((A[0] > 0 ? 1 : -1) * Math.abs(A[1]), (A[1] > 0 ? 1 : -1) * Math.abs(A[0]));
+      if(rangt === rett) rangt = stutt(-A[0], A[1]);
+      s.push({spurn:"Hvernig er farið frá upphafspunktinum að A?", reitir:[{teg:"val", svor:A[0] % 2 ? [rett, rangt] : [rangt, rett]}], svar:[A[0] % 2 ? 0 : 1],
+        ab:"Teldu fyrst til hægri eða vinstri og svo upp eða niður.", lina:rett + " að A"});
+    }
+    d.pts.forEach(function(p, i){
+      var q = ny[i], n = NOFN[i], ab, f;
+      if(d.teg === "hlidrun"){
+        ab = "Byrjaðu í " + n + " og teldu " + lysa(d.dx, d.dy) + ".";
+        f = function(v){ return v[0] === p[0] && v[1] === p[1] ? "Þetta er " + n + ". Finndu hvert " + n + " færist." : "Þú fórst " + lysa(v[0] - p[0], v[1] - p[1]) + " frá " + n + "."; };
+      } else if(d.teg === "speglun"){
+        var j = d.um === "y" ? 0 : 1, r = Math.abs(p[j]);
+        ab = "Frá " + n + " að " + as + (r === 1 ? " er 1 reitur" : " eru " + r + " reitir") + ". " + n + "¹ er jafn langt frá spegilásnum hinum megin, beint á móti " + n + ".";
+        f = function(v){
+          if(v[j] * p[j] > 0) return n + "¹ á að vera hinum megin við spegilásinn.";
+          if(v[1 - j] !== p[1 - j]) return n + "¹ á að vera beint á móti " + n + ".";
+          return n + "¹ á að vera jafn langt frá spegilásnum og " + n + ".";
+        };
+      } else {
+        ab = "Frá upphafspunktinum að " + n + " er farið " + lysa(p[0], p[1]) + ". Eftir snúninginn er farið " + lysa(q[0], q[1], d.horn === 90) + ".";
+        f = function(v){ return "Þú valdir " + H(v) + ". Teldu aftur frá upphafspunktinum."; };
+      }
+      s.push({spurn:"Hvar á " + n + "¹ að vera?", reitir:[{teg:"punktur"}], svar:q, ab:ab, vidRangt:f, lina:n + " " + H(p) + " → " + n + "¹ " + H(q)});
+    });
+    if(d.teg === "hlidrun"){
+      var h = d.dy === 0 ? 0 : d.dx === 0 ? 1 : 2, heiti = ["Lárétt hliðrun", "Lóðrétt hliðrun", "Hliðrun á ská"];
+      s.push({spurn:"Hvað kallast þessi hliðrun?", reitir:[{teg:"val", svor:heiti}], svar:[h],
+        ab:"Lárétt hliðrun er samsíða x-ásnum og lóðrétt hliðrun er samsíða y-ásnum. Hliðrun á ská er samsíða báðum ásunum.", lina:"Þetta er " + ["lárétt hliðrun", "lóðrétt hliðrun", "hliðrun á ská"][h]});
+    }
+    if(d.teg === "speglun")
+      s.push({spurn:"Hvort hnitið skipti um formerki við speglunina?", reitir:[{teg:"val", svor:["x-hnitið", "y-hnitið"]}], svar:[d.um === "y" ? 0 : 1],
+        ab:"Berðu saman A " + H(A) + " og A¹ " + H(ny[0]) + ".", lina:(d.um === "y" ? "x-hnitið" : "y-hnitið") + " skiptir um formerki"});
+    return s;
+  }
+
+  function haus(d){
+    if(d.teg === "hnit") return "Skráðu hnit punktsins A og finndu punktinn B.";
+    if(d.teg === "lysa") return "Hvernig er myndinni ABC hliðrað í myndina A¹B¹C¹?";
+    if(d.teg === "hlidrun") return "Hliðraðu þríhyrningnum ABC " + lysa(d.dx, d.dy) + ".";
+    if(d.teg === "speglun") return "Speglaðu " + (d.pts.length === 3 ? "þríhyrninginn ABC" : "ferhyrninginn ABCD") + " um " + d.um + "-ásinn.";
+    return "Snúðu þríhyrningnum ABC " + (d.horn === 180 ? "180°" : "90° rangsælis") + " um upphafspunktinn (0, 0).";
+  }
+
+  function mynd(d, k, buid){
+    var m = {teg:"hnitakerfi", x:[-6, 6], y:[-5, 5], sk:34, myndir:[], punktar:[], strik:[]};
+    if(d.teg === "hnit"){
+      m.punktar.push({p:d.a, t:"A", lit:"var(--ink)"});
+      if(buid) m.punktar.push({p:d.b, t:"B"});
+      return m;
+    }
+    var ny = d.pts.map(function(p){ return flytja(d, p); }), n = d.pts.length;
+    m.myndir.push({pts:d.pts, nofn:NOFN.slice(0, n)});
+    if(d.teg === "lysa"){
+      m.myndir.push({pts:ny, nofn:NOFN.slice(0, n), ny:true});
+      if(k >= 2 && !buid) m.leid = [{fra:d.pts[0], til:[ny[0][0], d.pts[0][1]]}];
+      if(buid) m.leid = [{fra:d.pts[0], til:ny[0]}];
+      return m;
+    }
+    /* Hve margir nýir hornpunktar eru fundnir? Í speglun og snúningi er eitt skref á undan fyrsta punktinum. */
+    var fundnir = Math.max(0, Math.min(n, k - (d.teg === "hlidrun" ? 0 : 1)));
+    if(d.teg === "speglun"){
+      m.spegill = d.um;
+      if(k >= 1 && fundnir < n){
+        var A = d.pts[0], fotur = d.um === "y" ? [0, A[1]] : [A[0], 0];
+        m.strik.push({fra:A, til:fotur, t:String(Math.abs(d.um === "y" ? A[0] : A[1])), dx:d.um === "y" ? 0 : 12, dy:d.um === "y" ? 13 : 0});
+        if(fundnir >= 1) m.strik.push({fra:fotur, til:ny[0]});
+      }
+    }
+    if(d.teg === "snuningur"){
+      m.punktar.push({p:[0, 0], r:6});
+      if(fundnir >= 1 && (fundnir < n || buid)) m.snun = [{fra:d.pts[0], horn:d.horn}];
+    }
+    if(fundnir === n) m.myndir.push({pts:ny, nofn:NOFN.slice(0, n), ny:true});
+    else {
+      var cx = 0, cy = 0;
+      ny.forEach(function(p){ cx += p[0] / n; cy += p[1] / n; });
+      for(var i = 0; i < fundnir; i++){
+        var ux = ny[i][0] - cx, uy = ny[i][1] - cy, l = Math.sqrt(ux*ux + uy*uy) || 1;
+        m.punktar.push({p:ny[i], t:NOFN[i] + "¹", dx:ux / l * 17, dy:-uy / l * 17});
+      }
+    }
+    return m;
+  }
+
+  SKREF({
+    titill:"Flutningar í hnitakerfi",
+    inngangur:"Hliðraðu, speglaðu og snúðu myndum með því að smella á réttan stað í hnitakerfinu. Þú færir einn hornpunkt í einu og þá birtist nýja myndin.",
+    skrefHeiti:["Telja reitina", "Finna nýju hornpunktana", "Skoða hnitin"],
+    efni:EFNI, skrefin:skrefin, haus:haus, mynd:mynd,
+    sjalfgefid:2, uppHlid:true, uppSk:22,
+    tengill:function(e){
+      var v = {hnit:["hnitakerfi", "Hnitakerfi"], hlidrun:["hlidrun", "Hliðrun"], speglun:["speglun", "Speglun og samhverfa"], snuningur:["snuningur", "Snúningur"]}[e.id];
+      return {texti:"Skoðaðu veggspjaldið „" + v[1] + "“", slod:"veggspjald.html?v=" + v[0]};
+    },
+    forsidutengill:{texti:"Veggspjald: Flutningar", slod:"veggspjald.html?v=flutningar"}
+  });
+})();
+</script>
+</body>
+</html>

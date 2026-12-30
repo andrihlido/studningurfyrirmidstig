@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="is">
+<!-- Leturgerðin er Jersey 15, birt með leyfinu SIL Open Font License 1.1. Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey) -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d2029">
+<meta name="description" content="Leikur um horn: þú ert dýralæknir á næturvakt, finnur hornin og nærð hlutunum úr maga dýranna.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23d63a32' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23fff' d='M6 3h4v3h3v4h-3v3H6v-3H3V6h3z'/%3E%3C/svg%3E">
+<title>Hvað gleypti dýrið?</title>
+<style>@font-face{font-family:Jersey;src:url(data:font/woff2;base64,d09GMgABAAAAAAuIAA4AAAAALKwAAAszAAEAQgAAAAAAAAAAAAAAAAAAAAAAAAAAGnwbIBwqBmAAg0YRCArKALs8ATYCJAODcAuBegAEIAU+ByAbdyOjonZyUnVR/IcEToeAscx7I0ARzKgz1TlNBPTV6jhxsNGcK+KPs9BtsJcuJHipIiESRITBSvA8r/d17kvyoaEyVAZgtZKLXhXUbUWyXIeHp/t9Z+Z94QyBaErR2iggXPGqC//R3PPOR6Oh7aesecfISqI1uUoW+K3JVbIEMRklqz6uyVhp0z14mDt9kMtUqbBO0Rn1tjyjJApBS/FfhqUw0bklU0CFUBeHz73D5QihPKSEGzJ8SoaPOEhx0Lfus8f4dVtnaSlL2JNCqUkp9L5Jz6V88fK9FP9L57+tVvpMVQA96dO/5wA2TSZNY+1q91gWxaPx6IH9kfVCeCX9GcnPn7kKYkdYYQVYAXcAUHRpihRFl33znc92l/DLSGqMqgihuqojPDcY2GnnXRQBPvP/mRJKKMLgIFzchJeX8AshwkQSsRIJk0mkyCCy5RB58olChYTFIkqVERWqiXrNRKtWol0nIcAjXiKZtff2w0UH2DYAEOCRIYsi3bHAcfS8GURTGc+s55w0GNDOWg4Yn9y2PLPS24STr4IGGvH/JvlZOcGsd+qx/3egl1PL/4yodn4GTAoofDs8dmT870VPu0Atky5eoSorbLbDfiedc9FVN9x2zyPPvPTOR1/98OLdt/9qmBlvJpoZKZ22DUxFqiXKPy3392QxsPfEiRhNUdfoeyuafWkr7LZoMl1vTbtb0okXm+V30Pui5FkJohYMMp/tJWc54rPX1xDTjDDHYjNNN854w801wGj9jTTQIAvMM99QMwidwcHFw8vHL0iwEKHChIsSI1aceAmSmJKlSDPJKJMtMtYS6bJa7eHyFChUpFhJi7HyJZVq1I3xBo2atIxG2zs/wWwTLZQqWodaQkIQgGUAfsJZ+EcQuAWCQTQARdEiRwAmTIoyOEIz9KGK0qVjmi5KFlCq2KkR+iSEmwDCRSCAiS7IKxk8EKcZlwnCpZ2kjRb/Mlf2y5KwAsGqWp5so+NuwwbSDQ7Sa0BXvmm8nnuYvcSBpKffWFGnWoS4RyWFQ+mOpmTMldWN8CAVseJ/FyXxnE/OZeLsyZpNwQFbH9XoglaBysPcnG5+zNeVaU9aG7Obrg9o9fY8tk/8DL/m2fI0xFWhACqnZShK1OaSHQP+j40k9xZIJzNmZ4k0kDoAEYU9U3th73laK6hGWHViJujRyCkiSNzKYTPgZNhR6pKiGGEikbl2fFJolSGMy8KiZeV/0AFJwAbVirrNOivBUHtmXM7ZxdVyRKTtMejG4kOvlFgFNJ6VNl2NYSlkMqolwXMIsAyn49XEsGuyEriaKo3QG2gJ3BylnWhdq54xRzANHY/JqIjHClWNZcILlLilmPCjMRarLI4lco6UltVXkmYqzfFsSW4SWCg1z84DrllZqQgq205NGeyX5MSUcZNcnlBT+pSFWCCWFSwUNZacwDKUldzD2habiDoS6N5cEwbfARYNy3kCdcCPKCxlDPUbWlbcec+wIlba3JKlbyIo8GNG2SZyapQHcAxSRPYeeoOVYxHM7+ya8MVOI4c1Z4TNxQ0t0BF3FzmorpSCNd4S6xlaus7gan7gLWrAELQWZ/JIUDnLwU7WskaB80twB7DoIyUeARWoyiDehZR0G8qBTCm5C7FAbFV2E0BUHaKTGclJlZx4L0iPKGYoaGpu1bVcksotC9SUsQ/IHkCGZkRISk7EAm0471pGCaW3WVDkju8iyd2gvJzxnB8waAa60ALWnKdHFUhHaIok0fV1ukUTDSoZSDEjPZkKF2LlMrEwtcie+cX7XJpSuQOlQ7e5Dpo9698RuZmOyNQXh3JQCDvCOX1kTxbd+fQ0+LgTwNQhiQprZlWR2ysTYOzbm0ZOLsqhvIMk27s7yAeAxBQgkrWRe8sp0xRwm4U6gcyxnAl4ZXuVG+OY+w2NzGdNqNie1mPu5HrlyB9cIbYJeD7vD4zO5LfhENJAL94GOtBR04F8q7o60MTi/LQGIpF2W5n9d6oaZNJ6Fvb7fYUxohVFhCJMx1jAjYCddD0MPTcOpqSqokfQgTQT9rysueQPjNfwW7eM8M4jtQUDB/Uk0rSZFHkWTF78TVUPUXIvS2rEoEzISbtdPpZ7He0okU8JOiHpgpRi2CjG6cu5Am7xVIXa+zBP1iDfqHkBZkVf53vK2h62UMv0Q+ax4mU99PF5GgQxa38QgASwfotuybHwvfiVvjKm7nIuH1h5BBcA29tiALxcKIDxbAAUwQY2QAN4mI60H0/QQUGvQXnEsRx08O5Q9zVtOX1d1KglXWFo1WfjDTWXq9id7ras19Qtx5XAQX5hNya5+qjJs+vVmKzQLZ4U9Nq4s21DnROveGXf/O8AEy4esVBubmJzCUl+6b3l8XQ5ZgB2bBBm03XdhfLZiDEdmELA7oJOxYTLeiefE+zZuvPzt31/R8//bZ+b7ctxh48Q+DFVXv4LnVcqm2TSQV207Gd2FXUdmV1cNmd5todCTgh2l58dLinKSR3qInfHAgbHrGfD40Gv3f5o4RciPzi97eY7PzRst7dSzbUhUPU7NkEwb5TrUhhIQE12OwY5xK/1ziNIFzYpotImo+12ELFcXctWXT5k3b6hexYzgYnWRUXHlJeyG0iA7ZLKsBdn30ttV5aNuPb5Kxu/xlvQVF6H2dCzPzwkbu82jptiUmYV+u18sawaCzZrztfeR3V8+MyAzDNXBhRLIECZTARFDTULYDlbb9MdjVrb9Hpug93hLVkX1sMEFRkgFbwky8NDkSpAYMgxN9rwatuSmWFllb1zW9A/qZba8kwx9SHDNSG8XZdveeiPACzCjfQzD8BOACBtOh4/k+4FgM/IJONNPPSlKGRnZBWONGGDOpurZ46e9zrQlq2vH0LXj36TvNXUc5MADH6e0AjatVvJctSsilwggmoyFE8qFsqotwS+zuOEJv1s0nKBlBAiRvE1iZuymfWtdSOBWHcDBcd3SgmhMJB02j9rumKSrcMjGxsfvbRLASvptl/7P95K9Rxc3g3JrzWjkDqnM+BtqtUmPtKVjQEGbjtyBm1G7tWjrGTeqkQUJH/o3BDysn1JN9ze1eCO1NjdlPm/r2EZjKD9HVS/XI/VsDQsomVu896TJum/AVTYYV3UDHO3K0VML2KjcPnoOLYgo7LlQbBb4BntBAUdbDfbaW7iIwOC85h3D2/orsxHhCmw2Sh6krNrOd4JmSB3E5mvJAh2idC/rH7JZWqK2glcGCl5mW5zsEPxDIDr6d29x0tnNSMdFgrx505HepgQ4WQU0iaJ/YHCUkQvtIMGPIx6BhN1pfZFk6O+pLPC6WPIHY8Tws+hABvrdmogRAwk0OS43M0k5MQ/ExzBBsF2BWDypHd0WT+hkWp6BeP40rtmxMJ8BOdBURaIcABYQyE3JNpWlHGJkEJy9C/YVkmBl79wWJYFsCwAsprsjOYw3BSfLukSQTnTIR4UpqeiA4JMPwdsOwZJdxfsOJwowLWHIAtOAqMg43yHHWRmeXNswhzjr8YU15nx3Xx+8o6Fc68W/nttUqyPo6WHSFQdC2G3ZmeyC46YPw3BrHiUv8u9CBDNb9tV5qDaN1eQ0Q7wYh1fgPcHWR2VjqpdjwUOCoDgn/x144miVXIuDSuX5UFYUVS8A1jupN9BtVlRmmjT8tsRghDQv0v1EDUsmhmEZJEtLH4Om0m7qoukBnkFIJ5JpDCTjEag0LYdAQAvVEwagkQb5GemjffbTGQgQl6Pyo3hu3Cjii9A2M26fMREhXDyXBcAPg0By8xjaKQGzNJfXkmkkZLbt0Ix9CoBF+823hxz48svZipWpo+PTzTfNKPxUDOfn72eBQAA) format("woff2");font-display:block}
+:root{--k:#0b1a22;--dokk:#0d2029;--fj:#17404d;--blad:#f3fbf7;--Y:#ffe58a;--y:#ffc93c;--r:#d63a32;--R:#a5262f;--g:#2a7a45;--sb:min(calc(100vw - 372px),calc((100vh - 80px)*16/9))}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--dokk);color:var(--blad);font:23px/1.18 Jersey,"Trebuchet MS",sans-serif;overflow-x:hidden}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+[hidden]{display:none!important}
+.fela{position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+img{image-rendering:pixelated;display:block}
+:focus-visible{outline:4px solid #7fd8ff;outline-offset:2px}
+.rammi{border:4px solid var(--k);background:var(--blad);color:var(--k)}
+.takki{border:4px solid var(--k);background:var(--Y);color:var(--k);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.5);padding:7px 12px 11px;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.takki:hover:not(:disabled){filter:brightness(1.07)}.takki:active:not(:disabled){box-shadow:inset 0 5px 0 rgba(0,0,0,.2)}.takki:disabled{opacity:.5;cursor:default}
+.takki.raudur{background:var(--r);color:#fff}.takki.stor{font-size:32px;padding:11px 22px 16px}
+#leikur{min-height:100vh;display:grid;justify-content:center;align-content:center;gap:8px;padding:8px;grid-template:"haus haus" auto "svid bord" auto/var(--sb) 348px}
+#haus{grid-area:haus;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:12px;min-height:46px}
+#haus h1{font-weight:400;font-size:32px;line-height:1;text-align:center;color:var(--y);outline:0}
+.lok{padding:9px 14px 11px;background:var(--fj);min-height:44px;line-height:1;display:inline-flex;align-items:center;gap:9px;color:var(--blad);text-decoration:none}.lok:hover{background:#215a6b}.hus{display:block;width:26px;height:26px;fill:currentColor;margin-top:1px}
+#svid{grid-area:svid;position:sticky;top:8px;align-self:start;aspect-ratio:16/9;border:4px solid var(--k);overflow:hidden;background:#051821}
+#c{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
+#yfir{position:absolute;inset:0;pointer-events:none}#yfir button{pointer-events:auto}
+#bord{grid-area:bord;display:flex;flex-direction:column;gap:9px;min-width:0;min-height:calc(var(--sb)*9/16)}
+.thorri{position:relative;margin-top:26px;padding:12px 14px 14px;min-height:150px}
+.thorri>img{float:left;margin:-36px 10px 2px -8px}.thorri>b{position:absolute;left:104px;top:-29px;color:var(--y);font-weight:400;font-size:22px}.thorri small{color:#a7c9cf;font-size:18px;margin-left:8px}
+.ord p+p{margin-top:8px}.ord em{font-style:normal;color:var(--R)}
+.beygja{display:flex;align-items:center;gap:7px;font-size:21px;color:#cfe6e8}.beygja i{width:14px;height:14px;background:#2d5966}.beygja .nu{background:var(--y)}.beygja .buid{background:#8fd05a}.beygja span{margin-left:6px}
+.listi{list-style:none;padding:8px 10px 10px;font-size:20px;line-height:1.1;background:#dff1ec}.listi li{padding:3px 0 3px 30px;position:relative}.listi li::before{content:"";position:absolute;left:2px;top:5px;width:16px;height:16px;border:3px solid var(--k);background:#fff}.listi .ok::before{background:#59b04c}.listi .ok{color:#1f6134}
+.tvo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.verk{min-height:58px;font-size:21px;gap:8px;padding:5px 6px 10px}.verk[aria-pressed=true]{background:#9fe0ef}.verk.tomt img{filter:brightness(0);opacity:.22}
+#flyta{position:absolute;right:12px;bottom:12px;z-index:2;font-size:21px;padding:5px 10px 9px;min-height:44px}.verkfaeri{display:grid;gap:9px}.bord{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.bord .takki{min-height:46px;font-size:27px;padding:2px 0 7px}button,a,input{touch-action:manipulation}
+.minna{animation:minna 1s 6 alternate ease-in-out}@keyframes minna{to{background:#fff;transform:translateY(-3px)}}@media (prefers-reduced-motion:reduce){.minna,.hrista{animation:none;outline:4px solid #7fd8ff}}
+@media (pointer:coarse){#minus{display:none}}
+.hrista{animation:hr .1s 5 alternate}@keyframes hr{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+.svar{display:flex;align-items:center;gap:8px;background:var(--fj);border:4px solid var(--k);padding:8px;flex-wrap:wrap}.svar label{font-size:30px}.svar input{flex:1;min-width:90px;height:48px;font-size:32px;padding:0 10px 4px;border:4px solid var(--k);background:#fff;color:var(--k);border-radius:0}.svar input:focus-visible{outline-offset:0}.svar .takki{width:46px;height:46px;font-size:30px;padding:0 0 6px}.svar output{font-size:30px;color:var(--y);min-width:14px;white-space:nowrap}
+.spjald{padding:12px 16px 14px}.spjald h2{font-weight:400;font-size:30px;line-height:1;border-bottom:4px solid var(--k);padding-bottom:7px;margin-bottom:9px}.spjald p+p{margin-top:8px}.spjald dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin-bottom:9px}.spjald dt{color:#47707a}.spjald .fra{text-align:right;color:#47707a}.fundid{font-size:27px;color:var(--R)}.dami{display:inline-block;white-space:nowrap}.utsk{position:relative}.utsk+.thorri{min-height:88px;order:2}.utsk~.tveir{order:1}.utsk .pl{position:absolute;right:10px;top:-16px}.gulltexti{color:#8a5a00}.tveir{display:flex;gap:8px;flex-wrap:wrap}.tveir .raudur{flex:1}.titill .stig{flex-basis:100%;text-align:center;font-size:28px;color:var(--y);text-shadow:0 3px 0 var(--k),3px 0 0 var(--k),-3px 0 0 var(--k),0 -3px 0 var(--k)}
+.horn{list-style:none;padding:0;margin:10px 0}.horn li{display:grid;grid-template-columns:62px 1fr;align-items:baseline;padding:4px 0;border-top:2px dashed #b9d4d1;font-size:20px}.horn b{font-weight:400;font-size:26px}
+.snua,.snua *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}.snua img{pointer-events:none}
+.snua{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;pointer-events:auto}.snua .takki{width:62px;height:54px;padding:0 0 4px}.snua span{background:rgba(11,26,34,.8);padding:4px 10px 6px}
+[data-skjar=titill]{--sb:min(calc(100vw - 16px),calc((100vh - 80px)*16/9))}[data-skjar=titill]#leikur{grid-template:"haus" auto "svid" auto/var(--sb)}[data-skjar=titill] #bord,[data-skjar=titill] #tilbaka,[data-skjar=titill] #fyrirsogn{display:none}[data-skjar=titill] #haus{grid-template-columns:auto auto;justify-content:space-between}
+#leikur:not([data-skjar=titill]) #heim span,#leikur:not([data-skjar=bidstofa],[data-skjar=leidbeiningar]) #salur{display:none}
+[data-skjar=bidstofa] #svid,[data-skjar=bidstofa] #bord,[data-skjar=leidbeiningar] #svid,[data-skjar=leidbeiningar] #bord{display:none}
+[data-skjar=bidstofa]#leikur,[data-skjar=leidbeiningar]#leikur{grid-template:"haus" auto "salur" auto/minmax(0,1160px)}
+#salur{grid-area:salur}
+.efst{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end;margin-bottom:12px}.efst .thorri{min-height:92px}
+.stadan{display:grid;gap:8px;justify-items:end}.stadan .stig{font-size:32px;line-height:1;color:var(--y)}.skyring{display:flex;align-items:center;gap:8px;font-size:20px;color:#cfe6e8}#hreinsa{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}#hreinsa .takki{font-size:20px;padding:5px 10px 8px;min-height:40px}
+.dyrin{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dyr{width:100%;height:100%;display:flex;flex-direction:column;text-align:left;line-height:1.05}.dyr:not(:disabled):hover{background:#fff;transform:translateY(-3px)}.dyr:active{transform:none}
+.dyr .mynd{border-bottom:4px solid var(--k);display:block}.dyr .mynd img{width:100%;height:clamp(84px,calc((100vh - 480px)/2),160px);object-fit:contain}.dyr .um{padding:7px 10px 0}.dyr b{font-weight:400;font-size:27px;display:block}.dyr small{font-size:19px;color:#47707a}
+.dyr .stada{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:8px;padding:6px 10px 9px;font-size:19px;margin-top:auto;min-height:58px}.dyr .stada>span:first-child{grid-column:1/-1}.dyr .hlutur{font-style:normal;width:44px;height:40px;display:grid;place-items:center;background:#d5e8e5;font-size:28px;color:#47707a}.dyr .hlutur img{max-width:40px;max-height:36px;width:auto;height:auto}
+.dyr.buid{background:#e2f4dc}.dyr:disabled{cursor:default;background:#c9d6d6}.dyr:disabled .mynd img{filter:brightness(0) opacity(.75)}
+.leid ol{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}.leid li{display:grid;grid-template-columns:74px 1fr;align-items:center;gap:14px;min-height:88px;font-size:24px}.leid i{display:grid;place-items:center;font-style:normal}.reitur{border:4px solid var(--k);background:#fff;font-size:28px;line-height:1;padding:3px 7px 7px}.leid{margin-bottom:14px;padding:16px 22px}#b3{margin:0 auto;display:flex}
+.titill{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:2.5% 3% 3%}.titill h1{font-weight:400;font-size:clamp(42px,calc(var(--sb)*.088),112px);line-height:.9;color:#fff;text-align:center;text-shadow:0 .05em 0 #2f8a9e,0 .1em 0 var(--k),.05em 0 0 var(--k),-.05em 0 0 var(--k),0 -.05em 0 var(--k),.05em .08em 0 var(--k),-.05em .08em 0 var(--k)}.titill h1 span{display:block;font-size:.32em;margin-top:.4em;color:var(--Y);text-shadow:0 .1em 0 var(--k),.1em 0 0 var(--k),-.1em 0 0 var(--k),0 -.1em 0 var(--k)}.titill nav{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+@media (max-width:860px) and (orientation:portrait){#svid{aspect-ratio:5/4}#leikur,#bord{gap:6px}.thorri{padding:9px 12px 10px}.listi{padding:5px 10px 7px;font-size:19px}.listi li{padding-top:2px;padding-bottom:2px}.svar{padding:5px 8px}.verk{min-height:50px}#haus h1 span{display:none}}
+@media (max-width:860px) and (orientation:portrait){#bord{min-height:0}#svid{position:sticky;top:0;z-index:3}.spjald~.takki.raudur{order:1}.spjald~.thorri{order:2}.verkfaeri{gap:6px}.verk{min-height:46px;padding:3px 6px 7px}.svar input{height:42px;font-size:28px}#leikur{grid-template:"haus" auto "svid" auto "bord" auto/minmax(0,1fr);align-content:start}#haus{gap:8px}#haus h1{font-size:clamp(19px,5.6vw,24px);min-width:0}.lok{font-size:18px;padding:6px 9px 8px}#hljod{min-width:48px;justify-content:center}#hljod span{display:none}.snua .takki{width:48px;height:44px}.titill .takki.stor{font-size:22px;padding:8px 14px 12px}.titill nav{gap:6px}.thorri{min-height:108px}.dyrin{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px}.dyr .mynd img{height:auto}.efst{grid-template-columns:minmax(0,1fr);gap:8px}.stadan{justify-items:start}#hreinsa{justify-content:flex-start}.stadan .stig{font-size:27px}.dyr b{font-size:23px}.dyr .stada{grid-template-columns:36px 1fr auto;gap:6px;padding:5px 7px 8px;font-size:17px}.dyr .hlutur{width:36px;height:36px;font-size:24px}.dyr .hlutur img{max-width:33px;max-height:33px}.dyr .stada>img{width:30px;height:30px}.dyr .um{padding:6px 7px 0}.leid ol{grid-template-columns:minmax(0,1fr)}.leid{padding:10px 14px}.leid li{font-size:21px;min-height:72px;grid-template-columns:64px 1fr;gap:10px}}
+@media (min-width:861px) and (max-height:640px){body{font-size:20px}.thorri{min-height:120px}.takki.stor{font-size:27px;padding:8px 18px 12px}.listi{font-size:18px}}
+@media (max-width:560px){#leikur:not([data-skjar=titill]) #tilbaka span{display:none}#haus .lok{min-width:44px;justify-content:center}}
+</style>
+</head>
+<body>
+<main id="leikur" data-skjar="titill">
+  <header id="haus"><a id="heim" class="lok heim" title="Á stærðfræðisíðuna" aria-label="Stærðfræðisíðan"><svg class="hus" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h2v1h1V0h2v3h1v1H9v6H6V7H4v3H1V4H0V3h1V2h2V1h1z"/></svg><span>Stærðfræðisíðan</span></a><button id="tilbaka" class="lok" type="button"></button><h1 id="fyrirsogn" tabindex="-1">Hvað gleypti dýrið?</h1><button id="hljod" class="lok" type="button"></button></header>
+  <section id="svid" aria-label="Sviðið"><canvas id="c" width="1280" height="720" role="img" aria-label=""></canvas><div id="yfir"></div><button id="flyta" class="takki" type="button" hidden></button></section>
+  <aside id="bord"></aside>
+  <section id="salur"></section>
+</main>
+<noscript><p>Leikurinn þarf JavaScript til að virka.</p></noscript>
+<p id="lesid" class="fela" aria-live="polite"></p>
+<script>/* ===== Teikniáhöld: allt er teiknað með kóða á lítinn striga (320 x 180) og stækkað ===== */
+const LITIR = {k:"#1b1725", K:"#3a3350", d:"#5b5675", l:"#9a9db5", L:"#c9cfdd", w:"#fffaf0", r:"#d63a32", R:"#8f1f33", o:"#f07f2e", y:"#ffc93c", Y:"#ffe58a", g:"#4fa64a", G:"#2a6b45", e:"#8fd05a",
+  b:"#2e63c4", B:"#1d356f", c:"#5cc3ee", C:"#b9ecfb", n:"#7b4b2a", N:"#4c2b20", t:"#c98b4e", T:"#ecc48a", s:"#f3bd93", S:"#d9926b", p:"#f48fb1", P:"#b84b86", v:"#7a4fb0", V:"#432a72", m:"#dfe07a", q:"#f2a07b", Q:"#d97a5b"};
+const lit = c => LITIR[c] || c;
+const strigi = (b, h) => { const k = document.createElement("canvas"); k.width = b; k.height = h; return k; };
+const rgb = h => { h = lit(h); return [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)); };
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+
+class Px {
+  constructor(b, h){ this.b = b; this.h = h; this.k = strigi(b, h); this.q = this.k.getContext("2d", {willReadFrequently:true}); }
+  r(x, y, b, h, c){ this.q.fillStyle = lit(c); this.q.fillRect(Math.round(x), Math.round(y), Math.round(b), Math.round(h)); return this; }
+  e(cx, cy, rx, ry, c){ for(let y = Math.floor(cy - ry); y <= cy + ry; y++){ const u = (y + .5 - cy) / ry; if(Math.abs(u) > 1) continue; const d = Math.sqrt(1 - u * u) * rx, a = Math.round(cx - d), z = Math.round(cx + d); if(z > a) this.r(a, y, z - a, 1, c); } return this; }
+  p(pt, c){
+    const ys = pt.map(a => a[1]), y0 = Math.floor(Math.min(...ys)), y1 = Math.ceil(Math.max(...ys));
+    for(let y = y0; y < y1; y++){ const m = y + .5, xs = []; pt.forEach((a, i) => { const z = pt[(i + 1) % pt.length]; if((a[1] <= m && z[1] > m) || (z[1] <= m && a[1] > m)) xs.push(a[0] + (m - a[1]) / (z[1] - a[1]) * (z[0] - a[0])); }); xs.sort((a, z) => a - z); for(let i = 0; i + 1 < xs.length; i += 2){ const a = Math.round(xs[i]), z = Math.round(xs[i + 1]); if(z > a) this.r(a, y, z - a, 1, c); } }
+    return this;
+  }
+  l(x1, y1, x2, y2, t, c){ const n = Math.max(1, Math.ceil(Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1)))); for(let i = 0; i <= n; i++){ const x = x1 + (x2 - x1) * i / n, y = y1 + (y2 - y1) * i / n; if(t <= 2) this.r(Math.floor(x - t / 2 + .5), Math.floor(y - t / 2 + .5), t, t, c); else this.e(x, y, t / 2, t / 2, c); } return this; }
+  f(pt, t, c){ for(let i = 0; i + 1 < pt.length; i++) this.l(pt[i][0], pt[i][1], pt[i + 1][0], pt[i + 1][1], t, c); return this; }
+  /* Lag með skugga að neðan til hægri og birtu að ofan til vinstri */
+  lag(fall, o = {}){
+    const {d = 2, s = .74, l = 1.14} = o, a = new Px(this.b, this.h); fall(a);
+    const m = a.q.getImageData(0, 0, a.b, a.h), z = m.data, ut = new Uint8ClampedArray(z), A = (x, y) => x >= 0 && y >= 0 && x < a.b && y < a.h && z[(y * a.b + x) * 4 + 3] > 0;
+    for(let y = 0; y < a.h; y++) for(let x = 0; x < a.b; x++){ if(!A(x, y)) continue; const i = (y * a.b + x) * 4; let v = 1; if(!A(x + d, y + d) || !A(x, y + d)) v = s; else if(!A(x - 1, y - 1) || !A(x, y - 1)) v = l; if(v < 1){ ut[i] = z[i] * v; ut[i + 1] = z[i + 1] * v; ut[i + 2] = z[i + 2] * (v + .1); } else if(v > 1) for(let j = 0; j < 3; j++) ut[i + j] = z[i + j] + (255 - z[i + j]) * (v - 1) * 1.8; }
+    m.data.set(ut); a.q.putImageData(m, 0, 0); this.q.drawImage(a.k, 0, 0); return this;
+  }
+  utlina(c = "k"){
+    const m = this.q.getImageData(0, 0, this.b, this.h), z = m.data, [r, g, b] = rgb(c), A = (x, y) => x >= 0 && y >= 0 && x < this.b && y < this.h && z[(y * this.b + x) * 4 + 3] > 0, l = [];
+    for(let y = 0; y < this.h; y++) for(let x = 0; x < this.b; x++) if(!A(x, y) && (A(x + 1, y) || A(x - 1, y) || A(x, y + 1) || A(x, y - 1))) l.push((y * this.b + x) * 4);
+    l.forEach(i => { z[i] = r; z[i + 1] = g; z[i + 2] = b; z[i + 3] = 255; }); this.q.putImageData(m, 0, 0); return this;
+  }
+  /* Lóðréttur litastigull með rasta, eins og í gömlum leikjum */
+  stigull(x, y, b, h, cs){
+    for(let j = 0; j < h; j++){ const u = j / Math.max(1, h - 1) * (cs.length - 1), i = Math.min(cs.length - 2, Math.floor(u)), f = u - i; this.r(x, y + j, b, 1, cs[i]); this.q.fillStyle = lit(cs[i + 1]); for(let k = 0; k < b; k++) if(f > (BAYER[((y + j) & 3) * 4 + ((x + k) & 3)] + .5) / 16) this.q.fillRect(x + k, y + j, 1, 1); }
+    return this;
+  }
+  /* Hæðóttur sjóndeildarhringur: fall(x) skilar hæð */
+  hol(x0, b, y, fall, c){ this.q.fillStyle = lit(c); for(let x = 0; x < b; x++){ const h = Math.round(fall(x)); if(h > 0) this.q.fillRect(x0 + x, y - h, 1, h); } return this; }
+  m(n, x, y){ this.q.drawImage(M[n] || n, Math.round(x), Math.round(y)); return this; }
+}
+const M = {};   /* tilbúnar myndir */
+const teikn = (n, b, h, fall, ut = "k") => { const p = new Px(b, h); fall(p); if(ut) p.utlina(ut); return M[n] = p.k; };
+/* Föst slembitala svo að myndirnar verði alltaf eins */
+const fst = a => { const x = Math.sin(a * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
+const tonn = (x, l) => 1 - Math.abs((((x / l) % 1) + 1) % 1 * 2 - 1);   /* sagtennt bylgja, 0 til 1 */
+const stjornur = (p, n, hmax, f0 = 0) => { for(let i = 0; i < n; i++){ const x = fst(i + f0) * 320, y = fst(i * 3.1 + f0) * hmax; p.r(x, y, 1, 1, i % 4 ? "L" : "w"); if(i % 11 === 0) p.r(x - 1, y, 3, 1, "L").r(x, y - 1, 1, 3, "L"); } };
+const sky = (p, x, y, b, c = "w", s = "L") => { p.e(x, y, b * .5, b * .16, s).e(x - b * .2, y - b * .08, b * .22, b * .15, c).e(x + b * .1, y - b * .14, b * .24, b * .2, c).e(x + b * .28, y - b * .03, b * .2, b * .12, c).e(x, y - 1, b * .46, b * .11, c); };
+const hus = (p, x, b, h, v, t, ljos = "Y", y = 150) => { p.lag(q => q.r(x, y - h, b, h, v), {d:2, l:1}); p.p([[x - 3, y - h + 1], [x + b / 2, y - h - b * .42], [x + b + 3, y - h + 1]], t); for(let i = -2; i < b + 2; i += 4) p.r(x + i, y - h, 1, 1, "K"); for(let i = 0; i < Math.floor(b / 14); i++) for(let j = 0; j < Math.floor(h / 17); j++){ const l = fst(x + i * 7 + j * 3) > .35 ? ljos : "B"; p.r(x + 5 + i * 14, y - h + 6 + j * 16, 7, 8, "w").r(x + 6 + i * 14, y - h + 7 + j * 16, 5, 6, l).r(x + 8 + i * 14, y - h + 7 + j * 16, 1, 6, "w"); } };
+const tre = (p, x, y, h, c = "G", s = "#1d4a35") => { p.r(x - 1, y - h * .3, 3, h * .3, "N"); for(let i = 0; i < 4; i++) p.p([[x, y - h + i * h * .19], [x - h * (.11 + i * .055), y - h * .62 + i * h * .17], [x + h * (.11 + i * .055), y - h * .62 + i * h * .17]], i % 2 ? c : s); };
+
+
+/* ===== Dýrin, herbergið og hlutirnir. Allt í 320 x 180 punktum. ===== */
+const myndir = {};
+const ny = (n, b, h, f, ut = "k") => { const p = new Px(b, h); f(p); if(ut) p.utlina(ut); return myndir[n] = p.k; };
+
+/* Langhundurinn Moli */
+ny("hundur", 320, 180, p => {
+  const A = "#b9672f", D = "#8a4522", L = "#e0a063";
+  p.lag(q => q.f([[272, 84], [292, 70], [302, 48]], 8, A), {d:2});
+  [[112, D], [262, D]].forEach(([x, c]) => p.lag(q => q.r(x, 122, 15, 34, c).e(x + 5, 157, 11, 5, c), {d:2}));
+  p.lag(q => { q.e(100, 98, 34, 38, A).r(100, 62, 152, 73, A).e(252, 98, 34, 37, A).p([[56, 52], [84, 50], [112, 62], [112, 128], [78, 118], [56, 96]], A).e(58, 68, 27, 22, A).e(34, 80, 22, 12, A); }, {d:6, s:.8});
+  p.e(170, 130, 74, 5, L).e(100, 124, 18, 9, L).e(32, 87, 17, 5, L).e(47, 57, 4, 2.6, L);
+  [[88, A], [238, A]].forEach(([x, c]) => p.lag(q => q.r(x, 124, 17, 36, c).e(x + 5, 160, 13, 6, c), {d:3}).r(x - 4, 161, 2, 4, D).r(x + 1, 162, 2, 4, D));
+  p.lag(q => q.e(80, 80, 12, 26, D).e(76, 62, 9, 10, D), {d:3}); p.lag(q => q.e(14, 76, 6, 5, "k"), {d:1}).r(11, 73, 3, 1, "l"); p.f([[18, 86], [30, 91], [46, 90]], 1, "N");
+  p.lag(q => q.p([[92, 58], [104, 60], [98, 126], [86, 118]], "r"), {d:2}); p.e(88, 121, 5, 5, "y").r(87, 119, 2, 3, "o");
+});
+/* Geitin Flekka */
+ny("geit", 320, 180, p => {
+  const A = "#e9e2d2", D = "#b5a88f", H = "#8c7a63";
+  [[128, D], [236, D]].forEach(([x, c]) => p.r(x, 130, 12, 30, c).r(x, 160, 12, 8, "K"));
+  p.lag(q => q.f([[258, 78], [272, 62], [276, 50]], 9, A), {d:2});
+  p.lag(q => q.f([[80, 40], [90, 22], [108, 16], [120, 22]], 8, H), {d:2}); for(let i = 0; i < 5; i++) p.r([82, 87, 94, 102, 111][i], [32, 24, 19, 16, 17][i], 2, 5, "N");
+  p.lag(q => { q.e(184, 101, 82, 45, A).p([[62, 40], [92, 38], [138, 62], [128, 128], [86, 117], [58, 84]], A).e(72, 52, 24, 18, A).e(50, 62, 18, 12, A); }, {d:6, s:.82});
+  p.lag(q => q.e(200, 78, 30, 15, D).e(158, 118, 20, 11, D).e(238, 116, 13, 15, D), {d:1});
+  p.lag(q => q.p([[47, 72], [62, 75], [53, 101], [45, 90]], D), {d:2}); p.lag(q => q.e(98, 52, 17, 6, D).e(104, 55, 12, 5, D), {d:2}); p.lag(q => q.f([[74, 38], [80, 18], [96, 8], [112, 10]], 8, H), {d:2}); for(let i = 0; i < 5; i++) p.r([74, 77, 83, 92, 102][i], [28, 19, 12, 6, 6][i], 2, 5, "N");
+  p.e(35, 59, 4, 4, "p").r(33, 58, 2, 2, "P").f([[36, 69], [46, 72], [58, 70]], 1, "N");
+  [[112, A], [220, A]].forEach(([x, c]) => p.lag(q => q.r(x, 132, 13, 30, c), {d:2}).r(x, 161, 13, 8, "K").r(x + 6, 163, 1, 6, "k"));
+});
+/* Röntgenútgáfa: sama útlína, blár litur og ljósari brún */
+function rontgen(n){
+  const m = myndir[n], p = new Px(320, 180); p.q.drawImage(m, 0, 0); const d = p.q.getImageData(0, 0, 320, 180), z = d.data, a = new Uint8Array(320 * 180); for(let i = 0; i < a.length; i++) a[i] = z[i * 4 + 3] > 0 ? 1 : 0;
+  const bil = new Uint8Array(a.length); let nu = a; for(let k = 1; k < 14; k++){ const e = new Uint8Array(nu.length); for(let y = 1; y < 179; y++) for(let x = 1; x < 319; x++){ const i = y * 320 + x; if(nu[i] && nu[i - 1] && nu[i + 1] && nu[i - 320] && nu[i + 320]) e[i] = 1; } for(let i = 0; i < e.length; i++) if(nu[i] && !e[i]) bil[i] = k; nu = e; } for(let i = 0; i < nu.length; i++) if(nu[i]) bil[i] = 14;
+  const S = ["#4fb3c4", "#2f8a9e", "#1f6a7e", "#185769", "#124757"].map(c => rgb(c)); for(let i = 0; i < a.length; i++) if(a[i]){ const x = i % 320, y = i / 320 | 0, u = Math.min(3.99, (bil[i] - 1) / 3.2), j = Math.floor(u), c = S[j + (u - j > (BAYER[(y & 3) * 4 + (x & 3)] + .5) / 16 ? 1 : 0)]; z[i * 4] = c[0]; z[i * 4 + 1] = c[1]; z[i * 4 + 2] = c[2]; z[i * 4 + 3] = 255; }
+  p.q.putImageData(d, 0, 0); return {k:p.k, a};
+}
+/* Hlutirnir í maganum */
+ny("fjarstyring", 44, 18, p => { p.lag(q => q.r(2, 2, 40, 13, "K").r(1, 4, 42, 9, "K"), {d:2}).e(8, 8, 3, 3, "r"); for(let i = 0; i < 4; i++) for(let j = 0; j < 2; j++) p.r(15 + i * 5, 5 + j * 5, 3, 3, ["L", "g", "y", "c"][i]); p.e(38, 8, 2.4, 3.4, "l"); });
+ny("gradubogi", 46, 28, p => { p.lag(q => q.e(23, 24, 21, 21, "C"), {d:1}); p.q.clearRect(0, 25, 46, 4); p.e(23, 24, 8, 8, "#5aa9c4"); p.q.clearRect(17, 18, 12, 7); for(let i = 0; i <= 12; i++){ const v = i * Math.PI / 12; p.l(23 - Math.cos(v) * 19, 24 - Math.sin(v) * 19, 23 - Math.cos(v) * 16, 24 - Math.sin(v) * 16, 1, "B"); } p.q.globalCompositeOperation = "destination-out"; [[41, 9], [44, 13], [37, 5]].forEach(([x, y]) => p.e(x, y, 4, 4, "k")); p.q.globalCompositeOperation = "source-over"; });
+/* Þorri dýralæknanemi. augu: o opin, s stór, l lokuð. munnur: b beinn, g glaður, u undrandi, h hræddur */
+const thorri = (n, augu, munnur) => ny(n, 52, 52, p => {
+  p.lag(q => q.p([[4, 52], [9, 42], [20, 38], [32, 38], [43, 42], [48, 52]], "#3fae9a"), {d:3}).p([[19, 38], [26, 47], [33, 38]], "s").f([[14, 41], [18, 50]], 2, "K").f([[38, 41], [34, 50]], 2, "K").e(34, 50, 3, 3, "l").r(39, 45, 6, 3, "w");
+  p.lag(q => q.r(21, 32, 10, 8, "S"), {d:1}).lag(q => q.e(26, 23, 12, 14, "s").e(13, 25, 3, 4, "s").e(39, 25, 3, 4, "s"), {d:3, s:.86});
+  p.lag(q => q.p([[12, 22], [9, 12], [14, 13], [14, 4], [21, 9], [26, 1], [30, 8], [38, 3], [38, 11], [44, 12], [40, 22], [36, 15], [16, 15]], "n"), {d:2});
+  [20, 32].forEach(x => { if(augu === "l") p.f([[x - 3, 24], [x, 22], [x + 3, 24]], 1, "k"); else { const r = augu === "s" ? 4.4 : 3.6; p.e(x, 23, r, r, "w").e(x + .5, 23.5, augu === "s" ? 1.4 : 1.9, augu === "s" ? 1.4 : 1.9, "k"); } });
+  if(augu === "s") p.f([[15, 15], [22, 13]], 2, "N").f([[30, 13], [37, 15]], 2, "N"); else p.f([[16, 17], [23, 17]], 1, "N").f([[29, 17], [36, 17]], 1, "N"); p.r(25, 27, 3, 2, "S");
+  if(munnur === "b") p.r(22, 32, 8, 1, "R"); if(munnur === "g") p.p([[20, 31], [32, 31], [29, 35], [23, 35]], "R").r(22, 31, 8, 1, "w"); if(munnur === "u") p.e(26, 33, 2.6, 3, "R"); if(munnur === "h") p.f([[20, 33], [22, 31], [24, 33], [26, 31], [28, 33], [30, 31], [32, 33]], 1, "R");
+});
+thorri("th_ro", "o", "b"); thorri("th_glad", "l", "g"); thorri("th_hissa", "s", "u"); thorri("th_hraeddur", "s", "h");
+
+
+/* ===== Sex sjúklingar í viðbót ===== */
+/* Gosi, páfagaukur */
+ny("gaukur", 320, 180, p => {
+  const A = "#d8432f", B = "#2f6fc0", G_ = "#ffc93c", D = "#a82a2a";
+  p.lag(q => q.p([[208, 104], [296, 138], [306, 150], [292, 153], [300, 164], [276, 160], [200, 142]], B), {d:3}).p([[222, 122], [286, 146], [270, 146], [214, 134]], "#5aa0e6").p([[216, 134], [274, 156], [252, 153], [206, 142]], A);
+  p.r(70, 162, 210, 5, "n").r(70, 162, 210, 1, "t");
+  p.lag(q => { q.e(172, 106, 72, 53, A).e(110, 48, 38, 36, A).p([[80, 66], [146, 40], [206, 66], [160, 140], [106, 116]], A); }, {d:6, s:.82});
+  p.lag(q => q.p([[156, 62], [214, 66], [246, 104], [252, 138], [208, 130], [172, 108]], G_).p([[166, 84], [222, 92], [252, 138], [212, 132], [176, 112]], B), {d:3}); [[186, 92, 212, 100], [196, 104, 226, 114], [206, 116, 238, 128]].forEach(a => p.l(...a, 2, "#1d4a8f"));
+  p.lag(q => q.e(98, 52, 19, 16, "w"), {d:2}); p.f([[88, 60], [108, 62]], 1, "l").f([[90, 64], [106, 66]], 1, "l");
+  p.lag(q => q.p([[86, 32], [66, 34], [54, 46], [50, 62], [56, 74], [64, 66], [78, 66], [86, 60]], "K"), {d:3}).lag(q => q.p([[64, 68], [80, 66], [84, 74], [70, 80]], "K"), {d:2}); p.r(74, 40, 3, 2, "k");
+  [[150, 0], [186, 0]].forEach(([x]) => { p.lag(q => q.r(x, 152, 8, 10, "#8a8296"), {d:1}); [0, 6, 12].forEach(k => p.lag(q => q.r(x - 4 + k, 159, 5, 11, "#8a8296"), {d:1})); });
+  p.f([[112, 14], [122, 6]], 3, A).f([[120, 14], [134, 8]], 3, D);
+});
+/* Tóti, lundi */
+ny("lundi", 320, 180, p => {
+  const K = "#2b2733", W = "w";
+  [[150, 158], [190, 160]].forEach(([x, y]) => p.lag(q => q.r(x + 6, y - 12, 7, 14, "o").p([[x - 10, y + 8], [x + 4, y - 2], [x + 16, y], [x + 16, y + 8]], "o"), {d:2}));
+  p.lag(q => q.p([[226, 118], [262, 128], [256, 136], [262, 142], [220, 142]], K), {d:2});
+  p.lag(q => { q.e(172, 102, 72, 54, K).e(122, 50, 42, 36, K).p([[84, 60], [150, 26], [214, 60], [180, 130], [110, 110]], K); }, {d:6, s:.7, l:1.3});
+  p.lag(q => q.e(154, 116, 56, 38, W).p([[102, 100], [130, 84], [170, 88], [150, 130]], W), {d:4, s:.86}).e(196, 90, 34, 14, K);
+  p.lag(q => q.p([[186, 76], [228, 84], [250, 122], [214, 116], [190, 100]], "#1b1725"), {d:2});
+  p.lag(q => q.e(112, 50, 27, 24, W), {d:3, s:.88}); p.p([[92, 20], [112, 14], [146, 20], [128, 30], [100, 30]], K);
+  p.lag(q => q.p([[92, 28], [76, 26], [56, 38], [40, 62], [58, 70], [84, 74], [92, 66]], "o"), {d:3}).p([[92, 28], [82, 28], [80, 72], [84, 74], [92, 66]], "#54607a").p([[82, 30], [78, 28], [76, 72], [80, 73]], "Y").p([[68, 31], [64, 33], [60, 70], [64, 71]], "#ffb27a").f([[42, 62], [92, 54]], 1, "N"); p.e(93, 62, 3, 4, "y");
+});
+/* Brandur, köttur sem svífur */
+ny("kottur", 320, 180, p => {
+  const A = "#8f8a9e", D = "#625c74", L = "#e6e2ea";
+  p.lag(q => q.f([[262, 84], [288, 64], [292, 38], [280, 20]], 12, A), {d:3}); [[270, 74], [286, 56], [290, 40]].forEach(([x, y]) => p.r(x - 3, y, 9, 4, D)); p.e(279, 19, 5, 5, D);
+  [[130, 124, 116, 158], [244, 120, 266, 154]].forEach(([a, b, c, d]) => p.lag(q => q.l(a, b, c, d, 17, D).e(c - 3, d + 3, 10, 7, D), {d:2}));
+  p.lag(q => { q.e(186, 92, 92, 47, A).e(92, 66, 42, 37, A).p([[80, 34], [150, 46], [170, 130], [112, 122], [78, 98]], A); }, {d:6, s:.8});
+  p.lag(q => q.p([[58, 44], [58, 12], [82, 30]], A).p([[100, 30], [124, 12], [126, 44]], A), {d:3}).p([[63, 36], [63, 21], [75, 31]], "p").p([[107, 32], [119, 21], [120, 38]], "p");
+  [[172, 46], [196, 45], [220, 48], [242, 55]].forEach(([x, y]) => p.p([[x, y], [x + 12, y], [x + 8, y + 30], [x + 4, y + 32]], D)); p.p([[86, 30], [92, 30], [92, 44], [88, 44]], D).p([[78, 32], [83, 31], [84, 41], [81, 41]], D).p([[96, 31], [101, 32], [98, 41], [95, 41]], D);
+  p.lag(q => q.e(170, 128, 60, 10, L).e(74, 82, 20, 13, L), {d:2, s:.88});
+  [[154, 126, 142, 160], [222, 126, 236, 160]].forEach(([a, b, c, d]) => p.lag(q => q.l(a, b, c, d, 18, A).e(c - 3, d + 4, 12, 8, L), {d:3}));
+  p.p([[62, 72], [72, 72], [67, 78]], "P").f([[67, 78], [67, 83], [59, 86]], 1, "k").f([[67, 83], [76, 86]], 1, "k"); [[52, 80, 30, 76], [52, 84, 30, 86], [86, 80, 108, 76], [86, 84, 108, 87]].forEach(a => p.l(...a, 1, "w"));
+});
+/* Blesi, hestur */
+ny("hestur", 320, 180, p => {
+  const A = "#a9602f", D = "#7c4320", K = "#33232b";
+  p.lag(q => q.f([[278, 74], [298, 92], [302, 124], [294, 150]], 14, K), {d:3});
+  [[172, 0], [262, 0]].forEach(([x]) => p.lag(q => q.p([[x - 2, 112], [x + 18, 112], [x + 11, 142], [x + 11, 162], [x + 1, 162], [x + 1, 142]], D).r(x, 160, 13, 8, "K"), {d:2}));
+  p.lag(q => { q.e(212, 88, 78, 44, A).p([[84, 28], [116, 12], [146, 26], [190, 52], [180, 126], [146, 112], [108, 74]], A).e(104, 38, 28, 24, A).p([[86, 28], [104, 60], [66, 90], [44, 82], [44, 64]], A).e(54, 74, 16, 14, A); }, {d:6, s:.8});
+  p.lag(q => q.p([[98, 20], [100, 0], [112, 14]], A).p([[112, 16], [120, 0], [126, 18]], A), {d:2});
+  p.lag(q => q.p([[108, 8], [130, 6], [156, 22], [182, 42], [200, 48], [196, 62], [184, 60], [180, 74], [166, 62], [160, 72], [148, 54], [140, 60], [132, 40], [124, 44], [120, 26]], K), {d:3}).lag(q => q.p([[104, 10], [94, 14], [82, 32], [90, 32], [92, 42], [102, 26], [114, 14]], K), {d:2});
+  p.p([[80, 38], [86, 40], [66, 66], [58, 66]], "w"); p.e(48, 72, 3, 4, "N").f([[46, 82], [58, 84], [66, 80]], 1, "N"); p.lag(q => q.e(50, 80, 11, 7, "#c98a63"), {d:2}).f([[42, 82], [58, 83]], 1, "N");
+  [[150, 0], [240, 0]].forEach(([x]) => p.lag(q => q.p([[x - 4, 108], [x + 22, 108], [x + 13, 140], [x + 14, 160], [x + 2, 160], [x + 2, 140]], A), {d:3, l:1}).r(x + 2, 146, 12, 14, "w").lag(q => q.r(x, 160, 16, 8, "K"), {d:1}));
+});
+/* Garpur, hreindýr */
+ny("hreindyr", 320, 180, p => {
+  const A = "#8d6f56", D = "#65503f", L = "#e9dfcf", H = "#cdb58c";
+  p.lag(q => q.f([[116, 34], [138, 22], [148, 7]], 6, "#a08a63").f([[132, 26], [152, 26]], 5, "#a08a63"), {d:2});
+  [[164, 0], [254, 0]].forEach(([x]) => p.lag(q => q.p([[x, 116], [x + 18, 116], [x + 11, 142], [x + 11, 162], [x + 2, 162], [x + 2, 142]], D).r(x, 160, 13, 8, "K"), {d:2}));
+  p.lag(q => q.p([[268, 66], [290, 74], [282, 90], [268, 86]], L), {d:2});
+  p.lag(q => { q.e(206, 92, 74, 46, A).p([[92, 42], [128, 40], [176, 56], [178, 134], [140, 124], [108, 86]], A).e(102, 54, 28, 22, A).p([[88, 38], [104, 74], [66, 88], [48, 80], [50, 62]], A); }, {d:6, s:.8});
+  p.lag(q => q.p([[104, 74], [128, 66], [150, 80], [160, 120], [150, 142], [136, 126], [128, 134], [120, 112], [112, 112]], L), {d:3, s:.86}); p.e(212, 128, 40, 8, L);
+  p.lag(q => q.e(56, 74, 13, 12, L), {d:2, s:.86}).lag(q => q.e(47, 70, 7, 6, "K"), {d:1}).f([[46, 82], [58, 86], [68, 82]], 1, "N"); p.lag(q => q.p([[122, 42], [146, 38], [152, 46], [128, 52]], A), {d:2}).p([[128, 44], [144, 42], [132, 48]], L);
+  p.lag(q => q.f([[108, 34], [104, 20], [90, 13], [85, 5]], 6, H).f([[104, 20], [120, 14], [124, 5]], 5, H).f([[100, 18], [80, 22], [68, 17]], 5, H), {d:2});
+  [[146, 0], [236, 0]].forEach(([x]) => p.lag(q => q.p([[x - 2, 114], [x + 22, 114], [x + 14, 142], [x + 14, 160], [x + 3, 160], [x + 3, 142]], A), {d:3, l:1}).lag(q => q.r(x + 1, 160, 16, 8, "K"), {d:1}));
+});
+/* Lagarfljótsormurinn, hringaður upp á bakkanum */
+ny("ormur", 320, 180, p => {
+  const A = "#4f9a6a", D = "#2f6b52", L = "#b9d98a";
+  p.lag(q => q.f([[262, 134], [292, 128], [306, 108], [300, 92]], 15, A).p([[290, 96], [286, 78], [300, 86], [314, 76], [310, 96]], D), {d:3});
+  p.lag(q => q.e(186, 140, 104, 27, A), {d:5, s:.76}); p.lag(q => q.e(184, 112, 92, 32, A), {d:5, s:.78}); p.lag(q => q.e(188, 82, 74, 30, A), {d:5, s:.8});
+  p.lag(q => q.p([[112, 100], [96, 66], [104, 30], [128, 18], [150, 34], [150, 62], [186, 80], [180, 104]], A).e(92, 42, 36, 25, A).e(62, 50, 26, 17, A), {d:6, s:.8});
+  [[120, 152, 254, 158], [112, 122, 250, 132], [132, 92, 244, 100]].forEach(([a, b, c, d]) => { for(let x = a; x < c; x += 13) p.e(x, b + (d - b) * Math.sin((x - a) / (c - a) * 3.14), 4.5, 3, L); });
+  [[141, 24], [150, 44], [180, 56], [212, 54], [238, 62], [262, 98], [274, 124]].forEach(([x, y], i) => p.lag(q => q.p([[x - 7, y + 6], [x + 3 + i, y - 11], [x + 10, y + 7]], D), {d:2}));
+  p.lag(q => q.p([[112, 20], [126, 4], [128, 22]], D).p([[96, 20], [104, 2], [112, 20]], D), {d:2}); p.e(42, 46, 2.4, 2, "k").f([[38, 58], [58, 62], [84, 58]], 1, "k"); [[50, 61], [62, 62], [74, 60]].forEach(([x, y]) => p.p([[x, y], [x + 5, y], [x + 2.5, y + 5]], "w"));
+});
+/* ----- Það sem fannst í maganum ----- */
+ny("simi", 26, 42, p => p.lag(q => q.r(3, 1, 20, 40, "K").r(2, 2, 22, 38, "K"), {d:2}).r(4, 5, 18, 30, "#cfe9c4").r(4, 5, 7, 12, "c").f([[7, 33], [7, 22], [16, 22], [16, 10]], 3, "b").e(16, 9, 3, 3, "r").r(15, 8, 1, 1, "w").r(11, 37, 4, 2, "l"));
+ny("segull", 36, 38, p => { p.lag(q => q.e(18, 16, 16, 15, "r").r(2, 16, 32, 20, "r"), {d:2}); p.q.clearRect(12, 16, 12, 22); p.q.globalCompositeOperation = "destination-out"; p.e(18, 16, 6, 6, "k"); p.q.globalCompositeOperation = "source-over"; p.r(2, 28, 10, 8, "L").r(24, 28, 10, 8, "L").r(2, 28, 2, 8, "w").r(24, 28, 2, 8, "w"); });
+ny("bladra", 34, 52, p => p.lag(q => q.e(17, 18, 15, 17, "r"), {d:4}).p([[13, 38], [17, 33], [21, 38]], "R").e(11, 11, 3, 5, "#ffb3a8").f([[17, 38], [15, 43], [19, 47], [16, 51]], 1, "l"));
+ny("diskokula", 40, 44, p => { p.f([[20, 0], [20, 6]], 2, "l").r(16, 4, 8, 4, "l"); p.lag(q => q.e(20, 25, 17, 17, "l"), {d:4}); for(let y = 0; y < 8; y++){ const h = Math.sqrt(1 - ((y - 3.5) / 4.2) ** 2) * 16; for(let i = 0; i < 7; i++){ const u = Math.sin((i - 3) / 3.6 * 1.4) * h; const c = ["w", "L", "C", "p", "Y", "L", "l", "d"][Math.floor(fst(y * 9 + i) * 8)]; p.r(20 + u - 2, 9.5 + y * 4, 3, 3, c); } } });
+ny("jolaseria", 54, 34, p => { p.f([[3, 12], [12, 26], [24, 8], [34, 27], [44, 7], [50, 20], [38, 31], [22, 28], [8, 30], [5, 20], [18, 14], [30, 17], [42, 16]], 2, "G"); [[4, 12, "r"], [12, 26, "y"], [24, 8, "c"], [34, 26, "r"], [44, 8, "e"], [49, 21, "p"], [22, 28, "e"], [8, 30, "c"], [30, 17, "y"], [40, 30, "c"], [16, 15, "p"]].forEach(([x, y, c]) => p.lag(q => q.e(x, y, 3.2, 4, c), {d:1})); });
+ny("ruta", 64, 34, p => { p.lag(q => q.r(2, 3, 60, 24, "w").r(1, 6, 62, 19, "w"), {d:2}).r(1, 18, 62, 4, "b").r(1, 22, 62, 2, "y"); for(let i = 0; i < 5; i++){ p.r(5 + i * 10, 7, 8, 9, "C"); const c = ["s", "#8a5a3c", "s", "#c98f63", "s"][i], h = ["n", "k", "y", "N", "o"][i]; p.e(9 + i * 10, 13, 2.6, 3, c).r(7 + i * 10, 9, 5, 2, h).r(8 + i * 10, 12, 1, 1, "k").r(10 + i * 10, 12, 1, 1, "k"); } p.r(55, 7, 7, 12, "C").r(60, 20, 3, 3, "Y"); [14, 48].forEach(x => p.e(x, 27, 6, 6, "k").e(x, 27, 2.6, 2.6, "l")); });
+ny("skeid", 34, 12, p => p.lag(q => q.e(8, 6, 6, 4.4, "L").r(13, 5, 18, 2, "L").e(30, 6, 2, 1.6, "L"), {d:1}).e(7, 5, 2.6, 1.8, "w"));
+
+/* ===== Vél: tími, teikning og hljóð ===== */
+const C = document.getElementById("c"), G = C.getContext("2d"), $ = s => document.querySelector(s);
+const roleg = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let T = 0, timar = [], agnir = [], hrist = 0;
+/* Stærð myndflatar: breiður í tölvu en hærri í síma svo að gráðuboginn verði nógu stór. GZ: stækkun þegar allt dýrið sést. */
+let VB = 1280, VH = 720, GZ = 4, gk = 1; const cam = {x:160, y:90, z:4}, syn = {z:1, x:640, y:360, u:0};   /* syn: auka stækkun á allan flötinn, x og y er punkturinn í miðjunni */
+const RAD = Math.PI / 180, stefna = v => [Math.cos(v * RAD), Math.sin(v * RAD)], lerp = (a, b, u) => a + (b - a) * u, milli = (u, a, z) => Math.max(0, Math.min(1, (u - a) / (z - a))), sl = (a, z) => a + Math.random() * (z - a);
+const heilt = v => ((v % 360) + 360) % 360, mism = (a, b) => heilt(a - b + 180) - 180;   /* mismunur á stefnum, -180 til 180 */
+const I = {inn:u => u * u, ut:u => 1 - (1 - u) ** 2, inut:u => u < .5 ? 2 * u * u : 1 - 2 * (1 - u) ** 2, bak:u => 1 + 2.7 * (u - 1) ** 3 + 1.7 * (u - 1) ** 2};
+const lida = (ms, f, h = u => u) => new Promise(ok => timar.push({t:0, ms:roleg ? Math.min(ms, 260) : ms, f, h, ok}));
+function skref(){
+  T += 1 / 60; for(const t of timar.slice()){ if(!timar.includes(t)) continue; t.t += 1000 / 60; const u = Math.min(1, t.t / t.ms); if(t.f) t.f(t.h(u), u); if(u >= 1){ timar.splice(timar.indexOf(t), 1); t.ok(); } }
+  agnir = agnir.filter(p => { p.vy += p.g; p.x += p.vx; p.y += p.vy; return --p.lif > 0; }); hrist *= .92;
+}
+const ogn = o => agnir.push({x:0, y:0, vx:0, vy:0, g:.25, k:8, c:"#fff", lif:60, ...o});
+let hx = 0, hy = 0; const synO = () => [VB / 2 - (VB / 2 + (syn.x - VB / 2) * syn.u) * syn.z + hx, VH / 2 - (VH / 2 + (syn.y - VH / 2) * syn.u) * syn.z + hy];
+const heimur = () => { const [x, y] = synO(), z = cam.z * syn.z; G.setTransform(z, 0, 0, z, (VB / 2 - cam.x * cam.z) * syn.z + x, (VH / 2 - cam.y * cam.z) * syn.z + y); }, skjar = () => { const [x, y] = synO(); G.setTransform(syn.z, 0, 0, syn.z, x, y); };
+const aSkja = (x, y) => [(x - cam.x) * cam.z + VB / 2, (y - cam.y) * cam.z + VH / 2];
+const reit = (x, y, b, h, c, a = 1) => { G.globalAlpha = a; G.fillStyle = lit(c); G.fillRect(x, y, b, h); G.globalAlpha = 1; };
+const strik = (pt, b, c, o = {}) => { G.save(); G.lineWidth = b; G.strokeStyle = lit(c); G.lineCap = o.cap || "round"; G.lineJoin = "round"; if(o.dash) G.setLineDash(o.dash); if(o.a !== undefined) G.globalAlpha *= o.a; G.beginPath(); pt.forEach((p, i) => i ? G.lineTo(p[0], p[1]) : G.moveTo(p[0], p[1])); G.stroke(); G.restore(); };
+const hringur = (x, y, r, c, a = 1) => { G.save(); G.globalAlpha *= a; G.fillStyle = lit(c); G.beginPath(); G.arc(x, y, Math.max(0, r), 0, 7); G.fill(); G.restore(); };
+function texti(s, x, y, st, c = "w", o = {}){ G.save(); G.font = `${st}px Jersey, monospace`; G.textAlign = o.j || "center"; G.textBaseline = "alphabetic"; G.translate(x, y); if(o.r) G.rotate(o.r); if(o.a !== undefined) G.globalAlpha *= o.a; if(o.u !== 0){ G.lineWidth = o.p ? st * .3 : Math.max(5, st * .26); G.lineJoin = "round"; G.strokeStyle = lit(o.u || "k"); G.strokeText(s, 0, 0); } G.fillStyle = lit(c); G.fillText(s, 0, 0); G.restore(); }
+function bladra(s, x, y, st = 40){ G.save(); G.font = `${st}px Jersey, monospace`; const b = G.measureText(s).width + 36, h = st + 20; G.restore(); const vx = Math.max(12, Math.min(VB - 12 - b, x - b / 2)), vy = Math.max(12, y - h - 18); [[6, "k"], [0, "w"]].forEach(([p, c]) => { reit(vx - p, vy + 4 - p, b + 2 * p, h - 8 + 2 * p, c); reit(vx + 4 - p, vy - p, b - 8 + 2 * p, h + 2 * p, c); }); reit(x - 12, vy + h, 24, 12, "k"); reit(x - 6, vy + h + 10, 18, 10, "k"); reit(x - 6, vy + h - 2, 12, 10, "w"); reit(x, vy + h + 6, 7, 8, "w"); texti(s, vx + b / 2, vy + h / 2 + st * .3, st, "k", {u:0}); }
+const mynd = (n, x, y, k = 1, r = 0, a = 1) => { const m = typeof n === "string" ? myndir[n] : n; G.save(); G.globalAlpha *= a; G.imageSmoothingEnabled = false; G.translate(x, y); if(r) G.rotate(r); G.drawImage(m, -m.width * k / 2, -m.height * k / 2, m.width * k, m.height * k); G.restore(); };
+
+/* Hljóð: slökkt þar til kveikt er á því */
+let AC = null, ut = null, sudi = null, hljodA = false; try { hljodA = localStorage.getItem("dyr-hljod") === "1"; } catch(e){}
+function raesaHljod(){ if(!hljodA) return; if(!AC) try { AC = new (window.AudioContext || window.webkitAudioContext)(); ut = AC.createGain(); ut.gain.value = .8; const þ = AC.createDynamicsCompressor(); ut.connect(þ); þ.connect(AC.destination); sudi = AC.createBuffer(1, AC.sampleRate, AC.sampleRate); const d = sudi.getChannelData(0); for(let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } catch(e){ AC = null; } if(AC && AC.state === "suspended") AC.resume(); }
+function ton(f, l, {g = "square", s = .1, til = f, bid = 0} = {}){ if(!AC || !hljodA) return; const t = AC.currentTime + bid, o = AC.createOscillator(), v = AC.createGain(); o.type = g; o.frequency.setValueAtTime(f, t); if(til !== f) o.frequency.exponentialRampToValueAtTime(Math.max(20, til), t + l); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(s, t + .006); v.gain.exponentialRampToValueAtTime(.0008, t + l); o.connect(v); v.connect(ut); o.start(t); o.stop(t + l + .02); }
+function hvin(l, {f = 800, til = f, q = .8, s = .2, bid = 0} = {}){ if(!AC || !hljodA) return; const t = AC.currentTime + bid, o = AC.createBufferSource(), i = AC.createBiquadFilter(), v = AC.createGain(); o.buffer = sudi; o.loop = true; i.type = "bandpass"; i.Q.value = q; i.frequency.setValueAtTime(f, t); if(til !== f) i.frequency.exponentialRampToValueAtTime(til, t + l); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(s, t + .01); v.gain.exponentialRampToValueAtTime(.0008, t + l); o.connect(i); i.connect(v); v.connect(ut); o.start(t); o.stop(t + l + .02); }
+const HL = {smella(){ ton(620, .05, {s:.08}); }, festa(){ ton(1180, .05, {g:"triangle", s:.16}); }, tikk(){ ton(900, .02, {s:.03}); }, tong(){ for(let i = 0; i < 6; i++) ton(180 + i * 22, .05, {g:"triangle", s:.12, bid:i * .07}); }, klemma(){ ton(300, .05, {s:.12}); ton(420, .06, {s:.12, bid:.09}); }, rett(){ [523, 659, 784].forEach((f, i) => ton(f, .13, {s:.09, bid:i * .09})); }, boing(){ ton(140, .34, {g:"triangle", s:.24, til:680}); }, ae(){ ton(330, .2, {g:"triangle", s:.16, til:300}); ton(247, .36, {g:"triangle", s:.16, til:200, bid:.2}); },
+  gelt(){ ton(300, .09, {g:"sawtooth", s:.14, til:180}); ton(330, .1, {g:"sawtooth", s:.14, til:170, bid:.14}); }, me(){ for(let i = 0; i < 6; i++) ton(430 - i * 9, .07, {g:"sawtooth", s:.09, bid:i * .075}); }, skann(){ ton(90, 1.1, {g:"sawtooth", s:.06, til:190}); hvin(1.1, {f:500, til:1800, s:.1}); }, sud(){ hvin(.18, {f:2600, s:.16}); }, hlatur(){ [620, 700, 640, 720].forEach((f, i) => ton(f, .08, {g:"triangle", s:.12, bid:i * .12})); }, hrollur(){ for(let i = 0; i < 7; i++) ton(210 + i % 2 * 60, .05, {g:"triangle", s:.12, bid:i * .05}); }, plopp(){ ton(240, .18, {g:"sine", s:.34, til:900}); }, sigur(){ [523, 659, 784, 1047].forEach((f, i) => ton(f, i > 2 ? .6 : .14, {s:.1, bid:i * .12})); }};
+HL.thytur = () => hvin(.35, {f:500, til:3200, s:.26}); HL.smakk = () => { hvin(.16, {f:1700, til:500, q:.5, s:.6}); ton(170, .22, {g:"triangle", s:.4, til:50}); [784, 988, 1175].forEach((f, i) => ton(f, .3, {s:.07, bid:.12 + i * .07})); };
+
+HL.krakk = () => { ton(900, .08, {g:"sawtooth", s:.1, til:1500}); ton(1400, .12, {g:"sawtooth", s:.1, til:700, bid:.1}); }; HL.kling = () => { [2093, 3136].forEach((f, i) => ton(f, .5 - i * .15, {g:"sine", s:.14})); ton(1480, .1, {g:"triangle", s:.1}); }; HL.mja = () => { ton(520, .16, {g:"sawtooth", s:.07, til:820}); ton(820, .3, {g:"sawtooth", s:.07, til:430, bid:.15}); }; HL.hviss = () => hvin(.45, {f:3600, til:2400, s:.24}); HL.geisp = () => { ton(260, .35, {g:"triangle", s:.18, til:420}); ton(420, .55, {g:"triangle", s:.18, til:150, bid:.33}); };
+HL.hnerr = () => { hvin(.3, {f:700, til:1500, s:.08}); hvin(.3, {f:2600, til:700, q:.4, s:.5, bid:.32}); }; HL.hnuss = () => hvin(.32, {f:480, til:240, q:.6, s:.4}); HL.blikk = () => [660, 880, 660, 880].forEach((f, i) => ton(f, .07, {s:.06, bid:i * .11})); HL.bib = () => [370, 466].forEach(f => ton(f, .5, {g:"sawtooth", s:.07}));
+
+/* Leiðirnar: fjórar útgáfur fyrir hvert dýr. [stefna inn, lengd í lokin, [lengd, horn, átt, ...tölur í þríhyrningi (B, q) eða ferhyrningi (S, T, p, t)], ...]. Búið til með leit.js og gera_leidir.py. */
+const LEIDIR = {"hundur":[[2,66,[67,140,1],[62,103,-1],[62,136,1]],[4,87,[66,145,1],[66,67,-1],[62,100,1]],[12,92,[77,136,-1],[65,50,1],[62,69,-1]],[3,60,[75,142,1],[62,130,-1],[64,43,-1]]],"gaukur":[[10,67,[64,133,1],[65,115,-1],[64,56,-1]],[4,66,[67,113,1],[62,47,-1],[64,60,1]],[8,64,[60,133,1],[65,45,-1],[66,101,-1]],[7,63,[70,103,1],[64,99,-1],[60,77,-1]]],"lundi":[[13,60,[75,126,1],[62,103,-1],[62,48,-1]],[-9,63,[67,74,1],[62,49,-1],[60,64,1]],[14,66,[67,133,1],[62,54,-1],[59,99,-1]],[5,59,[66,106,1],[60,80,-1],[62,73,-1]]],"kottur":[[34,72,[64,88,-1,50,40],[64,50,1],[62,68,-1,63,35]],[32,61,[71,89,-1,40,42],[65,105,1],[63,48,1,56,41]],[-16,60,[64,94,1,47,45],[66,99,-1],[61,71,-1,42,45]],[-18,65,[63,89,1,50,35],[65,48,-1],[61,89,1,49,42]]],"hestur":[[-43,56,[95,53,1,90,33],[56,131,-1],[63,34,-1,56,41]],[-32,58,[96,52,1,38,44],[39,68,-1],[63,50,1,40,42]],[-44,53,[96,34,1,90,43],[38,137,-1],[64,49,-1,90,34]]],"hreindyr":[[-34,65,[74,103,1,75,106,31,35],[62,110,-1],[63,84,1,112,86,35,38]],[-29,64,[77,86,1,81,94,33,31],[66,65,-1],[63,106,1,77,76,38,39]],[-25,59,[78,82,1,87,76,29,37],[62,133,-1],[60,76,-1,77,107,39,28]],[-29,48,[74,112,1,79,95,31,37],[57,138,-1],[60,112,1,77,74,30,41]]],"ormur":[[0,67,[62,146,1],[66,62,1],[66,49,-1],[65,141,-1,65,42]],[-2,63,[78,138,1],[64,122,-1],[63,45,1],[63,101,1,42,36]],[-9,60,[64,124,1],[67,104,1],[63,47,-1],[59,118,-1,46,38]],[-7,70,[71,99,1],[69,52,-1],[62,41,1],[59,106,-1,42,37]]],"geit":[[29,64,[63,133,-1],[62,95,1,40,44],[63,71,-1,89,81,40,41]],[15,74,[61,135,1],[63,55,-1,61,39],[63,103,1,86,80,30,41]],[31,68,[64,116,-1],[63,58,1,81,36],[57,87,-1,82,107,40,35]],[29,69,[63,74,-1],[45,39,1,56,38],[62,114,-1,78,76,41,38]]]};
+
+/* ===== Sjúklingarnir og textarnir =====
+   t: tegundir hornanna í réttri röð (sjá TEG), txt: það sem Þorri segir við hverja beygju. Fallbeygð nöfn: nafn (nf.), tf (þf.).
+   svaedi: [texti, x, y, 1 ef töngin fer alveg út]. Næsta svæði við endann á tönginni er valið. */
+const ROD = ["hundur", "gaukur", "lundi", "kottur", "hestur", "hreindyr", "ormur", "geit"];
+const SJ = {
+  hundur:{ nafn:"Moli", teg:"langhundur", gleypti:"fjarstýringu", auga:[50, 63], munnur:[16, 84], P0:[28, 84], hlutur:"fjarstyring", hs:.62, hv:["Voff!"], hlj:"gelt", lok:"Voff!", ein:"Skiptir um stöð þegar hann geltir", hikk:"Voff?", fra:"Eigandinn",
+    saga:"<p>Alltaf þegar Moli geltir skiptir sjónvarpið um stöð.</p><p>Þetta byrjaði í gær.</p>",
+    th:["Hann gelti á mig og þá komu fréttirnar.", "Þarna er eitthvað með fullt af tökkum.", "Þetta gekk vel! Má ég halda á tönginni næst?"],
+    t:["maela", "maela", "grann"], txt:["Hér þarf töngin að beygja. Taktu gráðubogann og mældu hornið.", "Önnur beygja. Nú snýr hornið öðruvísi.", "Nú liggur leiðin eftir löngu beini. Það er þráðbeint, alveg eins og Moli."],
+    kitl:["Mola kitlar hérna og gráðuboginn tollir ekki á sínum stað.", "Hí hí hí!", "hlatur"],
+    svaedi:[["Töngin kom út um eyrað.", 78, 48, 1], ["Töngin potaði í trýnið innan frá.", 30, 74], ["Töngin potaði í bringuna innan frá.", 74, 118], ["Töngin fór í framfótinn og nú vill Moli heilsa.", 98, 156], ["Töngin potaði í bumbuna innan frá.", 175, 135], ["Töngin potaði í bakið innan frá.", 175, 62], ["Töngin fór í afturfótinn og nú vill Moli hlaupa.", 252, 156], ["Töngin fór í rófuna og nú er ekki hægt að stoppa hana.", 290, 72]],
+    fundid:"Moli gleypti fjarstýringuna.", eftir:"Nú þarf eigandinn að standa upp til að skipta um stöð." },
+  gaukur:{ nafn:"Gosi", teg:"páfagaukur", gleypti:"síma", auga:[99, 47], munnur:[54, 66], P0:[72, 66], hlutur:"simi", hs:.72, hr:1.35, hv:["Beygðu til vinstri.", "Snúðu við.", "Endurreikna leið."], hlj:"krakk", lok:"Góðan daginn!", ein:"Segir öllum til vegar", hikk:"Kra?", fra:"Eigandinn",
+    saga:"<p>Gosi er hættur að bjóða góðan daginn. Hann segir bara: „Beygðu til vinstri eftir 200 metra.“</p><p>Ég er búinn að villast þrisvar í dag.</p>",
+    th:["Hann sagði mér að beygja til vinstri. Ég gekk á vegg.", "Þarna er eitthvað ferkantað. Það titrar!", "Hann bauð mér góða nótt. Svo sagði hann að ég væri kominn á áfangastað."],
+    t:["maela", "grann", "maela"], txt:["Fyrsta beygjan er strax við hálsinn.", "Hér lendir töngin á beini og fylgir því.", "Síðasta beygjan. Hér er engin tala á myndinni."],
+    kitl:["Gosi beit í gráðubogann og henti honum í burtu.", "Kra!", "krakk"],
+    svaedi:[["Töngin kom út um gogginn aftur.", 60, 58, 1], ["Töngin kom út um kollinn og leit í kringum sig.", 118, 14, 1], ["Töngin potaði í bringuna innan frá.", 106, 108], ["Töngin fór í vænginn og nú veifar Gosi.", 238, 92], ["Töngin fór í stélið og nú er ekki hægt að stoppa það.", 268, 146], ["Töngin fór í fótinn og nú hoppar Gosi á hinum.", 156, 158], ["Töngin potaði í bumbuna innan frá.", 190, 158], ["Töngin potaði í bakið innan frá.", 178, 54]],
+    fundid:"Gosi gleypti síma með leiðsögn.", eftir:"Nú býður hann aftur góðan daginn og ratar ekki neitt." },
+  lundi:{ nafn:"Tóti", teg:"lundi", gleypti:"segul", auga:[112, 45], munnur:[48, 62], P0:[60, 56], hlutur:"segull", hs:.74, hr:-1.2, hv:["Kling!"], hlj:"kling", lok:"Urr.", ein:"Dregur að sér skeiðar", hikk:"Urr?", fra:"Safnvörðurinn",
+    saga:"<p>Tóti á heima á safninu og allar skeiðarnar á kaffistofunni elta hann.</p><p>Í morgun kom ein fljúgandi út úr uppþvottavélinni.</p>",
+    th:["Ég geymi skærin í hinu herberginu á meðan.", "Þarna er eitthvað bogið. Í alvörunni bogið.", "Nú þori ég að sækja skærin."],
+    t:["topp", "grannk", "topp"], txt:["Hér liggja tvö bein í kross.", "Aftur bein í kross. Skoðaðu vel hvar talan er.", "Enn einn krossinn. Lundar eru flóknari en þeir líta út fyrir að vera."],
+    kitl:["Skeið rakst í gráðubogann og hann þeyttist í burtu.", "Kling!", "kling"],
+    svaedi:[["Töngin kom út um gogginn aftur.", 52, 50, 1], ["Töngin kom út um kollinn eins og loftnet.", 122, 16, 1], ["Töngin potaði í hálsinn innan frá.", 100, 82], ["Töngin potaði í bringuna innan frá.", 100, 118], ["Töngin fór í vænginn og nú blakar Tóti vængjunum.", 240, 100], ["Töngin fór í stélið og nú er ekki hægt að stoppa það.", 252, 134], ["Töngin fór í fótinn og nú dansar Tóti.", 160, 158], ["Töngin potaði í bakið innan frá.", 184, 50]],
+    fundid:"Tóti gleypti segul.", eftir:"Skeiðarnar eru komnar aftur í skúffuna." },
+  kottur:{ nafn:"Brandur", teg:"köttur", gleypti:"gasblöðru", auga:[82, 60], auga2:[55, 62], munnur:[60, 84], P0:[66, 82], hlutur:"bladra", hs:.6, hr:1.4, hv:["Mjá."], hlj:"mja", lok:"Mjá.", ein:"Svífur uppi við loft", hikk:"Mjá?", fra:"Eigandinn",
+    saga:"<p>Brandur svífur uppi við loft og neitar að koma niður.</p><p>Hann er búinn að brjóta þrjár ljósakrónur.</p>",
+    th:["Ég veifaði túnfiski til að lokka hann niður. Hann horfði bara á mig.", "Þetta er risastórt og örugglega mjög létt.", "Hann lenti á fótunum. Auðvitað."],
+    t:["thri", "maela", "thri"], txt:["Þrjú bein mynda þríhyrning.", "Hér eru engin bein til að styðjast við.", "Annar þríhyrningur. Kettir eru vel smíðaðir."],
+    kitl:["Brandur sló gráðubogann niður á gólf. Þannig eru kettir.", "Hviss!", "hviss"],
+    svaedi:[["Töngin kom út um eyrað.", 116, 24, 1], ["Töngin kom út um munninn aftur.", 58, 74, 1], ["Töngin kom út á milli eyrnanna.", 90, 30, 1], ["Töngin potaði í bringuna innan frá.", 96, 112], ["Töngin fór í framloppuna og nú vill Brandur fá fimmu.", 142, 152], ["Töngin potaði í bumbuna innan frá.", 186, 138], ["Töngin fór í afturloppuna og nú hleypur Brandur á staðnum.", 238, 152], ["Töngin potaði í bakið innan frá.", 190, 46], ["Töngin fór í rófuna og nú er ekki hægt að stoppa hana.", 278, 76]],
+    fundid:"Brandur gleypti gasblöðru.", eftir:"Brandur er lentur og lætur eins og ekkert hafi gerst." },
+  hestur:{ nafn:"Blesi", teg:"hestur", gleypti:"diskókúlu", auga:[95, 41], munnur:[44, 82], P0:[52, 78], hlutur:"diskokula", hs:.74, hr:.4, hv:["Geisp!"], hlj:"geisp", lok:"Íha!", ein:"Lýsir þegar hann geispar", hikk:"Íha?", fra:"Eigandinn",
+    saga:"<p>Alltaf þegar Blesi geispar koma ljósblettir á alla veggi.</p><p>Hin hrossin eru farin að dansa.</p>",
+    th:["Viltu dansa? Nei, alveg rétt, við erum í vinnunni.", "Þarna er eitthvað hnöttótt í bandi.", "Ég sakna ljósanna strax."],
+    t:["thriR", "topp", "thriR"], txt:["Þessi þríhyrningur er með rétt horn. Sérðu litla ferninginn?", "Hér liggja tvö bein í kross.", "Annar þríhyrningur með rétt horn."],
+    kitl:["Blesi hnerraði og gráðuboginn fauk út í horn.", "Atsjú!", "hnerr"],
+    svaedi:[["Töngin kom út um munninn aftur.", 46, 72, 1], ["Töngin kom út um eyrað.", 114, 8, 1], ["Töngin kom út um faxið.", 160, 34, 1], ["Töngin potaði í hálsinn innan frá.", 124, 90], ["Töngin fór í framfótinn og nú töltir Blesi á staðnum.", 160, 146], ["Töngin potaði í bumbuna innan frá.", 212, 130], ["Töngin fór í afturfótinn og nú skeiðar Blesi á staðnum.", 252, 146], ["Töngin potaði í bakið innan frá.", 220, 46], ["Töngin fór í taglið og nú er ekki hægt að stoppa það.", 290, 88]],
+    fundid:"Blesi gleypti diskókúlu.", eftir:"Ballið er búið en hin hrossin vilja fá kúluna aftur." },
+  hreindyr:{ nafn:"Garpur", teg:"hreindýr", gleypti:"jólaseríu", auga:[90, 57], munnur:[46, 82], P0:[54, 80], hlutur:"jolaseria", hs:.8, hr:0, hv:["Hnuss."], hlj:"hnuss", lok:"Hnuss.", ein:"Blikkar í öllum litum", hikk:"Hnuss?", fra:"Hreindýrabóndinn",
+    saga:"<p>Garpur getur ekki sofið því að maginn á honum blikkar í öllum litum.</p><p>Hin hreindýrin sofa ekki heldur.</p>",
+    th:["Hann er eins og umferðarljós. Ég stoppaði tvisvar.", "Þetta er ein stór flækja.", "Ég reyndi að greiða úr flækjunni. Nú er ég fastur í henni."],
+    t:["fer", "grann", "fer"], txt:["Fjögur bein mynda ferhyrning.", "Hér fylgir töngin beini sem er alveg beint.", "Annar ferhyrningur og svo erum við komin alla leið."],
+    kitl:["Maginn blikkar svo hratt að ég sé ekki á gráðubogann.", "Blikk! Blikk!", "blikk"],
+    svaedi:[["Töngin kom út um munninn aftur.", 50, 70, 1], ["Töngin kom út um kollinn. Nú er Garpur með þrjú horn.", 104, 34, 1], ["Töngin kom út um eyrað.", 138, 44, 1], ["Töngin potaði í hálsinn innan frá.", 112, 92], ["Töngin fór í framfótinn og nú stappar Garpur.", 156, 148], ["Töngin potaði í bumbuna innan frá.", 208, 134], ["Töngin fór í afturfótinn og nú stappar Garpur.", 246, 148], ["Töngin potaði í bakið innan frá.", 206, 48], ["Töngin fór í dindilinn og nú er ekki hægt að stoppa hann.", 276, 76]],
+    fundid:"Garpur gleypti jólaseríu.", eftir:"Það kviknar enn á seríunni en ekki á Garpi." },
+  ormur:{ nafn:"Ormurinn", teg:"skrímsli úr Lagarfljóti", heiti:"Lagarfljótsormurinn", gleypti:"rútu", auga:[80, 38], munnur:[38, 58], P0:[46, 54], hlutur:"ruta", hs:.72, hr:.1, hv:["Bíííb!"], hlj:"bib", lok:"Blúbb.", llok:"plopp", ein:"Flautar í hverri beygju", hikk:"Bíb?", fra:"Fararstjórinn",
+    saga:"<p>Rútan okkar hvarf í gær og nú flautar ormurinn í hverri beygju.</p><p>Það mætti enginn í kvöldmatinn.</p>",
+    th:["Við förum í vitjun. Hann komst ekki inn um dyrnar.", "Það eru gluggar á þessu. Einhver veifaði mér!", "Einn ferðamaðurinn vildi fara aftur."],
+    t:["stort", "topp", "maela", "thrigrann"], txt:["Hornið a er stærra en 180° en gráðuboginn nær ekki svo langt.", "Bein í kross. Hver vissi að ormar væru með bein?", "Og hér? Þarf að mæla eða er hægt að reikna?", "Þríhyrningur og beint bein. Hér þarf tvö skref."],
+    kitl:["Ormurinn er svo sleipur að gráðuboginn rann af honum.", "Sjúúúp!", "plopp"],
+    svaedi:[["Töngin kom út um munninn aftur.", 42, 52, 1], ["Töngin kom út um kollinn og leit yfir fljótið.", 104, 16, 1], ["Töngin potaði í hálsinn innan frá.", 104, 82], ["Töngin potaði í neðsta hringinn innan frá.", 170, 166], ["Töngin potaði í efsta hringinn innan frá.", 220, 56], ["Töngin fór í halann og nú er ekki hægt að stoppa hann.", 284, 128], ["Töngin potaði í miðhringinn innan frá.", 94, 116]],
+    fundid:"Ormurinn gleypti rútu.", eftir:"Allir ferðamennirnir eru heilir á húfi. Þeir gáfu ferðinni fimm stjörnur." },
+  geit:{ nafn:"Flekka", teg:"geit", gleypti:"gráðubogann", auga:[62, 47], munnur:[36, 68], P0:[46, 66], hlutur:"gradubogi", hs:.95, hv:["Me-e-e!"], hlj:"me", lok:"Me-e-e!", ein:"Át kvöldmatinn okkar", hikk:"Me-e?", enginn:1, fra:"Þorri",
+    saga:"<p>Flekka át kvöldmatinn sinn. Svo át hún kvöldmatinn okkar.</p><p>Og nú finn ég ekki gráðubogann.</p>",
+    th:["Við mælum þá bara með einhverju öðru. Er það ekki?", "<p>Þarna er hann! Þetta er gráðuboginn okkar.</p><p>Nú þarftu að finna öll hornin án þess að mæla.</p>", "Héðan í frá geymi ég gráðubogann uppi á skáp."],
+    t:["topp", "thri", "fer"], txt:["Hér liggja tvö bein í kross og gráðuboginn er inni í geitinni.", "Þrjú bein mynda þríhyrning.", "Fjögur bein mynda ferhyrning. Þetta er síðasta beygjan."],
+    svaedi:[["Töngin kom út um eyrað.", 114, 52, 1], ["Töngin kom út um kollinn. Nú er Flekka með þrjú horn.", 74, 34, 1], ["Töngin kom út um munninn aftur.", 34, 66, 1], ["Töngin potaði í skeggið innan frá.", 54, 92], ["Töngin potaði í hálsinn innan frá.", 84, 104], ["Töngin fór í framfótinn og nú vill Flekka sparka.", 118, 150], ["Töngin potaði í bumbuna innan frá.", 180, 146], ["Töngin potaði í bakið innan frá.", 190, 58], ["Töngin fór í dindilinn og nú er ekki hægt að stoppa hann.", 272, 62]],
+    fundid:"Flekka gleypti gráðubogann.", eftir:"Hann virkar enn en lyktin er hræðileg." }
+};
+/* ----- Tegundir horna: ábendingar, svör við algengum villum og skýringar. o er hornið, G gerir gráður. ----- */
+const G_ = n => tala(n) + "°", dm = t => `<span class="dami">${t}</span>`;   /* dm: dæmi sem má ekki brotna á milli lína */
+const TEG = {
+  maela:{ maelt:1, ab:o => ["Miðjan á gráðuboganum á að vera á oddpunktinum og núllið á öðrum arminum.", "Tveir kvarðar eru á gráðuboganum. Er hornið hvasst eða gleitt? Hvasst horn er minna en 90° og gleitt horn er stærra en 90°.", "Ég skal halda við gráðubogann. Fylgdu kvarðanum frá núllinu að hinum arminum."],
+    villa:(o, n) => Math.abs(n - (180 - o.a)) <= 4 ? "Þetta er talan á hinum kvarðanum. Er hornið stærra eða minna en 90°?" : "", rett:o => `Hornið er ${G_(o.a)}.`, skyr:o => "mælt með gráðuboga" },
+  stort:{ maelt:1, ab:o => ["Mældu fyrst hornið hinum megin. Það er minna en 180°.", "Hornin tvö mynda saman heilan hring. Hve margar gráður er heill hringur?", "Ég skal halda við gráðubogann á meðan þú mælir. Dragðu svo hornið sem þú mældir frá 360°."],
+    villa:(o, n) => Math.abs(n - o.i) <= 4 ? "Þetta er hornið hinum megin. Hornið a er stærra en 180°." : Math.abs(n - 180 - o.i) <= 4 ? "Skoðaðu hvorn kvarðann þú last af. Er hornið sem þú mældir hvasst eða gleitt?" : "", rett:o => `Heill hringur er 360°. ${dm(`360° – ${G_(o.i)} = ${G_(o.a)}.`)}`, skyr:o => `heill hringur: ${dm(`360° – ${G_(o.i)}`)}` },
+  grann:{ ab:o => ["Hornin tvö eru hlið við hlið á beinu striki. Hvað kallast þau?", "Þau kallast grannhorn. Hve margar gráður eru þau samtals?", `Grannhorn eru samtals 180°. Reiknaðu ${dm(`180° – ${G_(180 - o.a)}.`)}`],
+    villa:(o, n) => n === 180 - o.a ? "Þetta er hornið við hliðina á a. Hornin tvö liggja saman á beinu striki." : "", rett:o => `Grannhorn eru samtals 180°. ${dm(`180° – ${G_(180 - o.a)} = ${G_(o.a)}.`)}`, skyr:o => `grannhorn: ${dm(`180° – ${G_(180 - o.a)}`)}` },
+  topp:{ ab:o => ["Hornin tvö eru hvort á móti öðru. Hvað kallast þau?", "Þau kallast topphorn. Hvað veistu um stærð topphorna?", `Topphorn eru jafn stór. Annað þeirra er ${G_(o.a)}.`],
+    villa:(o, n) => n === 180 - o.a ? "Þetta er grannhornið. Hvaða horn er á móti a?" : "", rett:o => `Topphorn eru jafn stór. Þess vegna er a = ${G_(o.a)}.`, skyr:o => "topphorn: jafn stór" },
+  thri:{ ab:o => ["Þú veist hvað tvö horn í þríhyrningnum eru stór. Hver er hornasumma þríhyrnings?", "Hornasumma þríhyrnings er 180°. Hve mikið vantar upp á 180°?", `Reiknaðu ${dm(`180° – ${G_(o.B)} – ${G_(o.C)}.`)}`],
+    villa:(o, n) => n === o.B + o.C ? "Þetta er summa hornanna tveggja sem eru gefin. Hve mikið vantar upp á hornasummuna?" : "", rett:o => `Hornasumma þríhyrnings er 180°. ${dm(`180° – ${G_(o.B)} – ${G_(o.C)} = ${G_(o.a)}.`)}`, skyr:o => `þríhyrningur: ${dm(`180° – ${G_(o.B)} – ${G_(o.C)}`)}` },
+  fer:{ ab:o => ["Þú veist hvað þrjú horn í ferhyrningnum eru stór. Hver er hornasumma ferhyrnings?", `Ferhyrningi má skipta í tvo þríhyrninga. Hornasumman er því ${dm("2 · 180° = 360°.")}`, `Reiknaðu ${dm(`360° – ${G_(o.S)} – ${G_(o.U)} – ${G_(o.T)}.`)}`],
+    villa:(o, n) => n === 360 - o.a ? "Þetta er summa hornanna þriggja sem eru gefin. Hve mikið vantar upp á hornasummuna?" : "", rett:o => `Hornasumma ferhyrnings er 360°. ${dm(`360° – ${G_(o.S)} – ${G_(o.U)} – ${G_(o.T)} = ${G_(o.a)}.`)}`, skyr:o => `ferhyrningur: ${dm(`360° – ${G_(o.S)} – ${G_(o.U)} – ${G_(o.T)}`)}` }
+};
+const hvort = o => o.B === 90 ? o.C : o.B;   /* hornið í rétthyrnda þríhyrningnum sem er gefið með tölu */
+TEG.grannk = {...TEG.grann, ab:o => ["Talan er ekki á móti a heldur við hliðina á því. Hvað kallast þannig horn?", ...TEG.grann.ab(o).slice(1)], villa:(o, n) => n === 180 - o.a ? "Þetta væri rétt fyrir topphorn. Hér er talan við hliðina á a." : ""};
+TEG.thriR = { ab:o => ["Litli ferningurinn merkir rétt horn. Hve margar gráður er rétt horn?", "Rétt horn er 90° og hornasumma þríhyrnings er 180°. Hve mikið vantar upp á 180°?", `Reiknaðu ${dm(`180° – 90° – ${G_(hvort(o))}.`)}`],
+  villa:(o, n) => n === 180 - hvort(o) ? "Rétta hornið gleymdist. Það er 90°." : n === 90 + hvort(o) ? "Þetta er summa hornanna tveggja sem eru gefin. Hve mikið vantar upp á hornasummuna?" : "", rett:o => `Hornasumma þríhyrnings er 180°. ${dm(`180° – 90° – ${G_(hvort(o))} = ${G_(o.a)}.`)}`, skyr:o => `þríhyrningur: ${dm(`180° – 90° – ${G_(hvort(o))}`)}` };
+TEG.thrigrann = { ab:o => ["Finndu fyrst þriðja hornið í þríhyrningnum.", `Hornasumma þríhyrnings er 180°. Þriðja hornið er ${dm(`180° – ${G_(o.B)} – ${G_(o.C)} = ${G_(180 - o.a)}.`)}`, `Hornið a er grannhorn þess. Reiknaðu ${dm(`180° – ${G_(180 - o.a)}.`)}`],
+  villa:(o, n) => n === 180 - o.a ? "Þetta er þriðja hornið í þríhyrningnum. Hornið a er við hliðina á því." : "", rett:o => `Þriðja hornið í þríhyrningnum er ${G_(180 - o.a)}. Grannhorn þess er ${dm(`180° – ${G_(180 - o.a)} = ${G_(o.a)}.`)}`, skyr:o => `þríhyrningur og grannhorn: ${dm(`180° – ${G_(180 - o.a)}`)}` };
+
+/* ----- Rúmfræðin: punktar, stefnur og vegalengdir reiknaðar út frá LEIDIR -----
+   i: hornið sem töngin beygir um (minna en 180°), a: hornið sem spurt er um. Þau eru eins nema þegar a er stærra en 180°. */
+const plus = (p, v, l) => { const [x, y] = stefna(v); return [p[0] + x * l, p[1] + y * l]; }, att = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]) / RAD, fjarl = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+const sker = (p, v, q, w) => { const [a, b] = stefna(v), [c, d] = stefna(w), n = a * d - b * c, t = ((q[0] - p[0]) * d - (q[1] - p[1]) * c) / n; return [p[0] + a * t, p[1] + b * t]; };
+function smida(id, k){
+  const s = SJ[id], L_ = LEIDIR[id], [d0, lok, ...hh] = L_[k % L_.length]; let p = s.P0, v = d0, L = 0; s.d0 = d0; s.pt = [p]; s.L = [0];
+  s.horn = hh.map(([l, i, stef, ...m], nr) => { const teg = s.t[nr], h = {teg, l, i, a:teg === "stort" ? 360 - i : i, s:stef}; p = plus(p, v, l); L += l; h.V = p; h.inn = v; h.bak = v + 180; v += stef * (180 - i); h.ut = v; h.mid = h.bak - stef * i / 2; s.pt.push(p); s.L.push(L);
+    if(teg === "thri" || teg === "thriR" || teg === "thrigrann"){ const w = teg === "thrigrann" ? 180 - i : i; [h.B, h.q] = m; h.C = 180 - w - h.B; h.Q = plus(p, h.bak, h.q); h.R = plus(p, teg === "thrigrann" ? h.ut + 180 : h.ut, h.q * Math.sin(h.B * RAD) / Math.sin(h.C * RAD)); }
+    if(teg === "fer"){ let a, b; [h.S, h.T, a, b] = m; h.U = 360 - i - h.S - h.T; h.Sp = plus(p, h.bak, a); h.Tp = plus(p, h.ut, b); const inn = (f, x) => [f + x, f - x].sort((x, y) => Math.abs(mism(x, h.mid)) - Math.abs(mism(y, h.mid)))[0]; h.Up = sker(h.Sp, inn(h.inn, h.S), h.Tp, inn(h.ut + 180, h.T)); }
+    return h; });
+  s.pt.push(plus(p, v, lok)); s.L.push(L + lok); return s;
+}
+/* Stefnan sem töngin fær ef hornið a væri n gráður */
+const stefnaVid = (h, n) => h.bak + (h.teg === "stort" ? h.s : -h.s) * n;
+
+/* ===== Staða leiksins ===== */
+const S = {hamur:"titill", sj:null, id:"", i:0, d:0, skann:0, opin:1, villa:null, bunga:0, ber:0, slod:[], svor:[], ab:0, vinnur:false, blar:null, skjalf:0, hlutur:null, stod:0, sud:0, gatlisti:0, flot:0, skeid:0, fall:0, mist:0, tel:0};
+const gb = {a:0, x:0, y:0, r:0, fast:0, dreg:null};   /* gráðuboginn: miðja, snúningur og hvort miðjan situr á oddpunktinum */
+const GR = 262, rg = {};
+const ront = id => rg[id] || (rg[id] = rontgen(id));
+const horn_ = () => S.sj && S.sj.horn[S.i];
+function stadsetning(d){ const p = S.sj.pt, L = S.sj.L; let k = 0; while(k < L.length - 2 && d > L[k + 1]) k++; const v = Math.atan2(p[k + 1][1] - p[k][1], p[k + 1][0] - p[k][0]) / RAD; return {k, v, p:plus(p[k], v, Math.max(-60, d - L[k]))}; }
+
+/* ----- Teikning ----- */
+const bein = (a, b, l = 1, br = 3.2) => { [[br + 1.4, "#0b3442"], [br, "#d9f3f2"]].forEach(([t, c]) => { strik([a, b], t, c, {a:l}); [a, b].forEach(p => { const v = Math.atan2(b[1] - a[1], b[0] - a[0]) + Math.PI / 2; [1, -1].forEach(k => hringur(p[0] + Math.cos(v) * k * br * .42, p[1] + Math.sin(v) * k * br * .42, t * .62, c, l)); }); }); };
+const GR_ = {   /* e: hauskúpa, l: [breidd, punktar], r: rifbein [x, fjöldi, bil, y, lengd] */
+  hundur:{e:[58, 68, 19, 14], l:[[3, [34, 88], [58, 86], [70, 78]], [4, [102, 104], [96, 128], [98, 154], [88, 159]], [4, [252, 104], [246, 128], [248, 154], [238, 159]], [3, [262, 84], [282, 76], [294, 66], [300, 52]]], r:[168, 9, 11, 78, 44]},
+  gaukur:{e:[110, 48, 24, 21], l:[[4, [196, 74], [226, 92], [246, 130]], [3, [214, 124], [290, 150]], [3, [160, 150], [154, 164]], [3, [196, 150], [190, 164]], [3, [128, 66], [160, 72], [196, 74]]], r:[150, 7, 11, 88, 40]},
+  lundi:{e:[114, 48, 24, 20], l:[[4, [196, 74], [226, 92], [244, 118]], [3, [134, 60], [168, 66], [196, 74]], [3, [158, 146], [156, 160]], [3, [198, 146], [196, 162]]], r:[142, 7, 11, 86, 42]},
+  kottur:{e:[88, 66, 28, 24], l:[[4, [156, 122], [142, 156]], [4, [224, 122], [236, 158]], [4, [130, 122], [116, 156]], [4, [244, 118], [264, 152]], [3, [262, 84], [288, 64], [292, 38], [280, 22]], [3, [116, 62], [170, 58], [232, 62], [262, 84]]], r:[156, 8, 11, 70, 44]},
+  hestur:{e:[96, 40, 16, 13], l:[[3, [84, 50], [54, 78]], [4, [158, 108], [158, 140], [160, 162]], [4, [248, 108], [248, 140], [250, 162]], [3, [112, 38], [146, 54], [184, 62], [240, 58], [280, 78]], [3, [282, 82], [298, 100], [300, 130]]], r:[178, 8, 11, 70, 44]},
+  hreindyr:{e:[98, 54, 17, 13], l:[[3, [84, 62], [58, 76]], [4, [156, 112], [156, 142], [158, 162]], [4, [246, 112], [246, 142], [248, 162]], [3, [116, 54], [150, 62], [200, 58], [258, 70]], [3, [108, 34], [104, 20], [90, 13], [85, 6]]], r:[174, 8, 11, 70, 46]},
+  ormur:{e:[88, 40, 22, 15], l:[[3, [66, 46], [44, 50]], [3, [112, 46], [128, 70], [150, 82], [220, 78], [252, 92]], [3, [262, 134], [292, 128], [306, 108], [300, 94]], [3, [100, 144], [140, 158], [220, 160], [280, 140]]], r:[150, 9, 12, 100, 26]},
+  geit:{e:[71, 51, 16, 12], l:[[3, [72, 38], [80, 20], [96, 9], [110, 10]], [3, [150, 64], [200, 64], [246, 78], [268, 62]], [4, [118, 120], [119, 142], [117, 162]], [4, [226, 120], [227, 142], [225, 162]]], r:[176, 7, 11, 68, 56]}};
+function grind(g){ G.save(); G.strokeStyle = "#bdeaea"; G.globalAlpha = .22; G.lineWidth = 2; G.beginPath(); G.ellipse(...g.e, 0, 0, 7); G.stroke(); G.restore(); g.l.forEach(([b, ...pt]) => strik(pt, b, "#bdeaea", {a:.2})); const [x, n, d, y, l] = g.r; for(let i = 0; i < n; i++) strik([[x + i * d, y + i * .8], [x + i * d - 6, y + l / 2], [x + i * d + 1, y + l]], 2, "#bdeaea", {a:.2}); }
+/* Bogi um hornið: byrjar í stefnunni v og fer d gráður (réttsælis ef d er stærra en 0) */
+function hornbogi(V, v, d, r, c, s, o = {}){ const [x, y] = aSkja(...V), z = v + d, m = v + d / 2; G.save(); if(o.fyllt){ G.globalAlpha *= .22; G.fillStyle = lit(c); G.beginPath(); G.moveTo(x, y); G.arc(x, y, r, v * RAD, z * RAD, d < 0); G.fill(); G.globalAlpha /= .22; } G.beginPath(); if(o.rett){ const [a, b] = stefna(v), [e, f] = stefna(z), q = r * .74; G.moveTo(x + a * q, y + b * q); G.lineTo(x + (a + e) * q, y + (b + f) * q); G.lineTo(x + e * q, y + f * q); } else G.arc(x, y, r, v * RAD, z * RAD, d < 0); G.lineWidth = 11; G.strokeStyle = "#0b1a22"; G.stroke(); G.lineWidth = 5; G.strokeStyle = lit(c); G.stroke(); G.restore(); if(!s) return; const R = r + (o.ut || 30), [a, b] = stefna(m); texti(s, x + a * R, y + b * R + (o.st || 40) * .32, o.st || 40, c); }
+function rontgenmynd(){
+  const s = S.sj, r = ront(S.id); skjar(); G.fillStyle = "#051821"; G.fillRect(0, 0, VB, VH); heimur(); G.imageSmoothingEnabled = false;
+  for(let x = 0; x <= 320; x += 20) reit(x, -80, .4, 340, "#3aa6b8", .16); for(let y = -80; y <= 260; y += 20) reit(-40, y, 400, .4, "#3aa6b8", .16);
+  const skj = S.skjalf ? Math.sin(T * 70) * S.skjalf : 0; G.translate(skj, 0);
+  if(S.bunga && S.villa && !S.villa.ut){ const e = S.villa.e; hringur(e[0], e[1], 8 * S.bunga, "#4fb3c4"); hringur(e[0], e[1], 8 * S.bunga - 1.2, "#1f6a7e"); }
+  G.drawImage(r.k, 0, 0); grind(GR_[S.id]);
+  /* meltingarvegurinn */ const pt = s.pt; strik(pt, 10.4, "#58c4d2", {a:.5}); strik(pt, 9, "#0a2a37"); const e = pt[pt.length - 1]; G.save(); G.globalAlpha = .5; G.fillStyle = "#58c4d2"; G.beginPath(); G.ellipse(e[0], e[1], 26, 17, 0, 0, 7); G.fill(); G.globalAlpha = 1; G.fillStyle = "#0a2a37"; G.beginPath(); G.ellipse(e[0], e[1], 25.2, 16.2, 0, 0, 7); G.fill(); G.restore();
+  if(S.ber !== 2){ const p = S.ber ? stadsetning(S.d) : null, [x, y] = p ? plus(p.p, p.v, 9) : e; mynd(skuggi(s.hlutur), x, y, s.hs * (p ? Math.min(1, .5 + .5 * milli(S.d, 40, 160)) : 1), (s.hr || 0) + (p ? 0 : Math.sin(T * 1.3) * .08), S.hamur === "horn" && !S.fer ? 1 - .72 * milli(cam.z, GZ + 1, 7) : 1); }   /* daufari á meðan unnið er með hornið svo að tölurnar sjáist */
+  if(S.id !== "geit" && !S.ber && S.hamur === "ferd"){ const u = Math.sin(T * 4) * .5; texti("?", e[0], e[1] - 22 + u, 20, "y", {u:"#0a2a37", p:1}); }
+  beinin(); tong(); auga();
+}
+const SK = {}; function skuggi(n){ if(SK[n]) return SK[n]; const m = myndir[n], p = new Px(m.width, m.height); p.q.drawImage(m, 0, 0); p.q.globalCompositeOperation = "source-in"; p.q.fillStyle = "#e9fbfb"; p.q.fillRect(0, 0, m.width, m.height); return SK[n] = p.k; }
+/* Lengsta bein sem kemst fyrir inni í dýrinu, frá punktinum p í stefnuna v */
+const kemst = (p, v, hamark) => { const a = ront(S.id).a; let l = 6; for(; l < hamark; l++){ const [x, y] = plus(p, v, l + 5).map(Math.round); if(!a[y * 320 + x] || !a[(y - 3) * 320 + x] || !a[(y + 3) * 320 + x] || !a[y * 320 + x + 3] || !a[y * 320 + x - 3]) break; } return l; };
+function beinin(){ S.sj.horn.forEach((h, i) => { const l = i === S.i || S.hamur !== "horn" ? 1 : 1 - milli(cam.z, GZ + .4, 6.4); if(l <= 0) return; const naest = S.sj.L[i + 2] - S.sj.L[i + 1];
+    if(h.teg === "grann"){ h.b1 = h.b1 || kemst(h.V, h.ut + 180, 34); h.b2 = h.b2 || kemst(h.V, h.ut, Math.min(74, naest + 8)); bein(plus(h.V, h.ut + 180, h.b1), plus(h.V, h.ut, h.b2), l); }
+    if(h.teg === "topp" || h.teg === "grannk"){ if(!h.b1){ h.b1 = kemst(h.V, h.inn, 28); h.b2 = kemst(h.V, h.ut + 180, 26); h.b3 = kemst(h.V, h.ut, 32); } bein(plus(h.V, h.bak, 27), plus(h.V, h.inn, h.b1), l); bein(plus(h.V, h.ut + 180, h.b2), plus(h.V, h.ut, h.b3), l); }
+    if(h.Q){ bein(h.Q, h.V, l); bein(h.Q, h.R, l); if(h.teg === "thrigrann"){ h.b1 = h.b1 || kemst(h.V, h.ut, 40); bein(plus(h.V, h.ut, h.b1), h.R, l); } else bein(h.V, h.R, l); }
+    if(h.teg === "fer"){ bein(h.V, h.Sp, l); bein(h.Sp, h.Up, l); bein(h.Up, h.Tp, l); bein(h.Tp, h.V, l); } }); }
+function tong(){ if(S.d <= 0) return; const s = S.sj, q = stadsetning(S.d), pt = [plus(s.P0, s.d0 + 180, 70), ...s.pt.slice(0, q.k + 1), q.p]; let v = q.v, e = q.p; if(S.villa){ v = S.villa.v; e = plus(horn_().V, v, S.villa.l); pt.push(e); }
+  [[3.4, "k"], [2.4, "#8d97a8"], [.8, "#eef3f7"]].forEach(([b, c]) => strik(pt, b, c)); s.pt.slice(1, q.k + 1).forEach(p => { hringur(p[0], p[1], 2.6, "k"); hringur(p[0], p[1], 1.9, "o"); });
+  if(S.hamur === "horn" && !S.villa && !S.fer) return; G.save(); G.translate(e[0], e[1]); G.rotate(v * RAD); const o = .25 + .5 * S.opin; [1, -1].forEach(k => { const a = [[0, 0], [5, k * 8 * o], [11, k * 5 * o]]; strik(a, 3.2, "k"); strik(a, 2, "o"); }); hringur(0, 0, 2.6, "k"); hringur(0, 0, 1.8, "y"); G.restore(); }
+function auga(){ let m = S.hamur === "horn" && horn_() ? horn_().V : S.d > 0 ? stadsetning(S.d).p : [S.sj.auga[0] - 20, S.sj.auga[1]]; if(S.villa) m = plus(horn_().V, S.villa.v, S.villa.l); if(gb.a > .5) m = [(gb.x - VB / 2) / cam.z + cam.x, (gb.y - VH / 2) / cam.z + cam.y];
+  const hh = S.hamur === "horn" && !S.villa ? horn_() : null, fyrir = hh ? [hh.V, hh.Q, hh.R, hh.Sp, hh.Tp, hh.Up].filter(Boolean) : [];
+  [S.sj.auga, S.sj.auga2].forEach(p => { if(!p || fyrir.some(q => fjarl(p, q) < 14)) return; const [x, y] = p, v = Math.atan2(m[1] - y, m[0] - x), st = S.villa || S.skjalf ? 1.25 : 1; hringur(x, y, 5.6 * st, "k"); hringur(x, y, 4.8 * st, "w"); if(S.hlaer) strik([[x - 3, y + 1], [x, y - 2], [x + 3, y + 1]], 1.4, "k"); else hringur(x + Math.cos(v) * 2.2, y + Math.sin(v) * 2.2, 2, "k"); }); }
+function hornmerki(){ const h = horn_(); if(S.hamur !== "horn" || !h || S.fer) return; G.globalAlpha = S.villa ? milli(cam.z, 6, 7.4) : 1; const [x, y] = aSkja(...h.V), L = 326 * gk, st = (v, c, dash) => strik([[x, y], [x + stefna(v)[0] * L, y + stefna(v)[1] * L]], 4, c, {dash, cap:"butt"});
+  if(!gb.a) S.slod.forEach(n => { const [a, b] = stefna(stefnaVid(h, n)); strik([[x, y], [x + a * 190, y + b * 190]], 6, "#ff7a6b", {dash:[14, 12], a:.8}); texti(G_(n), x + a * 226, y + b * 226 + 10, 32, "#ff9d90"); });
+  if(TEG[h.teg].maelt){ st(h.bak, "w"); st(h.ut, "w"); }
+  const g = (V, v, d, t) => hornbogi(V, v, d, 46, "w", t === 90 ? "" : t + "°", {ut:44, st:36, rett:t === 90}), a_ = (P, A, B, t) => { const v = att(P, A); g(P, v, mism(att(P, B), v), t); };
+  if(h.teg === "grann" || h.teg === "grannk") h.teg === "grann" ? g(h.V, h.bak, mism(h.ut + 180, h.bak), 180 - h.a) : g(h.V, h.inn, mism(h.ut, h.inn), 180 - h.a); if(h.teg === "topp") g(h.V, h.inn, mism(h.ut + 180, h.inn), h.a);
+  if(h.Q){ a_(h.Q, h.V, h.R, h.B); a_(h.R, h.V, h.Q, h.C); } if(h.teg === "fer"){ a_(h.Sp, h.V, h.Up, h.S); a_(h.Up, h.Sp, h.Tp, h.U); a_(h.Tp, h.Up, h.V, h.T); }
+  hornbogi(h.V, h.bak, h.teg === "stort" ? h.s * h.a : -h.s * h.i, 58, "y", "a", {fyllt:1, ut:26, st:46}); hringur(x, y, 9, "k"); hringur(x, y, 6, "y"); G.globalAlpha = 1; }
+/* Gráðuboginn: ytri kvarði byrjar vinstra megin og innri kvarði hægra megin */
+function gradubogi(){ if(gb.a <= 0) return; G.save(); G.globalAlpha = gb.a; G.translate(gb.x, gb.y); G.rotate(gb.r * RAD); G.scale(gk, gk); const R = GR;
+  G.beginPath(); G.arc(0, 0, R + 14, Math.PI, 0); G.lineTo(R + 14, 26); G.lineTo(-R - 14, 26); G.closePath(); G.moveTo(98, -16); G.arc(0, 0, 100, -.16, Math.PI + .16, true); G.closePath(); G.fillStyle = "rgba(170,232,255,.25)"; G.fill("evenodd"); G.lineWidth = 9; G.strokeStyle = "#0b1a22"; G.stroke(); G.lineWidth = 4; G.strokeStyle = "#d8f6ff"; G.stroke();
+  for(let i = 0; i <= 180; i++){ const [c, s] = stefna(-i), l = i % 10 ? i % 5 ? 9 : 16 : 24; G.lineWidth = i % 10 ? 1.6 : 3; G.strokeStyle = i % 10 ? "rgba(255,255,255,.85)" : "#fff"; G.beginPath(); G.moveTo(c * (R + 10), s * (R + 10)); G.lineTo(c * (R + 10 - l), s * (R + 10 - l)); G.stroke(); }
+  for(let i = 0; i <= 180; i += 10){ const [c, s] = stefna(-i), e = i % 180 === 0, u = e ? 0 : (90 - i) * RAD, dy = e ? -11 : 0, st = i % 90 ? 23 : 27; G.save(); G.translate(c * (R - (e ? 26 : 32)), s * (R - 32) + dy); G.rotate(u); texti(String(180 - i), 0, 7, st, "w", {u:"#0b1a22"}); G.restore(); G.save(); G.translate(c * (R - (e ? 88 : 64)), s * (R - 64) + dy); G.rotate(u); texti(String(i), 0, 7, st, "y", {u:"#0b1a22"}); G.restore(); }
+  strik([[-R - 8, 0], [R + 8, 0]], 2.5, "#fff"); strik([[0, -20], [0, 16]], 2.5, "#fff"); hringur(0, 0, 13, "#0b1a22", .55); G.lineWidth = 4; G.strokeStyle = gb.fast ? "#8fd05a" : "#ff7a6b"; G.beginPath(); G.arc(0, 0, 13, 0, 7); G.stroke(); hringur(0, 0, 3, gb.fast ? "e" : "w");
+  HNUDAR.forEach(v => { const [c, s] = stefna(v), x = c * (R + 36), y = s * (R + 36); hringur(x, y, 21, "k"); hringur(x, y, 17, "y"); G.save(); G.translate(x, y); G.rotate(v * RAD + Math.PI / 2); G.fillStyle = lit("k"); [1, -1].forEach(k => { G.beginPath(); G.moveTo(k * 13, 0); G.lineTo(k * 5, -7); G.lineTo(k * 5, 7); G.fill(); }); G.fillRect(-6, -2, 12, 4); G.restore(); }); G.restore(); }
+const HNUDAR = [-90, -35, -145];
+
+function teikna(){
+  skjar(); G.globalAlpha = 1; hx = hy = 0; if(hrist > .4 && !roleg){ hx = sl(-hrist, hrist); hy = sl(-hrist, hrist); } skjar(); G.save(); if(S.hamur === "titill"){ titilmynd(); G.restore(); return; } if(S.hop){ hopteikna(); G.restore(); return; }
+  if(S.skann < 1) herbergi(); if(S.skann > 0){ const X = VB * S.skann; skjar(); G.save(); G.beginPath(); G.rect(0, 0, X, VH); G.clip(); rontgenmynd(); skjar(); for(let y = 0; y < VH; y += 6) reit(0, y, X, 2, "k", .18); G.restore(); skjar(); if(S.skann < 1) skannlina(X); }
+  skjar(); if(S.skann >= 1){ hornmerki(); gradubogi(); talning(); }
+  agnir.forEach(p => p.m ? mynd(p.m, p.x, p.y, p.k, 0, Math.min(1, p.lif / 20)) : reit(p.x, p.y, p.k, p.k, p.c, Math.min(1, p.lif / 20))); if(S.hlutur && !S.hlutur.heima){ const o = S.hlutur; if(o.gl) for(let i = 0; i < 12; i++){ const v = i * 30 + T * 24; G.fillStyle = "rgba(255,240,170,.35)"; G.beginPath(); G.moveTo(o.x, o.y); G.arc(o.x, o.y, 65 * GZ * o.gl, v * RAD, (v + 15) * RAD); G.fill(); } mynd(S.sj.hlutur, o.x, o.y, o.k, o.r); }
+  if(S.blar) bladra(...S.blar); G.restore(); if(S.manga) mangamynd(S.manga);
+}
+const skannlina = X => { const g = G.createLinearGradient(X - 70, 0, X + 14, 0); g.addColorStop(0, "rgba(120,255,240,0)"); g.addColorStop(.83, "rgba(170,255,245,.75)"); g.addColorStop(1, "rgba(120,255,240,0)"); G.fillStyle = g; G.fillRect(X - 70, 0, 84, VH); reit(X - 3, 0, 6, VH, "#eafffb"); };
+/* Upphafsskjár: röntgengeisli rennur yfir Mola */
+function titilmynd(){ S.flot = 0; if(S.id !== "hundur"){ S.sj = smida("hundur", 0); S.id = "hundur"; } cam.x = 160; cam.y = 90; cam.z = GZ; const u = (Math.sin(T * .7) + 1) / 2, X = lerp(-150, 1000, u) * VB / 1280, B = 430 * VB / 1280; S.titill = 1; herbergi(); skjar(); G.save(); G.beginPath(); G.rect(X, 0, B, VH); G.clip(); S.d = 0; rontgenmynd(); skjar(); G.restore(); skjar(); skannlina(X + B); skannlina(X + 14); const g = G.createLinearGradient(0, 0, 0, 250); g.addColorStop(0, "rgba(11,26,34,.85)"); g.addColorStop(.7, "rgba(11,26,34,.6)"); g.addColorStop(1, "rgba(11,26,34,0)"); G.fillStyle = g; G.fillRect(0, 0, VB, 250); if(S.blar) bladra(...S.blar); }
+
+
+/* ===== Umhverfi hvers sjúklings og einkennin sem sjást í lit ===== */
+const HERB = {hundur:["#cbeae0", "#a9d6ca", "#5fa898", "#8fc6b8"], gaukur:["#f6e6bf", "#ecd3a0", "#c99a52", "#dcb878"], lundi:["#cfe2f2", "#b0cce4", "#5f86a8", "#92b4cf"], kottur:["#f3d6dc", "#e6bcc6", "#b0687c", "#d39aa8"], hestur:["#dcd3ee", "#c5b8e0", "#7a67a8", "#a596cb"], hreindyr:["#d3ead0", "#b7d8b2", "#5c9360", "#93c08e"], geit:["#cbeae0", "#a9d6ca", "#5fa898", "#8fc6b8"]};
+const flisar = (p, l, y0, y1) => { for(let y = y0; y < y1; y += 12) for(let x = (Math.abs(y / 12) % 2 ? 10 : 0) - 20; x < 330; x += 20) p.r(x, y, 19, 11, fst(x * 3 + y) > .85 ? l[1] : l[0]); };
+const dekkja = (c, k) => "#" + rgb(c).map(v => Math.round(v * k).toString(16).padStart(2, "0")).join("");
+/* Lítil innrömmuð ljósmynd: drengur með bikar */
+function drengur(p, x, y){ const f = (a, b, c, d, l) => p.r(x + a, y + b, c, d, l); p.lag(q => q.r(x, y, 25, 34, "n"), {d:1}); f(2, 2, 21, 30, "C"); f(2, 21, 21, 11, "g"); f(2, 21, 21, 1, "e");
+  f(9, 7, 6, 2, "N"); f(9, 9, 1, 2, "N"); f(10, 9, 5, 4, "s"); f(11, 10, 1, 1, "k"); f(13, 10, 1, 1, "k"); f(11, 12, 3, 1, "R");
+  for(let i = 0; i < 8; i++) f(8 + i, 13, 1, 8, i % 2 ? "w" : "r");
+  f(6, 13, 1, 4, "r"); f(7, 13, 1, 4, "w"); f(6, 17, 2, 2, "s"); f(16, 11, 1, 4, "w"); f(17, 9, 1, 4, "r"); f(17, 7, 2, 2, "s");
+  f(16, 3, 4, 3, "y"); f(15, 3, 1, 2, "y"); f(20, 3, 1, 2, "y"); f(17, 6, 2, 1, "o"); f(17, 3, 1, 2, "Y");
+  f(8, 21, 8, 3, "k"); f(8, 24, 3, 2, "s"); f(13, 24, 3, 2, "s"); f(8, 26, 3, 3, "w"); f(13, 26, 3, 3, "w"); f(7, 29, 4, 1, "k"); f(13, 29, 4, 1, "k"); p.e(x + 20, y + 28, 2, 2, "w"); f(20, 28, 1, 1, "k"); }
+const PROP = {   /* það sem hangir á veggnum hægra megin */
+  gaukur:p => { p.lag(q => q.r(232, 6, 74, 40, "n").r(235, 9, 68, 34, "#bfe0b0"), {d:1}); p.p([[235, 30], [250, 26], [262, 34], [280, 30], [303, 36], [303, 43], [235, 43]], "c").f([[242, 38], [242, 22], [262, 22], [262, 15], [284, 15], [284, 26]], 2, "w"); },
+  lundi:p => { p.lag(q => q.r(238, 10, 62, 4, "n"), {d:1}); [[244, 1], [256, 1], [268, 0], [280, 1], [292, 1]].forEach(([x, s]) => { p.r(x, 13, 1, 4, "K"); if(s) p.r(x, 16, 1, 11, "L").e(x + .5, 30, 3, 4, "L").r(x - 1, 28, 1, 2, "w"); }); },
+  kottur:p => { p.r(244, 0, 2, 7, "K").lag(q => q.p([[236, 7], [254, 7], [264, 20], [226, 20]], "y"), {d:2}).e(245, 21, 5, 3, "w"); p.lag(q => q.r(274, 12, 34, 34, "w"), {d:1}); p.r(276, 14, 30, 30, "b").e(290, 30, 8, 5, "o").p([[296, 30], [303, 25], [303, 35]], "o").r(286, 28, 1, 2, "k"); },
+  hestur:p => { p.lag(q => q.r(244, 6, 58, 34, "w"), {d:1}); p.r(246, 8, 54, 30, "c").r(246, 28, 54, 10, "g").p([[256, 28], [268, 14], [280, 28]], "L").p([[272, 28], [286, 18], [298, 28]], "l").r(262, 18, 12, 2, "w"); drengur(p, 210, 5); },
+  hreindyr:p => { p.lag(q => q.r(226, 6, 76, 44, "w"), {d:1}); p.r(229, 9, 70, 38, "B"); for(let i = 0; i < 26; i++) p.r(229 + fst(i) * 69, 9 + fst(i * 3) * 37, 1 + i % 2, 1 + i % 2, "w"); p.r(229, 40, 70, 7, "w"); p.r(262, 9, 3, 38, "w").r(229, 26, 70, 2, "w"); }
+};
+const stofur = {};
+function stofa(id){ if(stofur[id]) return stofur[id]; const p = new Px(320, 180); if(id === "ormur"){ /* við Lagarfljót að nóttu */
+    p.stigull(0, 0, 320, 96, ["#0f1a3d", "#1d3a6b", "#3f6f98"]); stjornur(p, 70, 74); p.e(276, 24, 11, 11, "Y").e(272, 21, 9, 9, "#fff6cf"); p.hol(0, 320, 98, x => 26 + 14 * Math.sin(x / 38) + 8 * Math.sin(x / 13 + 1), "#22456b").hol(0, 320, 100, x => 13 + 7 * Math.sin(x / 26 + 2) + 3 * Math.sin(x / 7), "#1a3552");
+    p.stigull(0, 98, 320, 52, ["#2d5f86", "#1b3d63"]); for(let i = 0; i < 40; i++) p.r(fst(i) * 300, 102 + fst(i * 5) * 44, 8 + fst(i * 2) * 22, 1, i % 3 ? "#4b86ac" : "#f2e6a4"); for(let i = 0; i < 13; i++) tre(p, 6 + i * 25 + fst(i) * 9, 104, 15 + fst(i * 3) * 12, "#17402f", "#10301f"); p.r(0, 146, 320, 34, "#2c5a3c"); p.hol(0, 320, 150, x => 3 + 2 * tonn(x, 7), "#3b7550"); for(let i = 0; i < 60; i++) p.r(fst(i * 7) * 318, 152 + fst(i) * 26, 1, 3, i % 2 ? "#4f9364" : "#214a30"); return stofur[id] = p.k; }
+  const l = HERB[id]; p.r(0, 0, 320, 180, dekkja(l[1], .97)); flisar(p, l, 0, 108); p.r(0, 106, 320, 5, l[2]).r(0, 111, 320, 69, l[3]);
+  p.lag(q => q.r(14, 12, 44, 30, "w"), {d:1}).r(16, 14, 40, 26, "B"); stjornur({r:(x, y, b, h, c) => p.r(16 + x % 40, 14 + y % 26, 1, 1, c)}, 16, 26); p.r(35, 14, 2, 26, "w").r(16, 26, 40, 2, "w");
+  p.lag(q => q.r(74, 30, 52, 3, "n").r(74, 14, 52, 3, "n"), {d:1}); [[78, "r", 9], [87, "w", 11], [97, "c", 8], [106, "g", 12], [115, "y", 9]].forEach(([x, c, h]) => p.lag(q => q.r(x, 30 - h, 7, h, c), {d:1}).r(x + 1, 30 - h + 3, 5, 3, "w")); [[80, "p"], [92, "w"], [104, "C"], [114, "v"]].forEach(([x, c]) => p.lag(q => q.e(x, 10, 4, 4, c), {d:1}));
+  if(PROP[id]) PROP[id](p); p.r(0, 166, 320, 14, "#4a6b78"); p.lag(q => q.r(0, 164, 320, 7, "L"), {d:2}).r(0, 164, 320, 1, "w"); return stofur[id] = p.k; }
+const STODVAR = [k => { k.r(0, 0, 44, 26, "c").r(0, 18, 44, 8, "g").e(30, 9, 5, 5, "y").e(14, 10, 8, 4, "w").r(9, 16, 1, 5, "b").r(15, 16, 1, 5, "b"); }, k => { k.r(0, 0, 44, 26, "g").r(21, 0, 1, 26, "w").e(22, 13, 5, 5, "w").e(22, 13, 4, 4, "g").r(9, 9, 3, 4, "r").r(10, 9, 1, 4, "w").r(9, 13, 3, 2, "k").r(9, 15, 3, 1, "w").r(31, 12, 3, 7, "b").e(18, 17, 1.6, 1.6, "w"); }, k => { k.r(0, 0, 44, 26, "B").r(24, 4, 17, 11, "c").p([[6, 26], [10, 17], [20, 17], [24, 26]], "K").e(15, 12, 4, 5, "s").r(11, 6, 8, 3, "N").r(0, 21, 44, 5, "r").r(3, 23, 30, 1, "w"); }, k => { ["w", "y", "c", "g", "P", "r", "b"].forEach((c, i) => k.r(i * 6.3, 0, 7, 18, c)); k.r(0, 18, 44, 8, "K"); }, k => { k.r(0, 0, 44, 26, "v").e(22, 14, 9, 9, "o").r(18, 11, 2, 3, "k").r(25, 11, 2, 3, "k").r(18, 18, 8, 2, "k"); }];
+const SJONV = STODVAR.map(f => { const p = new Px(44, 26); f(p); return p.k; });
+const SKEID = [[196, 62, .5], [240, 92, -1.1], [150, 60, 1.2], [214, 128, .2], [172, 136, -.6], [126, 100, 1.5], [230, 70, 2.4]], LJOS = ["r", "y", "c", "e", "p", "w"];
+/* Hreyfanlegu einkennin: á undan dýrinu (bak) og ofan á því (fram) */
+const EINK = {
+  hundur:{bak(){ reit(236, 8, 52, 34, "k"); reit(238, 10, 48, 30, "K"); if(S.sud > 0) for(let i = 0; i < 60; i++) reit(240 + Math.random() * 42, 12 + Math.random() * 25, 2.5, 1, Math.random() < .5 ? "w" : "d"); else G.drawImage(SJONV[S.stod % SJONV.length], 240, 12); reit(258, 42, 8, 5, "k"); }},
+  gaukur:{bak(){ if(T % 1 < .6){ hringur(284, 27, 4, "k"); hringur(284, 27, 3, "r"); hringur(284, 26, 1.2, "w"); } }},
+  lundi:{fram(){ const n = S.skeid; for(let i = 0; i < Math.min(SKEID.length, Math.ceil(n)); i++){ const [x, y, r] = SKEID[i], u = I.ut(Math.min(1, n - i)), f = Math.min(1, Math.max(0, S.fall * 1.3 - i * .04)), ff = f * f; mynd("skeid", lerp(268, x, u) + ff * (x - 180) * .5, lerp(22, y, u) * (1 - ff) + 161 * ff - Math.sin(u * 3.14) * 20 * (1 - ff), 1, (r + (1 - u) * 9) * (1 - ff)); } }},
+  kottur:{},
+  hestur:{bak(){ if(S.tel > 0) for(let i = 0; i < 30; i++){ const x = ((fst(i) * 340 + T * (16 + fst(i * 3) * 20)) % 340) - 10, y = 6 + fst(i * 7) * 146; hringur(x, y, 3 + fst(i * 2) * 3, LJOS[i % 6], .75 * S.tel); } }, fram(){ if(S.tel > 0) for(let i = 0; i < 8; i++){ const x = ((fst(i + 40) * 340 + T * 24) % 340) - 10; hringur(x, 60 + fst(i * 5) * 90, 4, LJOS[i % 6], .4 * S.tel); } }},
+  hreindyr:{fram(){ if(S.buid) return; [[176, 96], [194, 114], [214, 96], [234, 112], [250, 92], [206, 78]].forEach(([x, y], i) => { const a = Math.max(0, Math.sin(T * 5 + i * 2.1)); if(a <= 0) return; [[15, .16], [9, .3], [5, .75]].forEach(([r, b]) => hringur(x, y, r, LJOS[i % 5], a * b)); }); }},
+  ormur:{fram(){ if(S.buid) return; const a = .25 + .5 * S.tel; [[190, 122], [214, 124]].forEach(([x, y]) => [[16, .18], [9, .35], [4, .9]].forEach(([r, b]) => hringur(x, y, r, "Y", a * b))); }},
+  geit:{bak(){ reit(218, 6, 84, 44, "k"); reit(219.5, 7.5, 81, 41, "t"); G.save(); G.globalAlpha = .8; G.setLineDash([3, 2]); G.lineWidth = 1.4; G.strokeStyle = lit("N"); G.beginPath(); G.arc(260, 36, 19, Math.PI, 0); G.closePath(); G.stroke(); G.restore(); reit(259, 11, 2, 4, "l"); skjar(); const [x, y] = aSkja(260, 45.4); texti("Gráðubogi", x, y, 7.5 * cam.z, "w"); heimur(); }}
+};
+/* Augu í lit: [litur á lithimnu, radíus, lögun augasteins] */
+const AUG = {gaukur:["y", 3.8, "h"], lundi:["#e8672e", 4, "h"], kottur:["#b8d64a", 5, "l"], ormur:["y", 6, "l"], geit:["y", 3.6, "b"]};
+function herbergi(){ heimur(); G.imageSmoothingEnabled = false; const id = S.id, uti = id === "ormur", l = HERB[id];
+  if(VH / cam.z > 181){ if(uti){ reit(-20, -80, 360, 82, "#0f1a3d"); for(let i = 0; i < 40; i++) reit(fst(i) * 320, -40 + fst(i * 3) * 40, 1, 1, "L"); reit(-20, 178, 360, 90, "#214a30"); } else { reit(-20, -80, 360, 82, dekkja(l[1], .97)); for(let y = -72; y < 0; y += 12) for(let x = (Math.abs(y / 12) % 2 ? 10 : 0) - 20; x < 330; x += 20) reit(x, y, 19, 11, fst(x * 3 + y) > .85 ? l[1] : l[0]); reit(-20, 178, 360, 90, "#4a6b78"); reit(-20, 196, 360, 2, "#3a5663"); [74, 158, 242].forEach(x => { reit(x, 178, 1.5, 90, "#3a5663"); reit(x - 12, 204, 8, 2, "#8fb0bb"); reit(x + 6, 204, 8, 2, "#8fb0bb"); }); } }
+  G.drawImage(stofa(id), 0, 0); const e = EINK[id], flot = S.flot; if(e.bak) e.bak();
+  if(id === "kottur"){ G.save(); G.globalAlpha = .28; G.fillStyle = "#1b1725"; G.beginPath(); G.ellipse(188, 167, 74 - flot * 24, 3, 0, 0, 7); G.fill(); G.restore(); }
+  const hr = S.skjalf ? Math.sin(T * 70) * S.skjalf : 0, h = -(S.hopp ? S.hopp * 5 : 0); G.save(); if(flot){ const [k, x0, y0] = svif(); G.translate(x0, y0); G.scale(k, k); } G.drawImage(myndir[id], hr, h); const [c, r, lg] = AUG[id] || ["k", 4.4, ""], lokad = Math.sin(T * 1.1) < -.985;
+  [S.sj.auga, S.sj.auga2].forEach(p => { if(!p) return; const x = p[0] + hr, y = p[1] + h; if(lokad){ strik([[x - r, y], [x, y + 1.6], [x + r, y]], 1.4, "k"); return; } hringur(x, y, r + (lg ? .9 : 0), "k"); if(!lg){ hringur(x - 1.2, y - 1.2, 1.4, "w"); return; } hringur(x, y, r, c); if(lg === "h"){ hringur(x, y, r * .56, "k"); hringur(x - 1, y - 1, .9, "w"); } if(lg === "l") reit(x - .9, y - r * .8, 1.8, r * 1.6, "k"); if(lg === "b") reit(x - r * .72, y - .9, r * 1.44, 1.8, "k"); });
+  if(e.fram){ G.save(); G.translate(hr, h); e.fram(); G.restore(); } G.restore(); }
+/* Brandur svífur: hann er teiknaður minni og hærra uppi. [stærð, x, y] og svo hvar punktur á dýrinu lendir. */
+function svif(){ const f = S.flot, k = 1 - .24 * f; return [k, 176 * (1 - k), f * (5 + Math.sin(T * 1.7) * 3)]; }
+const aDyri = (x, y) => { const [k, x0, y0] = svif(); return [x0 + x * k, y0 + y * k]; };
+
+/* ===== Viðmót ===== */
+const mm = (n, k = 1) => `<img src="${(mm.s[n] = mm.s[n] || myndir[n].toDataURL())}" width="${myndir[n].width * k}" height="${myndir[n].height * k}" alt="">`; mm.s = {};
+ny("t_gb", 30, 18, p => { p.lag(q => q.e(15, 16, 14, 14, "c"), {d:1}); p.q.clearRect(0, 17, 30, 2); p.e(15, 16, 5, 5, "B"); for(let i = 0; i <= 6; i++){ const v = i * Math.PI / 6; p.l(15 - Math.cos(v) * 12, 16 - Math.sin(v) * 12, 15 - Math.cos(v) * 9, 16 - Math.sin(v) * 9, 1, "B"); } });
+ny("t_pera", 16, 20, p => p.lag(q => q.e(8, 7, 6, 6, "y").r(5, 11, 6, 4, "y"), {d:1}).r(5, 15, 6, 2, "l").r(6, 17, 4, 2, "d"));
+ny("t_h", 20, 18, p => p.f([[4, 10], [5, 5], [10, 3], [15, 6], [16, 11]], 3, "k").p([[12, 10], [20, 10], [16, 16]], "k"), null); ny("t_v", 20, 18, p => p.f([[16, 10], [15, 5], [10, 3], [5, 6], [4, 11]], 3, "k").p([[0, 10], [8, 10], [4, 16]], "k"), null);
+const lesa = t => { $("#lesid").textContent = ""; setTimeout(() => { $("#lesid").textContent = t.replace(/<[^>]+>/g, " "); }, 60); };
+function segja(t, sv = "ro"){ const g = $(".thorri"); if(!g) return; g.querySelector(".ord").innerHTML = t.startsWith("<") ? t : `<p>${t}</p>`; g.querySelector("img").src = (mm("th_" + sv), mm.s["th_" + sv]); lesa(t); if(simi.matches){ const m = $("#svid").getBoundingClientRect().bottom + 30 - g.getBoundingClientRect().top; if(m > 0) scrollBy({top:-m, behavior:roleg ? "auto" : "smooth"}); } }
+const thorriHtml = (t, sv = "ro") => `<div class="thorri rammi">${mm("th_" + sv, 1.75)}<b>Þorri<small>dýralæknanemi</small></b><div class="ord">${t}</div></div>`;
+ny("t_flyta", 16, 12, p => p.p([[1, 1], [7, 6], [1, 11]], "k").p([[8, 1], [15, 6], [8, 11]], "k"), null);
+ny("t_baka", 14, 14, p => p.p([[1, 7], [7, 1], [7, 4], [13, 4], [13, 10], [7, 10], [7, 13]], "w"), null);
+const plastur = (n, a, b) => ny(n, 40, 40, p => { p.lag(q => q.l(9, 30, 30, 9, 13, a), {d:2}); p.q.save(); p.q.translate(20, 20); p.q.rotate(-Math.PI / 4); p.q.restore(); p.p([[20, 11], [28, 19], [19, 28], [11, 20]], b); [[17, 20], [20, 17], [20, 23], [23, 20]].forEach(([x, y]) => p.r(x - .5, y - .5, 1, 1, "N")); if(a === "y") p.l(27, 7, 33, 13, 1, "w").l(7, 27, 9, 29, 1, "w"); }); plastur("t_plastur", "#e9b98f", "#f7dcc0"); plastur("t_gull", "y", "#fff0b0");
+/* Myndir af dýrunum með augum fyrir spjöldin á biðstofunni */
+ROD.forEach(id => { const p = new Px(320, 180), [c, rr, lg] = AUG[id] || ["k", 4.4, ""]; p.q.drawImage(myndir[id], 0, 0); [SJ[id].auga, SJ[id].auga2].forEach(a => { if(!a) return; const [x, y] = a; p.e(x, y, rr + (lg ? 1 : 0), rr + (lg ? 1 : 0), "k"); if(!lg) return p.r(x - 3, y - 3, 2, 2, "w"); p.e(x, y, rr, rr, c); if(lg === "h") p.e(x, y, rr * .56, rr * .56, "k"); if(lg === "l") p.r(x - 1, y - rr * .8, 2, rr * 1.6, "k"); if(lg === "b") p.r(x - rr * .72, y - 1, rr * 1.44, 2, "k"); }); myndir["m_" + id] = p.k; });
+/* ----- Vistun: hver sjúklingur á n (fjöldi útskrifta) og gull (öll hornin rétt í fyrstu tilraun) ----- */
+const LYKILL = "hvad-gleypti-dyrid", autt = () => ({dyr:{}, r:Math.floor(Math.random() * 4)}); let vist = autt(); try { const v = JSON.parse(localStorage.getItem(LYKILL)); if(v && v.dyr) vist = v; } catch(e){}
+const saga_ = id => vist.dyr[id] || {n:0, gull:0}, buin = () => ROD.filter(id => saga_(id).n).length, opid = id => id !== "geit" || saga_(id).n || buin() >= 3, heiti = s => s.heiti || s.nafn;
+const vista = () => { try { localStorage.setItem(LYKILL, JSON.stringify(vist)); const f = JSON.parse(localStorage.getItem("studningur-framvinda") || "{}"); f[LYKILL] = {dyr:buin(), alls:ROD.length}; localStorage.setItem("studningur-framvinda", JSON.stringify(f)); } catch(e){} };
+const HEIM = location.pathname.includes("/staerdfraedi/") ? "../index.html#kafli-4" : "https://andrihlido.github.io/studningurfyrirmidstig/#kafli-4";
+/* ----- Leiðir á milli skjáa: nafnið stendur í slóðinni svo að bakkhnappur vafrans virki ----- */
+let nu = null; function fara(h){ if(location.hash.slice(1) !== h) try { location.hash = h; } catch(e){} if(nu !== h) syna(h); }
+addEventListener("hashchange", () => { const h = location.hash.slice(1); if(h !== nu) syna(h); });
+function syna(h){ if(SJ[h] && !opid(h)) h = "bidstofa"; nu = h; scrollTo(0, 0); if(SJ[h]) innritun(h); else if(h === "bidstofa") bidstofa(); else if(h === "leidbeiningar") leidbeiningar(); else if(h === "hopmynd" && buin() === ROD.length) hopmynd(); else { nu = ""; upphaf(); } }
+const skjaskipti = (n, t, bak) => { nullstilla(); S.hamur = n; $("#leikur").dataset.skjar = n === "innritun" || n === "hopmynd" ? "leikur" : n; $("#fyrirsogn").innerHTML = t; $("#salur").innerHTML = ""; $("#tilbaka").innerHTML = `${mm("t_baka", 1.3)}<span>${bak === "bidstofa" ? "Biðstofan" : "Upphafsskjár"}</span>`; $("#tilbaka").setAttribute("aria-label", bak === "bidstofa" ? "Biðstofan" : "Upphafsskjár"); $("#tilbaka").onclick = () => { HL.smella(); fara(bak); }; document.title = (n === "titill" ? "" : t.replace(/<[^>]+>/g, "") + " – ") + "Hvað gleypti dýrið?"; };
+[["t_hlj1", 1], ["t_hlj0", 0]].forEach(([n, a]) => ny(n, 18, 14, p => { p.r(1, 5, 4, 5, "w").p([[5, 5], [10, 1], [10, 14], [5, 10]], "w"); if(a) p.f([[12, 5], [13, 7], [12, 10]], 1, "w").f([[15, 3], [17, 7], [15, 12]], 1, "w"); else p.f([[12, 5], [17, 10]], 1, "w").f([[17, 5], [12, 10]], 1, "w"); }, null));
+const hljodtakki = () => { const t = hljodA ? "Slökkva á hljóði" : "Kveikja á hljóði"; $("#hljod").innerHTML = `${mm(hljodA ? "t_hlj1" : "t_hlj0", 1.6)}<span>${t}</span>`; $("#hljod").setAttribute("aria-label", t); };
+$("#hljod").onclick = () => { hljodA = !hljodA; try { localStorage.setItem("dyr-hljod", hljodA ? "1" : "0"); } catch(e){} hljodtakki(); raesaHljod(); HL.smella(); }; addEventListener("pointerdown", raesaHljod, {capture:true});
+$("#heim").href = HEIM;   /* húsið efst til vinstri sést á öllum skjáum */
+let keyrsla = 0;   /* breytist þegar farið er á annan skjá svo að gamlar hreyfingar hætti */
+const biIdur = f => { const k = keyrsla; return async (...a) => { const r = await f(...a); if(k !== keyrsla) throw "haett"; return r; }; };
+function nullstilla(){ keyrsla++; timar = []; agnir = []; Object.assign(S, {i:0, d:0, skann:0, opin:1, villa:null, bunga:0, ber:0, slod:[], villur:0, ab:0, vinnur:false, blar:null, skjalf:0, hlutur:null, sud:0, hopp:0, hlaer:0, kaldur:0, gatlisti:0, fer:0, flot:0, skeid:0, fall:0, tel:0, buid:0, hv:0, klapp:0, ilati:0, flyta:0, hop:null}); Object.assign(gb, {a:0, fast:0, dreg:null}); cam.x = 160; cam.y = 90; cam.z = GZ; Object.assign(syn, {z:1, u:0}); gb.snu = 0; S.manga = null; S.taln = null; $("#yfir").innerHTML = ""; $("#bord").innerHTML = ""; }
+const stadan = () => `Útskrifaðir: ${buin()} af ${ROD.length}`;
+function upphaf(){
+  skjaskipti("titill", "Hvað gleypti dýrið?", ""); const n = buin(); $("#yfir").innerHTML = `<div class="titill"><h1>Hvað gleypti dýrið?<span>Næturvakt á dýraspítalanum</span></h1><nav>${n ? `<p class="stig">${stadan()}</p>` : ""}<button class="takki raudur stor" id="b1" type="button">${n ? "Halda áfram" : "Byrja vaktina"}</button><button class="takki stor" id="b2" type="button">Leiðbeiningar</button></nav></div>`;
+  $("#b1").onclick = () => { HL.smella(); fara("bidstofa"); }; $("#b2").onclick = () => { HL.smella(); fara("leidbeiningar"); }; $("#c").setAttribute("aria-label", "Langhundur stendur á skoðunarborði og röntgengeisli rennur yfir hann.");
+}
+/* ----- Biðstofan: öll dýrin og hlutirnir sem hafa fundist ----- */
+function bidstofa(){
+  skjaskipti("bidstofa", "Biðstofan", ""); const n = buin(), allt = n === ROD.length, gull = ROD.filter(id => saga_(id).gull).length, geit = saga_("geit").n;
+  const t = allt ? (gull === ROD.length ? ["Gullplástur á hverju einasta dýri! Ég ætla að segja öllum frá þessu.", "glad"] : ["Vaktin er búin og allir komust heim. Nú fáum við okkur morgunmat.", "glad"]) : !n ? ["Biðstofan er full og öll dýrin hafa gleypt eitthvað. Hvert þeirra viltu skoða fyrst?", "hissa"] : opid("geit") && !geit ? ["Það er komin geit. Ég er svolítið hræddur við geitur.", "hraeddur"] : ["Næsti, gjörið svo vel! Mig hefur alltaf langað til að segja þetta.", "glad"];
+  $("#salur").innerHTML = `<div class="efst">${thorriHtml(`<p>${t[0]}</p>${n ? "<p>Hornin eru önnur ef þú skoðar sama dýrið aftur.</p>" : ""}`, t[1])}<div class="stadan"><p class="stig">${stadan()}</p>${n ? `<p class="skyring">${mm("t_gull", .8)}<span>Öll hornin rétt í fyrstu tilraun</span></p><div id="hreinsa">${allt ? `<button class="takki" id="hop" type="button">Hópmyndin</button>` : ""}<button class="takki" id="h1" type="button">Byrja upp á nýtt</button></div>` : ""}</div></div><ul class="dyrin">${ROD.map(id => { const s = SJ[id], v = saga_(id), o = opid(id); return `<li><button class="dyr rammi${v.n ? " buid" : ""}" type="button" data-id="${id}" ${o ? "" : "disabled"}><span class="mynd" style="background:${id === "ormur" ? "#1d3a6b" : HERB[id][0]}">${mm("m_" + id, 1)}</span><span class="um"><b>${o ? heiti(s) : "Neyðartilfelli"}</b><small>${o ? s.teg : "á leiðinni"}</small></span><span class="stada">${v.n ? `<i class="hlutur">${mm(s.hlutur, 1)}</i><span>Gleypti ${s.gleypti}</span>${mm(v.gull ? "t_gull" : "t_plastur", 1)}` : o ? `<i class="hlutur">?</i><span>${s.ein}</span>` : `<span>Kemur þegar þrír sjúklingar eru útskrifaðir</span>`}</span></button></li>`; }).join("")}</ul>`;
+  $("#salur").querySelectorAll(".dyr").forEach(b => { b.onclick = () => { HL.smella(); fara(b.dataset.id); }; }); if($("#hop")) $("#hop").onclick = () => { HL.smella(); fara("hopmynd"); }; const h1 = $("#h1"); if(h1) h1.onclick = () => { HL.smella(); $("#hreinsa").innerHTML = `<p>Viltu eyða öllu og byrja aftur?</p><button class="takki raudur" id="h2" type="button">Já, eyða</button><button class="takki" id="h3" type="button">Nei</button>`; $("#h2").onclick = () => { vist = autt(); vista(); bidstofa(); }; $("#h3").onclick = bidstofa; $("#h3").focus(); }; $("#fyrirsogn").focus({preventScroll:true});
+}
+const LEIDB = [["t_mynd", "Dýrið hefur gleypt eitthvað. Þú tekur röntgenmynd og nærð hlutnum út með töng."], ["t_horn", "Töngin beygir nokkrum sinnum á leiðinni. Við hverja beygju þarftu að finna hornið a."], ["t_gb", "Hugsaðu áður en þú mælir. Stundum þarf gráðuboga en stundum er hægt að reikna hornið."], ["t_h", "Dragðu miðjuna á gráðuboganum á oddpunktinn. Snúðu honum með gulu hnúðunum eða örvahnöppunum."], ["<b class=\"reitur\">115°</b>", "Skrifaðu hornið í reitinn. Þú mátt líka skrifa dæmi, til dæmis 180 – 65."], ["t_plastur", "Ekkert dýr meiðir sig. Ef hornið er ekki rétt lendir töngin á röngum stað og þú reynir aftur."]];
+ny("t_mynd", 40, 28, p => { p.lag(q => q.r(2, 2, 36, 24, "#0a2a37"), {d:1}); p.r(4, 4, 32, 20, "#1f6a7e"); p.l(10, 14, 29, 14, 3, "w"); [[9, 11], [9, 17], [30, 11], [30, 17]].forEach(([x, y]) => p.e(x, y, 3, 3, "w")); });
+ny("t_horn", 40, 28, p => { p.f([[4, 24], [18, 6], [37, 24]], 4, "l").f([[4, 24], [18, 6], [37, 24]], 1, "w").e(18, 6, 4, 4, "o"); p.f([[13, 14], [18, 17], [24, 14]], 2, "y"); });
+function leidbeiningar(){
+  skjaskipti("leidbeiningar", "Leiðbeiningar", ""); $("#salur").innerHTML = `<div class="spjald rammi leid"><ol>${LEIDB.map(([m, t]) => `<li><i>${m[0] === "<" ? m : mm(m, 1.5)}</i><span>${t}</span></li>`).join("")}</ol></div><button class="takki raudur stor" id="b3" type="button">Á biðstofuna</button>`; $("#b3").onclick = () => { HL.smella(); fara("bidstofa"); }; $("#fyrirsogn").focus({preventScroll:true});
+}
+const vidMunn = () => { const [x, y] = aSkja(...aDyri(S.sj.munnur[0] + 15, S.sj.munnur[1] - 27)); return [x, y]; };
+/* Einkennið sést einu sinni í hvert skipti: stöð skiptir, skeið flýgur, ljósin kvikna */
+async function lata(){
+  const s = S.sj, id = S.id, hlj = () => { HL[s.hlj](); S.blar = [s.hv[S.hv++ % s.hv.length], ...vidMunn(), 44]; };
+  if(id === "lundi" && S.skeid < SKEID.length){ const n = S.skeid; HL.thytur(); await lida(620, u => { S.skeid = n + u; }); hlj(); S.hopp = 1; await lida(160, u => { S.hopp = 1 - u; }); await lida(700); S.blar = null; return; }
+  if(id === "hestur" || id === "ormur"){ hlj(); await lida(420, u => { S.tel = u; }); await lida(id === "ormur" ? 700 : 2300); S.blar = null; await lida(500, u => { S.tel = 1 - u; }); return; }
+  hlj(); S.hopp = 1; if(id === "hundur"){ S.sud = 1; HL.sud(); } await lida(160, u => { S.hopp = 1 - u; }); if(id === "hundur") S.stod++; await lida(140); S.sud = 0; await lida(id === "gaukur" ? 1100 : 700); S.blar = null;
+}
+const sjukl = id => { S.id = id; return smida(id, (vist.r || 0) + saga_(id).n); };
+function innritun(id){
+  S.sj = sjukl(id); const s = S.sj; skjaskipti("innritun", `<span>Sjúklingur: </span>${heiti(s)}`, "bidstofa"); const k = keyrsla; S.flot = id === "kottur" ? 1 : 0; $("#c").setAttribute("aria-label", id === "ormur" ? "Lagarfljótsormurinn liggur á bakkanum að nóttu." : `Sjúklingurinn er á skoðunarborðinu: ${s.nafn}, ${s.teg}.`);
+  $("#bord").innerHTML = `<div class="spjald rammi"><h2>${id === "ormur" ? "Vitjun" : "Innritun"}</h2><dl><dt>Nafn</dt><dd>${heiti(s)}</dd><dt>Tegund</dt><dd>${s.teg}</dd></dl>${s.saga}<p class="fra">${s.fra}</p></div>${buin() ? thorriHtml(`<p>${s.th[0]}</p>`, id === "geit" ? "hraeddur" : "hissa") : thorriHtml("<p>Hæ, ég heiti Þorri. Þú ert dýralæknirinn og ég held á ljósinu.</p>")}<button class="takki raudur stor" id="mynd" type="button">Taka röntgenmynd</button>`;
+  $("#mynd").onclick = () => { HL.smella(); skanna(); }; $("#mynd").focus({preventScroll:true}); lesa(s.saga); (async () => { await lida(900); while(k === keyrsla && S.hamur === "innritun"){ S.klapp = 0; S.ilati = 1; await lata(); S.ilati = 0; for(let i = 0; i < 17 && !S.klapp; i++) await lida(100); } })();
+}
+async function skanna(){
+  keyrsla++; timar = []; const bid = biIdur(lida); S.hamur = "ferd"; S.blar = null; S.hopp = 0; S.sud = 0; const s = S.sj; $("#bord").innerHTML = thorriHtml((s.th[1].startsWith("<") ? s.th[1] : `<p>${s.th[1]}</p>`) + (buin() ? "" : "<p>Töngin fer inn um munninn og fylgir leiðinni. Þú stillir hverja beygju.</p>"), "hissa"); S.tel = 0; lesa($(".ord").textContent);
+  try { HL.skann(); await bid(1400, u => { S.skann = u; }, I.inut); S.skann = 1; await bid(buin() ? 2200 : 4200); S.fer = 1; await ferd(0); } catch(e){ if(e !== "haett") throw e; }
+}
+/* Töngin fer að næsta horni og myndin stækkar */
+async function ferd(i){
+  const bid = biIdur(lida); S.i = i; S.hamur = "horn"; S.fer = 1; S.slod = []; S.ab = 0; const h = horn_(), d0 = S.d, z0 = {...cam}; HL.tong(); await bid(900 + 6 * (S.sj.L[i + 1] - d0), u => { S.d = lerp(d0, S.sj.L[i + 1], u); if(Math.random() < .2) HL.tikk(); }, I.inut); S.d = S.sj.L[i + 1];
+  const [m, z] = nalgun(h); await bid(700, u => { cam.x = lerp(z0.x, m[0], u); cam.y = lerp(z0.y, m[1], u); cam.z = lerp(z0.z, z, u); }, I.inut); S.fer = 0; hornbord();
+}
+/* Miðja og stækkun þannig að allt formið sjáist */
+function nalgun(h){ const p = h.Q ? [h.V, h.Q, h.R] : h.Up ? [h.V, h.Sp, h.Up, h.Tp] : 0; if(!p) return [plus(h.V, h.mid, TEG[h.teg].maelt ? 13 : 4), 7.6]; if(h.teg === "thrigrann") p.push(plus(h.V, h.ut, 16)); const [a, b, c, d] = [0, 1].flatMap(i => [Math.min(...p.map(q => q[i])), Math.max(...p.map(q => q[i]))]); return [[(a + b) / 2, (c + d) / 2], Math.min(9, (VB - 170) / (b - a), (VH - 130) / (d - c))]; }
+const snerti = matchMedia("(pointer: coarse)").matches;   /* á snertiskjám er talnaborð í leiknum svo að lyklaborðið hylji ekki myndina */
+ny("t_ut", 20, 14, p => p.p([[1, 7], [7, 1], [19, 1], [19, 13], [7, 13]], "k").f([[9, 4], [15, 10]], 2, "Y").f([[15, 4], [9, 10]], 2, "Y"), null);
+/* Dýrunum má klappa, bæði fyrir og eftir. Þá svara þau. */
+const aDyrinu = e => { const [x, y] = hnit(e), [k, x0, y0] = svif(), i = Math.round(((x - VB / 2) / cam.z + cam.x - x0) / k), j = Math.round(((y - VH / 2) / cam.z + cam.y - y0) / k); return i >= 0 && j >= 0 && i < 320 && j < 180 && !!ront(S.id).a[j * 320 + i]; };
+async function klappa(x, y){ for(let i = 0; i < 7; i++) ogn({x:x + sl(-26, 26), y:y + sl(-12, 12), vx:sl(-1.6, 1.6), vy:sl(-5, -2.4), g:.02, k:sl(3, 5) * GZ / 4, lif:70, m:"t_hjarta"}); if(S.hamur === "innritun"){ S.klapp = 1; return; } if(S.ilati) return; S.ilati = 1; const s = S.sj, k = keyrsla; HL[s.llok || s.hlj](); S.blar = [s.lok, ...vidMunn(), 44]; S.hopp = 1; await lida(180, u => { S.hopp = 1 - u; }); await lida(900); if(k !== keyrsla) return; S.blar = null; S.ilati = 0; }
+C.addEventListener("pointerdown", e => { if((S.hamur === "innritun" || S.hamur === "utskrift") && aDyrinu(e)) klappa(...hnit(e)); }); C.addEventListener("pointermove", e => { if(S.hamur === "innritun" || S.hamur === "utskrift") C.style.cursor = aDyrinu(e) ? "pointer" : ""; });
+ny("t_hjarta", 9, 8, p => p.r(1, 0, 3, 1, "r").r(5, 0, 3, 1, "r").r(0, 1, 9, 3, "r").r(1, 4, 7, 1, "r").r(2, 5, 5, 1, "r").r(3, 6, 3, 1, "r").r(4, 7, 1, 1, "r").r(2, 1, 1, 2, "w"), null);
+const LISTI = ["Miðjan á oddpunktinn", "Núllið á annan arminn", "Lesa af kvarðanum sem byrjar á 0 við arminn"];
+function hornbord(){
+  const s = S.sj, h = horn_(), T_ = TEG[h.teg]; S.vinnur = false; S.gatlisti = !!T_.maelt && !buin() && !S.i; $("#c").setAttribute("aria-label", `Röntgenmynd. Sjúklingur: ${heiti(s)}, ${s.teg}. ${S.i + 1}. beygja af ${s.horn.length}.`);
+  $("#bord").innerHTML = `<p class="beygja">${s.horn.map((_, j) => `<i class="${j < S.i ? "buid" : j === S.i ? "nu" : ""}"></i>`).join("")}<span>${S.i + 1}. beygja af ${s.horn.length}</span></p>${thorriHtml(`<p>${s.txt[S.i]}</p>`)}<ol class="listi rammi" id="listi" ${S.gatlisti ? "" : "hidden"}>${LISTI.map(t => `<li>${t}</li>`).join("")}</ol><div class="verkfaeri"><div class="tvo"><button class="takki verk${s.enginn ? " tomt" : ""}" id="gb" type="button" aria-pressed="false">${mm("t_gb", 1.5)}<span>Gráðubogi</span></button><button class="takki verk" id="ab" type="button">${mm("t_pera", 1.5)}<span>Ábending</span></button></div><div class="svar"><label for="tala">a =</label><input id="tala" type="text" inputmode="${snerti ? "none" : "decimal"}" autocomplete="off" spellcheck="false" maxlength="24" aria-label="Hornið a í gráðum. Hér má líka skrifa reikningsdæmi."><output id="ut" for="tala"></output><button class="takki" id="minus" type="button" aria-label="mínus">–</button></div></div>${snerti ? `<div class="bord">${[..."123456", "ut", ..."7890–"].map(k => `<button class="takki" type="button" data-k="${k}" ${k === "ut" ? `aria-label="Stroka út">${mm("t_ut", 1.6)}` : k === "–" ? `aria-label="mínus">–` : `>${k}`}</button>`).join("")}</div>` : ""}<button class="takki raudur stor" id="beygja" type="button" disabled>Beygja!</button>`;
+  const t = $("#tala"); t.oninput = () => { const e = t.selectionStart, v = t.value.replace(/[-−]/g, "–").replace(/[*x×]/g, "·").replace(/\//g, ":").replace(/[^\d+–·:(),.° ]/g, ""); if(v !== t.value){ t.value = v; t.setSelectionRange(e, e); } const n = reikna(t.value); $("#ut").textContent = n === null || /^\s*\d+[,.]?\d*\s*°?\s*$/.test(t.value) ? (n === null ? "" : "°") : `= ${tala(n)}°`; $("#beygja").disabled = n === null || S.vinnur; };
+  const skrifa = x => { const a = t.selectionStart, b = t.selectionEnd; if(x) t.setRangeText(x, a, b, "end"); else if(a !== b) t.setRangeText("", a, b, "end"); else if(a){ const n = /[ –]$/.test(t.value.slice(0, a)) ? t.value.slice(0, a).replace(/\s*–?\s*$/, "").length : a - 1; t.setRangeText("", n, a, "end"); } t.oninput(); };
+  $("#minus").onclick = () => { skrifa(" – "); t.focus(); }; $("#bord").querySelectorAll("[data-k]").forEach(b => { b.onclick = () => { HL.tikk(); skrifa(b.dataset.k === "ut" ? "" : b.dataset.k === "–" ? " – " : b.dataset.k); }; }); t.onkeydown = e => { if(e.key === "Enter" && !$("#beygja").disabled) beygja(); }; $("#beygja").onclick = beygja; $("#gb").onclick = takaBoga; $("#ab").onclick = () => { HL.festa(); const a = T_.ab(h); segja(`<p><em>Ábending ${S.ab + 1} af 3</em></p><p>${a[S.ab]}</p>`); if(T_.maelt && !S.ab){ S.gatlisti = 1; $("#listi").hidden = false; } const n = S.ab; S.ab = (S.ab + 1) % 3; $("#ab").classList.remove("minna"); if(T_.maelt && n === 2) syndaBoga(a[2]); }; lesa($(".ord").textContent);
+}
+const tala = n => String(+n.toFixed(2)).replace(".", ",").replace("-", "–");
+/* Reiknar + – · : og sviga án þess að keyra texta sem kóða */
+function reikna(s){ const l = s.replace(/°/g, "").replace(/,/g, ".").match(/\d+\.?\d*|[+–·:()]/g); if(!l || !l.length) return null; let i = 0; const lidur = () => { let v = thattur(); while(v !== null && (l[i] === "+" || l[i] === "–")){ const a = l[i++], w = thattur(); if(w === null) return null; v = a === "+" ? v + w : v - w; } return v; }, thattur = () => { let v = stak(); while(v !== null && (l[i] === "·" || l[i] === ":")){ const a = l[i++], w = stak(); if(w === null || a === ":" && !w) return null; v = a === "·" ? v * w : v / w; } return v; }, stak = () => { if(l[i] === "("){ i++; const v = lidur(); if(l[i] !== ")") return null; i++; return v; } return /^\d/.test(l[i] || "") ? +l[i++] : null; }; const v = lidur(); return i === l.length && v !== null && isFinite(v) ? v : null; }
+
+/* ----- Gráðuboginn tekinn og honum stýrt ----- */
+async function takaBoga(){
+  if(S.vinnur) return; const h = horn_(), s = S.sj; HL.smella(); if(gb.a){ gbut(); return; }
+  if(s.enginn){ $("#gb").classList.add("hrista"); setTimeout(() => $("#gb") && $("#gb").classList.remove("hrista"), 500); S.hlaer = 1; S.blar = ["Rop.", 190, 150, 44]; segja("Hann er inni í henni, manstu? Skoðaðu hvaða horn eru gefin.", "hraeddur"); await lida(1100); S.blar = null; S.hlaer = 0; return; }
+  const bid = biIdur(lida), [x, y] = aSkja(...h.V); gb.fast = 0;
+  if(!TEG[h.teg].maelt){ S.vinnur = true; laesa(true); try { gb.r = -12; await bid(420, u => { gb.a = 1; gb.x = x + 40; gb.y = lerp(-260, y - 30, u); }, I.ut); HL[s.kitl[2]](); S.hlaer = S.id === "hundur" ? 1 : 0; S.blar = [s.kitl[1], 190, 150, 48]; segja(`<p>${s.kitl[0]}</p><p>Er hægt að finna hornið án þess að mæla?</p>`, "hissa"); await bid(1000, u => { S.skjalf = 1.1; gb.x = x + 40 + Math.sin(u * 60) * 16; gb.r = -12 + Math.sin(u * 48) * 9; }); S.skjalf = 0; HL.boing(); const gx = gb.x, gy = gb.y; await bid(600, u => { gb.x = gx + 900 * u; gb.y = gy - 700 * u + 500 * u * u; gb.r = 300 * u; }); gb.a = 0; S.blar = null; S.hlaer = 0; S.vinnur = false; laesa(false); } catch(e){ if(e !== "haett") throw e; } return; }
+  gb.r = [0, -28, 28, -55, 55].find(q => [h.bak, h.bak + 180, h.ut, h.ut + 180].every(v => Math.abs(mism(q, v)) > 13)) || 0; const gx = Math.max(250, Math.min(VB - 250, x + (x > VB / 2 ? -170 : 170))), gy = Math.max(270 * gk, Math.min(VH - 60, y + 90)); $("#gb").setAttribute("aria-pressed", "true"); snutakkar(true); lida(380, u => { gb.a = 1; gb.x = gx; gb.y = lerp(-240, gy, u); }, I.ut).then(async () => { if(S.kaldur || S.id !== "hundur") return; S.kaldur = 1; HL.hrollur(); S.blar = ["Brrr! Kalt!", 200, 150, 44]; await lida(600, () => { S.skjalf = .8; }); S.skjalf = 0; await lida(700); S.blar = null; });
+}
+/* Þorri setur gráðubogann á réttan stað og telur með nemandanum */
+async function syndaBoga(t){ if(S.vinnur) return; const h = horn_(), bid = biIdur(lida); S.vinnur = true; laesa(true); h.hjalp = 1; try { if(!gb.a){ gb.x = VB / 2; gb.y = -240; gb.r = 0; gb.a = 1; $("#gb").setAttribute("aria-pressed", "true"); } gb.fast = 0; const [x, y] = aSkja(...h.V), x0 = gb.x, y0 = gb.y, r0 = gb.r, r1 = [h.bak, h.bak + 180, h.ut, h.ut + 180].map(v => r0 + mism(v, r0)).filter(v => rettur(v)).sort((a, b) => Math.abs(a - r0) - Math.abs(b - r0))[0]; await bid(900, u => { gb.x = lerp(x0, x, u); gb.y = lerp(y0, y, u); gb.r = lerp(r0, r1, u); }, I.inut); [gb.x, gb.y] = [x, y]; gb.r = r1; gb.fast = 1; HL.festa(); await bid(250); await naermynd(t); } catch(e){ if(e !== "haett") throw e; } }
+function gbut(){ const y = gb.y; $("#gb") && $("#gb").setAttribute("aria-pressed", "false"); snutakkar(false); gb.dreg = null; return lida(260, u => { gb.y = lerp(y, -280, u); }, I.inn).then(() => { gb.a = 0; }); }
+function snutakkar(a){ $("#yfir").innerHTML = a ? `<div class="snua"><button class="takki" id="sv" type="button" aria-label="Snúa gráðuboganum rangsælis">${mm("t_v", 1.8)}</button><span>Snúa</span><button class="takki" id="sh" type="button" aria-label="Snúa gráðuboganum réttsælis">${mm("t_h", 1.8)}</button></div>` : ""; if(!a) return; [["#sv", -1], ["#sh", 1]].forEach(([q, k]) => { const b = $(q); b.onpointerdown = e => { e.preventDefault(); if(S.vinnur) return; einaGradu(k); gb.snu = {k, t:0}; }; b.oncontextmenu = e => e.preventDefault(); b.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); einaGradu(k); } }; }); }
+const einaGradu = k => { gb.r = Math.round(gb.r) + k; };
+/* Haldið inni: byrjar eftir þriðjung úr sekúndu og hættir um leið og fingri eða mús er sleppt, sama hvar það gerist */
+function snuningur(){ const n = gb.snu; if(!n) return; n.t++; if(!gb.a || S.vinnur || n.t > 420){ gb.snu = 0; return; } if(n.t > 20 && n.t % 2 === 0) einaGradu(n.k); }
+const sleppa = () => { gb.snu = 0; }; ["pointerup", "pointercancel", "touchend", "touchcancel", "mouseup", "blur", "pagehide"].forEach(e => addEventListener(e, sleppa, {capture:true})); document.addEventListener("visibilitychange", sleppa); document.addEventListener("dragstart", e => e.preventDefault());
+const hnit = e => { const r = C.getBoundingClientRect(); return [(e.clientX - r.left) * VB / r.width, (e.clientY - r.top) * VH / r.height]; };
+const naerri = (x, y) => { if(!gb.a || S.hamur !== "horn" || S.vinnur) return ""; const k = VB / C.getBoundingClientRect().width, RR = (GR + 36) * gk; if(HNUDAR.some(v => { const [c, s] = stefna(v + gb.r); return Math.hypot(x - gb.x - c * RR, y - gb.y - s * RR) < Math.max(30, 24 * k); })) return "snua"; const v = heilt(Math.atan2(y - gb.y, x - gb.x) / RAD - gb.r), l = Math.hypot(x - gb.x, y - gb.y), ly = Math.sin(v * RAD) * l; return l < (GR + 20) * gk && ly < 40 ? "faera" : ""; };
+C.addEventListener("pointerdown", e => { const [x, y] = hnit(e), t = naerri(x, y); if(!t) return; e.preventDefault(); C.setPointerCapture(e.pointerId); gb.dreg = t === "snua" ? {t, v:Math.atan2(y - gb.y, x - gb.x) / RAD, r:gb.r} : {t, dx:gb.x - x, dy:gb.y - y}; });
+C.addEventListener("pointermove", e => { const [x, y] = hnit(e); if(!gb.dreg){ C.style.cursor = {snua:"grab", faera:"move"}[naerri(x, y)] || ""; return; } const h = horn_(), V = aSkja(...h.V), d = gb.dreg;
+  if(d.t === "faera"){ let nx = Math.max(20, Math.min(VB - 20, x + d.dx)), ny_ = Math.max(20, Math.min(VH - 20, y + d.dy)); const fast = Math.hypot(nx - V[0], ny_ - V[1]) < 20; if(fast){ [nx, ny_] = V; if(!gb.fast) HL.festa(); } gb.fast = fast ? 1 : 0; gb.x = nx; gb.y = ny_; }
+  else { let r = d.r + mism(Math.atan2(y - gb.y, x - gb.x) / RAD, d.v); if(gb.fast) for(const v of [h.bak, h.ut]) for(const q of [0, 180]) if(Math.abs(mism(r + q, v)) < 1.6) r = v - q; gb.r = r; } });
+["pointerup", "pointercancel"].forEach(t => C.addEventListener(t, () => { gb.dreg = null; }));
+C.addEventListener("wheel", e => { if(gb.a && S.hamur === "horn" && !S.vinnur){ e.preventDefault(); gb.r = Math.round(gb.r) + Math.sign(e.deltaY); } }, {passive:false});
+addEventListener("keydown", e => { if(!gb.a || S.vinnur || document.activeElement.id === "tala") return; const k = {ArrowLeft:[-4, 0], ArrowRight:[4, 0], ArrowUp:[0, -4], ArrowDown:[0, 4]}[e.key]; if(!k) return; e.preventDefault(); const V = aSkja(...horn_().V); gb.x += k[0]; gb.y += k[1]; const f = Math.hypot(gb.x - V[0], gb.y - V[1]) < 4; if(f){ [gb.x, gb.y] = V; if(!gb.fast) HL.festa(); } gb.fast = f ? 1 : 0; });
+/* Núllstrikið liggur á öðrum arminum og hinn armurinn er undir boganum */
+const rettur = r => { const h = horn_(); return [[h.bak, h.ut], [h.ut, h.bak]].some(([a, b]) => { const f = heilt(r - a + .5) - .5, g = heilt(r - b); return (Math.abs(f) < 2 || Math.abs(f - 180) < 2) && g > 2 && g < 178; }); }, nullid = () => gb.a && gb.fast && rettur(gb.r);
+function gatlisti(){ const l = $("#listi"); if(!l || l.hidden) return; const a = [gb.a && gb.fast, nullid(), 0]; [...l.children].forEach((li, i) => li.classList.toggle("ok", !!a[i])); }
+
+const laesa = a => { $("#bord").querySelectorAll("button,input").forEach(b => { b.disabled = a; }); if(!a && $("#tala")) $("#tala").oninput(); };
+/* ----- Svarið prófað: töngin beygir um það horn sem nemandinn skrifaði ----- */
+async function beygja(){
+  const t = $("#tala"), n0 = reikna(t.value), h = horn_(), T_ = TEG[h.teg]; if(n0 === null || S.vinnur) return; const n = +n0.toFixed(1); const mest = h.teg === "stort" ? 360 : 180; if(n <= 0 || n >= mest){ HL.ae(); return segja(T_.villa(h, n) || `Hornið a er ${n <= 0 ? "stærra en 0°" : `minna en ${mest}°`}. Töngin getur ekki beygt svona mikið.`, "hissa"); }
+  S.vinnur = true; laesa(true); document.activeElement && document.activeElement.blur(); const bid = biIdur(lida); try {
+    const g0 = gb.a ? {x:gb.x, y:gb.y, r:gb.r, fast:gb.fast} : null; if(gb.a) await biIdur(gbut)(); const rett = Math.abs(n - h.a) <= (T_.maelt ? 3 : .01); if(rett) return await hornRett(h, T_, n); await hornRangt(h, T_, n, bid); if(g0){ Object.assign(gb, g0, {a:1}); $("#gb").setAttribute("aria-pressed", "true"); snutakkar(true); } } catch(e){ if(e !== "haett") throw e; }
+}
+const HROS = ["Rétt!", "Hárrétt!", "Einmitt!", "Vel gert!"]; let hrosnr = 0;
+async function hornRett(h, T_, n){
+  const bid = biIdur(lida); S.slod = []; HL.rett(); const [x, y] = aSkja(...h.V); for(let i = 0; i < 26; i++) ogn({x, y, vx:sl(-7, 7), vy:sl(-9, 2), c:["#ffc93c", "#8fd05a", "#fff"][i % 3], k:sl(6, 12)}); segja(`<p><em>${HROS[hrosnr++ % HROS.length]}</em></p><p>${n !== h.a ? `Svarið ${tala(n)}° er nógu nákvæmt. ` : ""}${T_.rett(h)}</p>`, "glad"); $("#ut").textContent = "°"; $("#tala").value = h.a; await bid(2300); const z0 = {...cam}; S.fer = 1; await bid(600, u => { cam.x = lerp(z0.x, 160, u); cam.y = lerp(z0.y, 90, u); cam.z = lerp(z0.z, GZ, u); }, I.inut);
+  if(S.i + 1 < S.sj.horn.length) return ferd(S.i + 1); await saekja();
+}
+async function hornRangt(h, T_, n, bid){
+  S.villur++; const v = stefnaVid(h, n), a = ront(S.id).a, z0 = {...cam}; let l = 0; for(; l < 320; l++){ const [x, y] = plus(h.V, v, l + 1).map(Math.round); if(x < 0 || y < 0 || x > 319 || y > 179 || !a[y * 320 + x]) break; } const e = plus(h.V, v, l), sv = S.sj.svaedi.slice().sort((p, q) => Math.hypot(p[1] - e[0], p[2] - e[1]) - Math.hypot(q[1] - e[0], q[2] - e[1]))[0]; S.villa = {v, l:0, e, ut:sv[3]}; HL.tong();
+  await bid(360, u => { S.villa.l = Math.min(l, 16) * u; }); lida(700, u => { cam.x = lerp(z0.x, 160, u); cam.y = lerp(z0.y, 90, u); cam.z = lerp(z0.z, GZ, u); }, I.inut); const l0 = S.villa.l; await bid(500 + l * 7, u => { S.villa.l = lerp(l0, l, u); }, I.inut); HL.boing(); hrist = 5; const x = sv[3] ? 17 : 5; await bid(320, u => { S.bunga = u; S.villa.l = l + x * u; }, I.bak); S.skjalf = .7; HL[S.sj.hlj](); S.blar = [S.sj.hikk, ...vidMunn(), 44]; segja(sv[0], "hissa"); await bid(420); S.skjalf = 0; for(let i = 0; i < 6; i++) await bid(150, () => { S.opin = i % 2; }); S.opin = 1; await bid(500); S.blar = null;
+  const l1 = S.villa.l, z1 = {...cam}; await bid(520, u => { S.villa.l = l1 * (1 - u); S.bunga = Math.max(0, 1 - 4 * u); }, I.inut); S.villa = null; S.bunga = 0; await bid(600, u => { cam.x = lerp(z1.x, z0.x, u); cam.y = lerp(z1.y, z0.y, u); cam.z = lerp(z1.z, z0.z, u); }, I.inut); S.slod = [...S.slod.slice(-1).filter(q => q !== n), n]; S.vinnur = false; laesa(false); h.rong = (h.rong || 0) + 1; if(h.rong > 1 && $("#ab")) $("#ab").classList.add("minna");
+  const naer = Math.abs(n - h.a) <= 8; segja(`<p>${sv[0]}</p><p><em>${T_.villa(h, n) || `${naer ? "Þetta er mjög nálægt. " : ""}Hornið a er ${naer ? "aðeins " : ""}${n < h.a ? "stærra" : "minna"} en ${tala(n)}°.`}</em></p>`, "ro"); const t = $("#tala"); t.value = ""; t.oninput(); if(matchMedia("(min-width:861px)").matches) t.focus({preventScroll:true});
+}
+/* Hluturinn sóttur og dýrið útskrifað */
+async function saekja(){
+  const bid = biIdur(lida), s = S.sj, D = s.L[s.L.length - 1]; S.hamur = "ferd"; $("#bord").innerHTML = thorriHtml(S.id === "geit" ? "<p>Leiðin er greið. Náum honum út!</p>" : "<p>Leiðin er greið. Hvað er þetta eiginlega?</p>", "hissa"); if(S.id === "hestur" || S.id === "ormur") S.tel = 1; if(S.id === "lundi") S.skeid = SKEID.length; const d0 = S.d; HL.tong(); await bid(1300, u => { S.d = lerp(d0, D - 9, u); }, I.inut); HL.klemma(); await bid(300, u => { S.opin = 1 - u; }); S.ber = 1; await bid(300); const d1 = S.d; HL.skann(); await bid(1900, u => { S.d = lerp(d1, 2, u); }, I.inut); S.ber = 2; S.d = 0; HL.skann(); await bid(800, u => { S.skann = 1 - u; }, I.inut); S.skann = 0;
+  S.hopp = 1; HL.plopp(); hrist = 6; S.buid = 1; const mu = aSkja(...aDyri(...s.munnur)); S.hlutur = {x:mu[0], y:mu[1], k:1, r:0, gl:0}; const HX = VB * .547, HY = VH * .486, HK = GZ * Math.min(1.6, 84 / myndir[s.hlutur].width, 62 / myndir[s.hlutur].height); einkennilok(); const X0 = S.hlutur.x, Y0 = S.hlutur.y; await bid(900, u => { S.hopp = Math.max(0, 1 - 4 * u); S.hlutur.x = lerp(X0, HX, u); S.hlutur.y = lerp(Y0, HY, u) - Math.sin(u * 3.14) * 190; S.hlutur.k = lerp(1, HK, u); S.hlutur.r = u * 6.283; }); S.hlutur.r = 0; HL.sigur(); lida(500, u => { S.hlutur.gl = u; }); for(let i = 0; i < 60; i++) ogn({x:HX, y:HY, vx:sl(-11, 11), vy:sl(-13, 3), c:["#ffc93c", "#d63a32", "#5cc3ee", "#8fd05a", "#f48fb1"][i % 5], k:sl(7, 14), lif:110}); await bid(900); if(S.id === "geit") await manga("hnefi"); utskrift();
+}
+/* Einkennið hverfur: skeiðarnar detta, kötturinn lendir og ljósin slokkna */
+function einkennilok(){ const t0 = S.tel, f0 = S.flot; if(S.id === "lundi"){ lida(900, u => { S.fall = u; }); [380, 470, 540, 640].forEach(t => lida(t).then(() => HL.kling())); } if(t0) lida(900, u => { S.tel = t0 * (1 - u); }); if(f0) lida(800, u => { S.flot = f0 * (1 - u); }, I.inn).then(() => { hrist = 4; HL.boing(); }); }
+function utskrift(){
+  const s = S.sj, id = S.id, v = saga_(id), gull = !S.villur; vist.dyr[id] = {n:v.n + 1, gull:v.gull || gull ? 1 : 0}; vista(); S.hamur = "utskrift"; S.vinnur = false; $("#fyrirsogn").innerHTML = `<span>Útskrift: </span>${heiti(s)}`; $("#yfir").innerHTML = ""; const i = ROD.indexOf(id), naest = [...ROD.slice(i + 1), ...ROD.slice(0, i)].find(q => !saga_(q).n && opid(q));
+  $("#bord").innerHTML = `<div class="spjald rammi utsk"><h2>Útskrift</h2><i class="pl" title="${gull ? "Gullplástur" : "Plástur"}">${mm(gull ? "t_gull" : "t_plastur", 1.7)}</i><p class="fundid">${s.fundid}</p><ol class="horn">${s.horn.map(h => `<li><b>${h.a}°</b><span>${TEG[h.teg].skyr(h)}</span></li>`).join("")}</ol><p>${s.eftir}</p>${gull ? `<p class="gulltexti">Gullplástur! Öll hornin rétt í fyrstu tilraun.</p>` : ""}</div>${thorriHtml(`<p>${s.th[2]}</p>`, "glad")}<div class="tveir">${naest ? `<button class="takki raudur stor" id="naest" type="button">Næsti sjúklingur</button>` : `<button class="takki raudur stor" id="bid" type="button">${buin() === ROD.length && !v.n ? "Ljúka vaktinni" : "Biðstofan"}</button>`}</div>`;
+  lesa(`${s.fundid} ${s.eftir}`); if($("#bid")) $("#bid").onclick = () => { HL.smella(); fara(buin() === ROD.length && !v.n ? "hopmynd" : "bidstofa"); }; if(naest) $("#naest").onclick = () => { HL.smella(); fara(naest); }; ($("#naest") || $("#bid")).focus({preventScroll:true});
+}
+/* Á meðan töngin er á ferðinni má flýta fyrir. Myndin sleppir síðunni lausri til að skruna þegar gráðuboginn er ekki uppi. */
+const flytt = $("#flyta"); flytt.innerHTML = `<span>Flýta</span>${mm("t_flyta", 1.6)}`; flytt.onclick = () => { S.flyta = 1; flytt.hidden = true; };
+function vidmotsstada(){ const a = (S.hamur === "ferd" || S.hamur === "horn" && (S.fer || S.vinnur)) && !S.manga && !S.taln; if(!a) S.flyta = 0; const f = !a || !!S.flyta; if(flytt.hidden !== f) flytt.hidden = f; const t = gb.a ? "none" : "pan-y"; if(C.style.touchAction !== t) C.style.touchAction = t; }
+/* ----- Af stað ----- */
+let fyrriT = 0, afg = 0; function rammi(t){ requestAnimationFrame(rammi); if(window.HANDVIRKT) return; afg += Math.min(60, t - fyrriT); fyrriT = t; while(afg >= 1000 / 60){ for(let i = S.flyta ? 5 : 1; i > 0; i--) skref(); snuningur(); afg -= 1000 / 60; } vidmotsstada(); if(S.hamur === "bidstofa" || S.hamur === "leidbeiningar") return; teikna(); gatlisti(); atburdir(); }
+/* Í síma í lóðréttri stöðu er myndflöturinn hærri */
+const simi = matchMedia("(max-width:860px) and (orientation:portrait)"); function flotur(){ const v = horn_() && S.hamur === "horn" ? aSkja(...horn_().V) : null; [VB, VH, GZ, gk] = simi.matches ? [800, 640, 2.5, 1.1] : [1280, 720, 4, 1]; C.width = VB; C.height = VH; syn.x = VB / 2; syn.y = VH / 2; if(cam.z < 5) cam.z = GZ; if(v && gb.a){ const n = aSkja(...horn_().V); gb.x += n[0] - v[0]; gb.y += n[1] - v[1]; } } simi.addEventListener("change", flotur); flotur();
+hljodtakki(); document.fonts.load("20px Jersey").catch(() => 0).then(() => { syna(location.hash.slice(1)); requestAnimationFrame(rammi); });
+
+/* ===== Manga-atriðið: nærmynd af kvarðanum og svo fimma ===== */
+const sed = {midja:0, null_:0};
+/* --- Stórar nærmyndir (320 x 100). „Þú“ ert með húfu, grímu og glampandi gleraugu svo að hver sem er getur verið læknirinn. --- */
+const lagt = (p, fall, d) => { const m = new Px(p.b, p.h); fall(m, 40); p.q.save(); p.q.setTransform(1, 0, 0, 1, 0, 0); p.lag(q => q.q.drawImage(m.k, 0, 0), {d}); p.q.restore(); };
+const HUFA = p => { lagt(p, (q, o) => q.p([[34, 36], [38, 8], [58, -14], [100, -30], [160, -36], [220, -30], [262, -14], [282, 8], [286, 36], [240, 26], [160, 22], [80, 26]].map(([x, y]) => [x, y + o]), "#2f6fc0"), 4); for(let j = 0; j < 3; j++) for(let i = 0; i < 9 - j; i++) p.e(58 + j * 13 + i * 26, 12 - j * 15 + i % 2 * 6, 3, 3, "#8fc2f2"); };
+const HAR = p => lagt(p, (q, o) => q.p([[30, 56], [6, 30], [40, 34], [16, 0], [52, 8], [50, -24], [96, -8], [116, -38], [150, -14], [186, -38], [206, -10], [254, -28], [258, 4], [300, -4], [280, 34], [314, 28], [290, 56], [262, 24], [236, 40], [212, 16], [184, 34], [160, 12], [134, 34], [108, 16], [84, 40], [58, 24]].map(([x, y]) => [x, y + o]), "n"), 4);
+ny("n_thu", 320, 144, p => { p.q.translate(0, 40);
+  p.lag(q => q.e(160, 58, 118, 62, "#c98f63"), {d:5, s:.8}).lag(q => q.e(36, 62, 12, 17, "#c98f63").e(284, 62, 12, 17, "#c98f63"), {d:3});
+  HUFA(p); p.f([[36, 36], [80, 27], [160, 23], [240, 27], [284, 36]], 4, "B");
+  p.lag(q => q.p([[42, 82], [104, 78], [160, 86], [216, 78], [278, 82], [262, 104], [58, 104]], "#dff3f7"), {d:4}); p.f([[64, 94], [160, 97], [256, 94]], 1, "#9cc4cf"); p.f([[42, 82], [30, 66]], 2, "#dff3f7").f([[278, 82], [290, 66]], 2, "#dff3f7");
+  [[62, 1], [172, -1]].forEach(([x]) => { p.r(x, 42, 86, 38, "k").r(x + 4, 38, 78, 46, "k").r(x + 5, 45, 76, 32, "#bfefff").r(x + 8, 42, 70, 38, "#bfefff"); p.p([[x + 14, 80], [x + 40, 42], [x + 62, 42], [x + 36, 80]], "w").p([[x + 44, 80], [x + 70, 42], [x + 76, 42], [x + 50, 80]], "w"); }); p.r(148, 52, 24, 6, "k").r(30, 54, 34, 5, "k").r(256, 54, 34, 5, "k");
+  p.p([[58, 26], [146, 38], [146, 45], [58, 35]], "k").p([[262, 26], [174, 38], [174, 45], [262, 35]], "k");
+});
+ny("n_thorri", 320, 156, p => { p.q.translate(0, 40);
+  p.lag(q => q.e(160, 62, 116, 70, "s").e(38, 66, 13, 18, "s").e(282, 66, 13, 18, "s"), {d:5, s:.84});
+  HAR(p);
+  [98, 222].forEach((x, i) => { p.e(x, 64, 31, 27, "k").e(x, 65, 28, 24, "w").e(x + (i ? -3 : 3), 66, 20, 22, "#1f7a5c").e(x + (i ? -3 : 3), 70, 15, 16, "#46c79a").e(x + (i ? -3 : 3), 66, 10, 12, "k"); const s = (a, b, r) => p.p([[a, b - r], [a + r * .3, b - r * .3], [a + r, b], [a + r * .3, b + r * .3], [a, b + r], [a - r * .3, b + r * .3], [a - r, b], [a - r * .3, b - r * .3]], "w"); s(x - 8, 56, 10); s(x + 9, 76, 6); p.f(i ? [[x - 26, 34], [x, 28], [x + 24, 36]] : [[x - 24, 36], [x, 28], [x + 26, 34]], 4, "N"); });
+  [54, 250].forEach(x => { for(let i = 0; i < 4; i++) p.l(x + i * 6 - 2, 92, x + i * 6 - 6, 100, 2, "r"); }); p.r(154, 84, 12, 3, "S"); p.p([[132, 96], [188, 96], [180, 114], [140, 114]], "R").r(136, 96, 48, 5, "w").e(160, 112, 12, 5, "p"); p.e(66, 88, 5, 7, "C").r(64, 84, 2, 4, "w");
+});
+/* --- Hálfmyndir án handleggs sem teygir sig í miðjuna --- */
+ny("h_thu", 120, 140, p => {
+  p.lag(q => q.p([[4, 140], [10, 92], [34, 80], [74, 80], [96, 94], [102, 140]], "w"), {d:4, s:.82}).p([[40, 80], [54, 112], [68, 80]], "#2f6fc0").p([[46, 80], [54, 94], [62, 80]], "#c98f63").f([[38, 82], [54, 114], [54, 140]], 2, "l").f([[70, 82], [54, 114]], 2, "l").f([[30, 84], [36, 104], [46, 108]], 3, "K").e(48, 110, 4, 4, "l");
+  p.lag(q => q.e(56, 46, 30, 33, "#c98f63").e(24, 50, 6, 9, "#c98f63"), {d:4, s:.82}); p.lag(q => q.p([[24, 40], [28, 14], [46, 4], [70, 6], [86, 20], [88, 38], [58, 30]], "#2f6fc0"), {d:3}); [[38, 18], [54, 13], [70, 17], [46, 26], [64, 25]].forEach(([x, y]) => p.e(x, y, 2, 2, "#8fc2f2")); p.f([[24, 41], [58, 31], [88, 39]], 3, "B");
+  p.lag(q => q.p([[30, 58], [58, 56], [86, 56], [84, 74], [68, 82], [44, 80]], "#dff3f7"), {d:3}); p.f([[38, 68], [60, 70], [82, 66]], 1, "#9cc4cf");
+  [[38, 24], [66, 22]].forEach(([x, b]) => { p.r(x, 40, b, 17, "k").r(x + 2, 42, b - 4, 13, "#bfefff").p([[x + 4, 55], [x + 12, 42], [x + 17, 42], [x + 9, 55]], "w"); }); p.r(26, 46, 13, 3, "k"); p.p([[36, 33], [60, 37], [60, 41], [36, 37]], "k").p([[88, 32], [68, 37], [68, 41], [88, 36]], "k");
+});
+ny("h_thorri", 120, 140, p => {
+  p.lag(q => q.p([[18, 140], [24, 94], [46, 80], [86, 80], [110, 92], [116, 140]], "#3fae9a"), {d:4, s:.82}).p([[52, 80], [66, 102], [80, 80]], "s").f([[46, 82], [66, 110], [66, 124]], 3, "K").f([[84, 82], [66, 110]], 3, "K").e(66, 126, 4, 4, "l").r(88, 104, 14, 8, "w");
+  p.lag(q => q.e(64, 46, 30, 33, "s").e(96, 50, 6, 9, "s"), {d:4, s:.86}); p.lag(q => q.p([[32, 42], [22, 22], [36, 24], [32, 6], [50, 14], [58, 0], [72, 10], [90, 2], [90, 18], [106, 18], [98, 42], [88, 28], [74, 32], [58, 26], [44, 32]], "n"), {d:3});
+  [48, 74].forEach(x => p.f([[x - 8, 50], [x, 43], [x + 8, 50]], 3, "k")); p.f([[38, 36], [54, 33]], 2, "N").f([[68, 33], [84, 36]], 2, "N"); p.p([[44, 58], [80, 58], [74, 74], [50, 74]], "R").r(47, 58, 30, 4, "w").e(62, 72, 9, 3, "p"); [[36, 58], [84, 58]].forEach(([x, y]) => { for(let i = 0; i < 3; i++) p.l(x + i * 4, y, x + i * 4 - 3, y + 5, 1, "r"); });
+});
+/* Hendur: opin hönd og hnefi, snúa til hægri. Hin höndin er spegluð. */
+const hond = (n, c) => { ny("l_" + n, 40, 48, p => p.lag(q => { q.r(12, 20, 16, 20, c); [[11, 5], [16, 1], [21, 2], [26, 6]].forEach(([x, y]) => q.r(x, y, 5, 22 - y, c)); q.f([[12, 32], [6, 24]], 6, c); }, {d:2, s:.8}).r(15, 14, 1, 8, "k").r(20, 12, 1, 10, "k").r(25, 13, 1, 9, "k")); ny("k_" + n, 40, 48, p => p.lag(q => q.r(8, 14, 26, 22, c).r(12, 12, 20, 26, c), {d:2, s:.8}).r(26, 19, 9, 1, "k").r(26, 25, 9, 1, "k").r(26, 31, 9, 1, "k").r(12, 24, 13, 6, c).f([[12, 31], [25, 31], [25, 24]], 1, "k")); };
+hond("thu", "#8fdcf0"); hond("thorri", "s");
+
+/* --- Myndin sjálf á tímanum t (millisekúndur) --- */
+const MT = {a:250, b:1150, h:1650, z:3150, e:3500}; let mk = null;
+const geislar = (p, cx, cy, n, r0, c, f) => { for(let i = 0; i < n; i++){ const v = (i + fst(i + f) * .7) / n * 6.283, b = .012 + fst(i * 3 + f) * .035, r = r0 * (.75 + fst(i * 7 + f) * .7); p.p([[cx + Math.cos(v) * r, cy + Math.sin(v) * r], [cx + Math.cos(v - b) * 330, cy + Math.sin(v - b) * 330], [cx + Math.cos(v + b) * 330, cy + Math.sin(v + b) * 330]], c); } };
+const hradi = (p, y0, y1, c, f, k) => { for(let i = 0; i < 26; i++){ const y = y0 + fst(i * 5.3) * (y1 - y0), l = 50 + fst(i + 2) * 150, x = (((fst(i * 9.1) * 520 + f * (5 + fst(i) * 5) * k) % 520) + 520) % 520 - 160; p.r(x, y, l, 1 + (i % 3), c); } };
+const rastar = (p, x0, y0, b, h, c) => { p.q.fillStyle = lit(c); for(let y = 0; y < h; y += 4) for(let x = (y / 4 % 2) * 3; x < b; x += 6) p.q.fillRect(x0 + x, y0 + y, 2, 2); };
+function mangamynd(m){
+  const h = Math.round(320 * VH / VB), t = m.t, f = Math.floor(t / 50), o = (h - 180) / 2; if(!mk || mk.h !== h) mk = new Px(320, h); const p = mk, q = p.q; q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, 320, h); const hz = m.teg === "hnefi", mid = h / 2;
+  if(t < MT.b){ /* tveir rammar á ská með nærmyndum */
+    const u1 = I.ut(milli(t, 0, 220)), u2 = I.ut(milli(t, MT.a, MT.a + 220)), A = [[0, 0], [320, 0], [320, mid - 12], [0, mid + 12]], B = [[0, mid + 16], [320, mid - 8], [320, h], [0, h]];
+    const rammi_ = (pt, dx, fall) => { q.save(); q.translate(Math.round(dx), 0); q.beginPath(); pt.forEach((a, i) => i ? q.lineTo(a[0], a[1]) : q.moveTo(a[0], a[1])); q.closePath(); q.clip(); fall(); q.restore(); };
+    rammi_(A, -330 * (1 - u1), () => { p.r(0, 0, 320, h, "#1d356f"); rastar(p, 0, 0, 320, h / 2 + 12, "#28479a"); hradi(p, 0, h / 2 + 12, "#7fd3f5", f, 1); q.drawImage(myndir.n_thu, Math.round(-14 + t * .012), Math.round(mid / 2 - 94 + (o > 0 ? 10 : 0))); });
+    rammi_(B, 330 * (1 - u2), () => { p.r(0, 0, 320, h, "#ffc93c"); rastar(p, 0, Math.floor(h / 2 / 4) * 4 - 16, 320, h / 2 + 20, "#ffdd7a"); hradi(p, h / 2 - 12, h, "#fffaf0", f, -1); q.drawImage(myndir.n_thorri, Math.round(10 - (t - MT.a) * .012), Math.round(mid + mid / 2 - (o > 0 ? 90 : 96))); });
+    if(u2 > .05){ q.save(); q.translate(Math.round(330 * (1 - u2)), 0); p.p([[0, mid + 11], [320, mid - 13], [320, mid - 7], [0, mid + 17]], "k").p([[0, mid + 13], [320, mid - 11], [320, mid - 9], [0, mid + 15]], "w"); q.restore(); }
+    const g = milli(t, 480, 620) * (1 - milli(t, 760, 900)); if(g > 0){ const x = 128 + t * .012, y = mid / 2 - 6, R = 34 * g; p.p([[x, y - R], [x + R * .12, y - R * .12], [x + R, y], [x + R * .12, y + R * .12], [x, y + R], [x - R * .12, y + R * .12], [x - R, y], [x - R * .12, y - R * .12]], "w"); }
+  } else { /* hendurnar mætast */
+    const u = I.inn(milli(t, MT.b, MT.h)), e = t - MT.h, buid = e >= 0, cx = 160, cy = o + (hz ? 84 : 58), hr = buid ? Math.max(0, 7 - e / 45) : 0, sx = Math.round(sl(-hr, hr)), sy = Math.round(sl(-hr, hr)); q.translate(sx, sy);
+    if(buid && e < 70){ q.setTransform(1, 0, 0, 1, 0, 0); p.r(0, 0, 320, h, "w"); geislar(p, cx, cy, 40, 30, "k", 9); }
+    else { p.r(-10, -10, 340, h + 20, buid ? "#d63a32" : "#2e63c4"); if(buid){ rastar(p, 0, 0, 320, h, "#e4564c"); geislar(p, cx, cy, 34, 62, "#ffc93c", Math.floor(t / 110)); geislar(p, cx, cy, 26, 86, "#fffaf0", Math.floor(t / 110) + 50); } else { geislar(p, cx, cy, 46, 90, "#b9ecfb", f); } }
+    const k = buid ? Math.min(1, e / 90) * -3 : (1 - u) * 96, x1 = -8 - k, x2 = 208 + k, y = h - 134 + (buid ? -Math.abs(Math.sin(Math.min(e, 900) / 95)) * 5 * Math.max(0, 1 - e / 900) : 0), hx1 = cx - 13 - k * .9, hx2 = cx + 13 + k * .9, hy = cy + (hz ? 0 : (1 - u) * 34 * (buid ? 0 : 1));
+    
+    const armur = (ax, ay, bx, by, c, d) => { p.l(ax, ay, bx, by, 25, "k").l(ax, ay, bx, by, 21, c).l(ax - 2, ay + 6, bx - 2, by + 6, 5, d); }; const n = hz ? "k_" : "l_", dy = hz ? 0 : 6;
+    armur(x1 + 84, y + 98, hx1 - (hz ? 22 : 2), hy + dy + (hz ? 2 : 14), "w", "L"); armur(x2 + 34, y + 98, hx2 + (hz ? 22 : 2), hy + dy + (hz ? 2 : 14), "#3fae9a", "#2c8f7d");
+    q.drawImage(myndir.h_thu, Math.round(x1), Math.round(y)); q.drawImage(myndir.h_thorri, Math.round(x2), Math.round(y));
+    q.drawImage(myndir[n + "thu"], Math.round(hx1 - (hz ? 22 : 20)), Math.round(hy - 24)); q.save(); q.translate(Math.round(hx2 + (hz ? 22 : 20)), Math.round(hy - 24)); q.scale(-1, 1); q.drawImage(myndir[n + "thorri"], 0, 0); q.restore();
+    if(buid){ const R = 30 * I.bak(Math.min(1, e / 160)) * (1 - milli(e, 260, 520)); if(R > 1){ const st = []; for(let i = 0; i < 20; i++){ const v = i / 20 * 6.283, r = i % 2 ? R * .5 : R * (1 + fst(i) * .5); st.push([cx + Math.cos(v) * r, cy + Math.sin(v) * r]); } p.p(st, "w"); } for(let i = 0; i < 14; i++){ const v = i / 14 * 6.283 + .2, r = 24 + e * .09 * (1 + fst(i)), l = Math.max(0, 5 - e / 260); if(l > 0) p.r(cx + Math.cos(v) * r - l / 2, cy + Math.sin(v) * r * .8 - l / 2, l, l, ["y", "w", "Y"][i % 3]); } }
+  }
+  /* Út: myndin klofnar á ská og rennur í burtu */
+  const ut_ = I.inn(milli(t, MT.z, MT.e)), kv = VB / 320; G.setTransform(1, 0, 0, 1, 0, 0); G.imageSmoothingEnabled = false; const halfur = (pt, dx, dy) => { G.save(); G.translate(dx, dy); G.beginPath(); pt.forEach((a, i) => i ? G.lineTo(...a) : G.moveTo(...a)); G.closePath(); G.clip(); G.drawImage(mk.k, 0, 0, VB, mk.h * kv); ord(m, kv); G.restore(); };
+  if(ut_ > 0){ halfur([[0, 0], [VB, 0], [VB, VH * .42], [0, VH * .58]], -VB * 1.1 * ut_, -60 * ut_); halfur([[0, VH * .58], [VB, VH * .42], [VB, VH], [0, VH]], VB * 1.1 * ut_, 60 * ut_); } else { G.save(); G.drawImage(mk.k, 0, 0, VB, mk.h * kv); ord(m, kv); G.restore(); }
+}
+/* Stóra orðið */
+function ord(m, kv){ const e = m.t - MT.h - 60; if(e < 0) return; const u = I.bak(Math.min(1, e / 170)), s = m.teg === "hnefi" ? "KLESST'ANN!" : "FIMMA!", st = (m.teg === "hnefi" ? 46 : 60) * kv * lerp(1.9, 1, u) * (VB < 1000 ? 1.12 : 1); G.save(); G.translate(VB / 2, VH - 17 * kv); G.rotate(-.07); G.font = `${st}px Jersey, monospace`; G.textAlign = "center"; G.lineJoin = "round"; [[st * .3, "k"], [st * .17, "w"], [st * .07, "k"]].forEach(([b, c]) => { G.lineWidth = b; G.strokeStyle = lit(c); G.strokeText(s, 0, 0); }); G.fillStyle = lit("y"); G.fillText(s, 0, 0); G.restore(); }
+async function manga(teg){ const bid = biIdur(lida); S.manga = {t:0, teg}; lesa(teg === "hnefi" ? "Þú og Þorri klessið hann." : "Þú og Þorri gefið hvort öðru fimmu."); HL.thytur(); const m = S.manga; let th = 0, sm = 0;
+  if(roleg){ m.t = MT.h + 900; for(let i = 0; i < 6; i++) await bid(260); S.manga = null; return; }
+  await new Promise((ok, nei) => { const k = keyrsla; const lota = () => lida(1000 / 60, null).then(() => { if(k !== keyrsla) return nei("haett"); m.t += m.sleppa ? 90 : 1000 / 60; if(!th && m.t > MT.a){ th = 1; HL.thytur(); } if(!sm && m.t > MT.h){ sm = 1; HL.smakk(); } m.t >= MT.e ? ok() : lota(); }); lota(); }); S.manga = null; }
+/* Smellt á myndina: atriðinu er flýtt */
+addEventListener("pointerdown", () => { if(S.manga && S.manga.t > 300){ S.manga.sleppa = 1; } });
+
+/* --- Hvenær atriðin koma: aðeins í fyrsta sinn --- */
+function atburdir(){ if(S.hamur !== "horn" || S.vinnur || !gb.a || !TEG[horn_().teg].maelt || horn_().hjalp) return; if(!sed.midja && gb.fast){ sed.midja = 1; hrist = 9; const [x, y] = [gb.x, gb.y]; for(let i = 0; i < 22; i++){ const v = i / 22 * 6.283; ogn({x, y, vx:Math.cos(v) * sl(5, 11), vy:Math.sin(v) * sl(5, 11), g:0, k:sl(6, 11), c:i % 2 ? "#8fd05a" : "#fff", lif:32}); } S.blar = ["Smellpassar!", x, y - 60, 46]; const k = keyrsla; Object.assign(syn, {x, y, u:0}); lida(520, (_, u) => { const b = Math.sin(u * Math.PI); syn.z = 1 + .16 * b; syn.u = b; }).then(() => { syn.z = 1; syn.u = 0; }); setTimeout(() => { if(k === keyrsla && S.blar && S.blar[0] === "Smellpassar!") S.blar = null; }, 1100); return; }
+  if(!sed.null_ && !gb.dreg && !gb.snu && nullid()){ sed.null_ = 1; naermynd(); } }
+/* Nærmynd: farið frá núllinu og eftir kvarðanum að hinum arminum */
+async function naermynd(hjalp){
+  const h = horn_(), bid = biIdur(lida), haegri = [[h.bak, h.ut], [h.ut, h.bak]].some(([a, b]) => Math.abs(mism(gb.r, a)) < 2 && heilt(gb.r - b) < 178), R = (GR - (haegri ? 64 : 32)) * gk, Z = VB < 1000 ? 2 : 2.5; S.vinnur = true; laesa(true); snutakkar(false); S.blar = null;
+  const stadur = g => { const v = haegri ? gb.r - g : gb.r + 180 + g, [c, s] = stefna(v); return [gb.x + c * R, gb.y + s * R]; };
+  try { if(!hjalp) segja("Núllið liggur á arminum. Fylgdu kvarðanum þaðan að hinum arminum.", "hissa"); HL.thytur(); const a0 = stadur(4); Object.assign(syn, {x:a0[0], y:a0[1]}); S.taln = {g:0, haegri, R}; await bid(520, u => { syn.u = u; syn.z = 1 + (Z - 1) * u; }, I.inut); await bid(500);
+    let s0 = 0; await bid(2100, u => { const g = h.i * u; S.taln.g = g; const p = stadur(Math.max(4, g)); syn.x = p[0]; syn.y = p[1]; if(Math.floor(g / 10) > s0){ s0 = Math.floor(g / 10); ton(420 + s0 * 38, .05, {s:.06}); } }, I.inut); await bid(700); await bid(420, u => { syn.u = 1 - u; syn.z = Z - (Z - 1) * u; }, I.inut); syn.u = 0; syn.z = 1; S.taln = null; if(!hjalp) await manga("fimma"); S.vinnur = false; laesa(false); snutakkar(true); if(hjalp) segja(`<p>${hjalp}</p><p><em>Hvaða tala er við hinn arminn?</em></p>`); else segja("<p>Gráðuboginn situr rétt. Nú er bara eftir að lesa af.</p><p><em>Hvaða tala er við hinn arminn?</em></p>", "glad"); } catch(e){ if(e !== "haett") throw e; } }
+/* Ljósið sem fylgir réttum kvarða á meðan talið er. Síðustu tugina les nemandinn sjálfur. */
+function talning(){ const n = S.taln; if(!n) return; const v0 = n.haegri ? gb.r : gb.r + 180, k = n.haegri ? -1 : 1, c = n.haegri ? "#ffc93c" : "#ffffff"; G.save(); G.lineWidth = 7 * gk; G.lineCap = "round"; G.strokeStyle = c; G.globalAlpha = .9; G.beginPath(); G.arc(gb.x, gb.y, n.haegri ? n.R - 24 * gk : (GR + 25) * gk, v0 * RAD, (v0 + k * Math.max(.3, n.g)) * RAD, k < 0); G.stroke(); G.restore(); const loka = horn_().i - 25; for(let i = 0; i <= Math.min(n.g + .5, loka); i += 10){ const v = v0 + k * i, [a, b] = stefna(v), nal = Math.max(0, 1 - Math.abs(n.g - i) / 9); if(i === 0 || nal > 0){ const s = 23 + 13 * nal; G.save(); if(i){ G.translate(gb.x + a * n.R, gb.y + b * n.R); G.rotate((v + 90) * RAD); texti(String(i), 0, s * .3, s * gk, c, {u:"#0b1a22"}); } else { G.translate(gb.x, gb.y); G.rotate(gb.r * RAD); G.scale(gk, gk); texti("0", n.haegri ? GR - 88 : 26 - GR, -4, 31, "#8fd05a", {u:"#0b1a22"}); } G.restore(); } } }
+
+/* ===== Hópmyndin í lok vaktarinnar =====
+   Hvert dýr: [nafn, x (miðja), y (fætur), stærð, spegluð]. Teiknað aftast fyrst. */
+const HOPUR = [["ormur", 112, 134, .8], ["hestur", 214, 134, .6], ["gaukur", 230, 71, .27], ["hreindyr", 86, 152, .46], ["geit", 250, 156, .44], ["hundur", 150, 165, .43], ["lundi", 92, 174, .26], ["kottur", 214, 177, .28, 1]];
+ny("morgunn", 320, 180, p => { p.stigull(0, 0, 320, 112, ["#4a5fae", "#c987a6", "#f7a87b", "#ffe0a0"]); p.e(262, 104, 20, 20, "#fff3c4").e(262, 104, 16, 16, "#fffbe6"); [[30, 22, 26], [58, 20, 18], [176, 14, 30], [206, 17, 20]].forEach(([x, y, b]) => p.e(x, y, b, 4, "#e9b3bd")); p.hol(0, 320, 114, x => 34 + 16 * Math.sin(x / 41 + 1) + 7 * Math.sin(x / 11), "#6d6aa0").hol(0, 320, 118, x => 17 + 8 * Math.sin(x / 24 + 2) + 4 * Math.sin(x / 7), "#4d5a86"); p.r(0, 116, 320, 64, "#4f8f5c"); p.hol(0, 320, 118, x => 3 + 2 * tonn(x, 7), "#5da06a"); for(let i = 0; i < 90; i++) p.r(fst(i * 7) * 318, 120 + fst(i) * 58, 1, 3, i % 2 ? "#74b87d" : "#3d7549"); }, null);
+const teiknaDyr = (id, x, y, k, spegl) => { const nid = id === "gaukur" ? 160 : 180; G.save(); G.translate(x, y); if(spegl) G.scale(-1, 1); G.drawImage(myndir["m_" + id], 0, 0, 320, nid, -160 * k, -166 * k, 320 * k, nid * k); G.restore(); };
+function hopsena(kyrr){ heimur(); G.imageSmoothingEnabled = false; reit(-20, -60, 360, 62, "#4a5fae"); reit(-20, 178, 360, 60, "#4f8f5c"); G.drawImage(myndir.morgunn, 0, 0); HOPUR.forEach(([id, x, y, k, s], i) => { const h = kyrr ? 0 : Math.max(0, Math.sin(T * (2.1 + i * .23) + i * 1.7)) * 2.4 * (id === "ormur" ? .4 : 1); hringur(x, y, 0, "k"); G.save(); G.globalAlpha = .22; G.fillStyle = "#1b2a1f"; G.beginPath(); if(id !== "gaukur") G.ellipse(x, y, 110 * k, 5 * k + 1, 0, 0, 7); G.fill(); G.restore(); teiknaDyr(id, x, y - (id === "gaukur" && !kyrr ? 0 : h), k, s); }); G.drawImage(myndir.h_thu, 0, 118, 60, 70); G.drawImage(myndir.h_thorri, 262, 118, 60, 70); }
+/* Myndin í hvítum ramma með dagsetningu. Bit: hve oft Flekka er búin að bíta. */
+const MANUDIR = ["janúar", "febrúar", "mars", "apríl", "maí", "júní", "júlí", "ágúst", "september", "október", "nóvember", "desember"];
+function rammamynd(){ const b = Math.round(VB * .7), h = Math.round(VH * .7), m = Math.round(VB * .018), n = Math.round(VH * .11), P = document.createElement("canvas"); P.width = b + 2 * m; P.height = h + m + n; const q = P.getContext("2d"), d = new Date(); q.fillStyle = "#fffdf6"; q.fillRect(0, 0, P.width, P.height); q.drawImage(C, m, m, b, h); q.fillStyle = "#1b2a38"; q.font = `${Math.round(n * .56)}px Jersey, monospace`; q.textAlign = "center"; q.fillText(`Næturvaktin ${d.getDate()}. ${MANUDIR[d.getMonth()]} ${d.getFullYear()}`, P.width / 2, h + m + n * .7); return P; }
+function bita(H, i){ const P = H.mynd, q = P.getContext("2d"), r = VH * .062, W = P.width; q.save(); q.globalCompositeOperation = "destination-out"; [[[0, 0], [-.9, -.2], [.1, 1]], [[-1.7, .1], [-.9, .9], [0, 1.9]], [[-2.5, -.1], [-1.8, 1], [-.8, 1.8], [.1, 2.8]]][i].forEach(([x, y]) => { q.beginPath(); q.arc(W + x * r, y * r, r, 0, 7); q.fill(); }); q.restore(); }
+function hopteikna(){
+  const H = S.hop; if(!H.mynd){ hopsena(); skjar(); if(H.tala) texti(H.tala, VB / 2, VH * .6, VH * .5, "y", {p:1}); }
+  else { skjar(); G.fillStyle = "#b98a5a"; G.fillRect(0, 0, VB, VH); for(let i = 0; i < 260; i++) reit(fst(i) * VB, fst(i * 3 + 1) * VH, 6, 6, i % 2 ? "#a97a4b" : "#caa06f"); const P = H.mynd, x = (VB - P.width) / 2, y = (VH - P.height) / 2 + VH * .02 - H.inn * VH; G.save(); G.shadowColor = "rgba(40,20,5,.35)"; G.shadowOffsetX = 12; G.shadowOffsetY = 14; G.drawImage(P, x, y); G.restore(); hringur(VB / 2, y + 4, 13 * gk, "k"); hringur(VB / 2, y + 2, 10 * gk, "r"); hringur(VB / 2 - 3, y - 1, 3, "w");
+    if(H.geit < 1){ const k = VH / 235, hx = x + P.width - H.dy * 14 * k, tx = lerp(hx, VB + 60, H.geit), ty = y + VH * (.06 + .02 * Math.sin(T * 22) * H.tygg) + H.dy * 6; G.save(); G.imageSmoothingEnabled = false; G.drawImage(myndir.m_geit, tx - 36 * k, ty - 68 * k, 320 * k, 180 * k); G.restore(); }
+    agnir.forEach(p => reit(p.x, p.y, p.k, p.k, p.c, Math.min(1, p.lif / 20))); if(S.blar) bladra(...S.blar); }
+  if(H.fl > 0){ G.globalAlpha = H.fl; G.fillStyle = "#fff"; G.fillRect(0, 0, VB, VH); G.globalAlpha = 1; }
+}
+HL.skot = () => { hvin(.05, {f:4200, q:.5, s:.5}); hvin(.09, {f:2600, q:.5, s:.4, bid:.09}); }; HL.kjams = () => { hvin(.09, {f:1500, til:500, q:.6, s:.5}); ton(160, .09, {g:"triangle", s:.25, til:90}); };
+function hopmynd(){
+  skjaskipti("hopmynd", "Vaktin er búin", "bidstofa"); S.hop = {mynd:null, tala:"", fl:0, inn:0, geit:1, dy:0, tygg:0}; $("#c").setAttribute("aria-label", "Öll dýrin átta, Þorri og þú standa saman úti við sólarupprás.");
+  $("#bord").innerHTML = `${thorriHtml("<p>Sólin er að koma upp og öllum líður vel.</p><p>Stillum okkur upp fyrir hópmynd!</p>", "glad")}<button class="takki raudur stor" id="taka" type="button">Taka mynd</button>`; lesa($(".ord").textContent); $("#taka").focus({preventScroll:true}); $("#taka").onclick = takaMynd;
+}
+async function takaMynd(){
+  const H = S.hop, bid = biIdur(lida); $("#taka").disabled = true; HL.smella();
+  try { for(const n of ["3", "2", "1"]){ H.tala = n; HL.festa(); await bid(650); } H.tala = ""; hopteikna(); G.setTransform(1, 0, 0, 1, 0, 0); H.mynd = rammamynd(); H.fl = 1; H.inn = 0; HL.skot(); await bid(900, u => { H.fl = 1 - u; }); segja("Þetta er besta mynd sem ég hef séð!", "glad"); await bid(1500);
+    H.geit = 1; await bid(700, u => { H.geit = 1 - u; }, I.ut); H.geit = 0; for(let i = 0; i < 3; i++){ await bid(170, u => { H.dy = u; }); HL.kjams(); bita(H, i); const x = (VB + H.mynd.width) / 2, y = (VH - H.mynd.height) / 2; for(let j = 0; j < 12; j++) ogn({x:x - 30, y:y + 40, vx:sl(-6, 3), vy:sl(-6, 1), c:j % 3 ? "#fffdf6" : "#f7a87b", k:sl(5, 11)}); if(!i) segja("Nei! Flekka!", "hraeddur"); await bid(190, u => { H.dy = 1 - u; }); }
+    H.tygg = 1; S.blar = ["Me-e-e!", VB * .62, VH * .2, 44]; HL.me(); await bid(1500); S.blar = null; await bid(600, u => { H.geit = u; }, I.inn); H.geit = 1; HL.sigur();
+    segja("<p>Hún át eitt hornið af myndinni.</p><p><em>Það var 90°.</em></p>", "hissa"); $("#taka").outerHTML = `<button class="takki raudur stor" id="lok" type="button">Á biðstofuna</button><button class="takki" id="vista" type="button">Vista myndina</button>`; $("#lok").onclick = () => { HL.smella(); fara("bidstofa"); }; $("#vista").onclick = () => { const a = document.createElement("a"); a.href = H.mynd.toDataURL("image/png"); a.download = "naeturvaktin.png"; a.click(); }; $("#lok").focus({preventScroll:true}); } catch(e){ if(e !== "haett") throw e; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tíðasta gildi, miðgildi og meðaltal</title>
+<link rel="stylesheet" href="../sameiginlegt.css">
+<link rel="stylesheet" href="leikjarammi.css">
+</head>
+<body class="fag-staerdfraedi">
+<script src="../efni.js"></script>
+<script src="kaflar.js"></script>
+<main class="wrap">
+  <a class="heim" href="../index.html">← Forsíða</a>
+  <!-- Upphafsskjár og lokaskjár eru teiknaðir af leikjarammi.js og leikskjárinn af skrefadferd.js -->
+  <section id="upphaf"></section>
+  <section id="leikur" class="hidden"></section>
+  <section id="lok" class="hidden"></section>
+</main>
+
+<script src="myndir.js"></script>
+<script src="myndbond.js"></script>
+<script src="leikjarammi.js"></script>
+<script src="skrefadferd.js"></script>
+<script>
+(function(){
+  "use strict";
+  function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+  function velja(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+  function stokka(a){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = rnd(0, i), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function stig(a, b){ return a - b; }
+  function nam(x){ return Math.round(x * 100) / 100; }
+  /* 5.42 -> 5,42 og −3 með löngu striki. d: fjöldi aukastafa */
+  function T(x, d){ return (d ? x.toFixed(d) : String(nam(x))).replace("-", "−").replace(".", ","); }
+  function og(a){ return a.slice(0, -1).join(", ") + " og " + a[a.length - 1]; }
+  function fjTolur(n){ return n === 0 ? "engin tala" : n === 1 ? "ein tala" : n + " tölur"; }
+
+  /* ---------- Tölurnar í dæmunum ---------- */
+  function fjoldi(t, x){ return t.filter(function(y){ return y === x; }).length; }
+  /* n tölur úr listanum gildi. Ein þeirra kemur oftast fyrir (oft sinnum) og engin önnur oftar en tvisvar. */
+  function medTidasta(n, gildi, oft){
+    var tid = velja(gildi), t = [];
+    while(t.length < oft) t.push(tid);
+    while(t.length < n){ var x = velja(gildi); if(x !== tid && fjoldi(t, x) < Math.min(2, oft - 1)) t.push(x); }
+    return blanda(t);
+  }
+  /* Tölurnar mega ekki vera í réttri röð frá byrjun */
+  function blanda(t){
+    var r = t.slice().sort(stig).join(), b;
+    do { b = stokka(t); } while(b.join() === r);
+    return b;
+  }
+  /* Oddatölufjöldi: ólíkar tölur á bilinu a til b */
+  function olikar(n, a, b){
+    var t = [];
+    while(t.length < n){ var x = rnd(a, b); if(t.indexOf(x) === -1) t.push(x); }
+    return blanda(t);
+  }
+  /* Sléttur fjöldi: v og v + bil lenda í miðjunni og jafn margar tölur eru hvorum megin */
+  function medMidju(n, v, bil, a, b){
+    var t = [v, v + bil], k = n / 2 - 1, x;
+    while(t.length < 2 + k){ x = rnd(a, v - 1); if(t.indexOf(x) === -1) t.push(x); }
+    while(t.length < 2 + 2 * k){ x = rnd(v + bil + 1, b); if(t.indexOf(x) === -1) t.push(x); }
+    return blanda(t);
+  }
+  /* n tölur með meðaltalið m. Síðasta talan jafnar summuna. */
+  function medMedaltali(n, m, a, b, nullid){
+    var t, s, i, x;
+    do {
+      t = nullid ? [0] : []; s = 0;
+      while(t.length < n - 1) t.push(rnd(a, b));
+      for(i = 0; i < t.length; i++) s += t[i];
+      x = m * n - s;
+    } while(x < a || x > b || t.indexOf(x) !== -1 || x === m);
+    t.push(x);
+    t = nullid ? [t[1], 0].concat(t.slice(2)) : t;
+    return t;
+  }
+
+  var EFNI = [
+    { id:"tidasta-gildi", heiti:"Tíðasta gildi", lysing:"Hvaða tala kemur oftast fyrir?",
+      reglur:["Tíðasta gildið er talan sem kemur oftast fyrir.","Raðaðu tölunum í stækkandi röð. Þá standa jafnar tölur hlið við hlið.","Svarið er talan sjálf en ekki hve oft hún kemur fyrir."],
+      daemi:{teg:"tidast", tolur:[5, 3, 6, 5, 2, 5, 3]},
+      buatil:[
+        function(){ return {teg:"tidast", sam:"Níu krakkar gáfu bíómynd einkunn frá 1 til 6.", tolur:medTidasta(9, [1, 2, 3, 4, 5, 6], 4)}; },
+        function(){ return {teg:"tidast", sam:"Átta krakkar skrifuðu niður skónúmerið sitt.", tolur:medTidasta(8, [35, 36, 37, 38, 39, 40], 3)}; },
+        function(){ return {teg:"tidast", sam:"Hitinn var mældur á hádegi sjö daga í röð. Mælt var í °C.", tolur:medTidasta(7, [-4, -3, -2, -1, 0, 1, 2, 3], 3)}; },
+        function(){ return {teg:"tidast", sam:"Sjö krakkar stukku langstökk. Mælt var í metrum.", dec:1, tolur:medTidasta(7, [2.8, 2.9, 3.0, 3.1, 3.2, 3.3, 3.4], 2)}; }
+      ] },
+
+    { id:"midgildi", heiti:"Miðgildi – ein tala í miðjunni", lysing:"Raðaðu tölunum og finndu töluna í miðjunni.",
+      reglur:["Raðaðu tölunum í stækkandi röð.","Miðgildið er talan í miðjunni. Þá eru jafn margar tölur hvorum megin við hana.","Ef tala kemur oftar en einu sinni fyrir á hún að vera jafn oft í röðinni."],
+      daemi:{teg:"midja", tolur:[8, 3, 12, 5, 9]},
+      buatil:[
+        function(){ return {teg:"midja", sam:"Fimm krakkar töldu bækurnar sem þeir lásu í sumar.", tolur:olikar(5, 2, 12)}; },
+        function(){ return {teg:"midja", sam:"Sjö farþegar í strætó voru spurðir hvað þeir væru gamlir.", tolur:olikar(7, 11, 39)}; },
+        function(){ var t; do { t = medTidasta(7, [12, 13, 14, 15, 16], 3).slice().sort(stig); } while(t[3] === t[2] && t[3] === t[4]); return {teg:"midja", sam:"Lið skoraði þessi stig í sjö leikjum.", tolur:blanda(t)}; },
+        function(){ return {teg:"midja", sam:"Fimm krakkar köstuðu pappírsskutlu. Mælt var í metrum.", dec:2, tolur:olikar(5, 508, 592).map(function(x){ return x / 100; })}; }
+      ] },
+
+    { id:"tvaer-i-midjunni", heiti:"Miðgildi – tvær tölur í miðjunni", lysing:"Finndu töluna sem er mitt á milli þeirra.",
+      reglur:["Ef fjöldi talnanna er slétt tala eru tvær tölur í miðjunni.","Miðgildið er talan sem er mitt á milli þeirra.","Leggðu tölurnar tvær saman og deildu með 2."],
+      daemi:{teg:"tvaer", tolur:[9, 4, 3, 6]},
+      buatil:[
+        function(){ var v = rnd(4, 7); return {teg:"tvaer", sam:"Fjórir vinir töldu gæludýrin í götunni sinni.", tolur:medMidju(4, v, 2, 1, 15)}; },
+        function(){ var v = rnd(15, 25); return {teg:"tvaer", sam:"Sex farþegar í strætó voru spurðir hvað þeir væru gamlir.", tolur:medMidju(6, v, velja([1, 3, 5]), 9, 42)}; },
+        function(){ var v = rnd(14, 17); return {teg:"tvaer", sam:"Lið skoraði þessi stig í sex leikjum.", tolur:medMidju(6, v, 0, 9, 24)}; },
+        function(){ var v = rnd(118, 126); return {teg:"tvaer", sam:"Fjórar plöntur voru mældar. Mælt var í millimetrum.", tolur:medMidju(4, v, velja([4, 6, 8]), 98, 168)}; }
+      ] },
+
+    { id:"medaltal", heiti:"Meðaltal", lysing:"Leggðu tölurnar saman og deildu með fjölda þeirra.",
+      reglur:["Leggðu allar tölurnar saman.","Deildu summunni með fjölda talnanna.","0 telst líka með þegar þú telur tölurnar."],
+      daemi:{teg:"medal", tolur:[4, 3, 8], spurn:"Finndu meðaltal talnanna 4, 3 og 8.", ein:""},
+      buatil:[
+        function(){ var t = medMedaltali(3, rnd(5, 8), 2, 12); return {teg:"medal", tolur:t, ein:" stig", spurn:"Embla fékk " + og(t) + " stig í þremur leikjum. Hve mörg stig fékk hún að meðaltali í leik?"}; },
+        function(){ var t = medMedaltali(4, rnd(8, 13), 4, 19); return {teg:"medal", tolur:t, ein:" kg", spurn:"Fjórir bakpokar vega " + og(t) + " kg. Hve þungur er hver bakpoki að meðaltali?"}; },
+        function(){ var t = medMedaltali(5, rnd(4, 7), 2, 14, true); return {teg:"medal", tolur:t, ein:" mm", spurn:"Úrkoman var " + og(t) + " mm á fimm dögum. Hve mikil var hún að meðaltali á dag?"}; },
+        function(){ var t = medMedaltali(6, rnd(12, 18), 5, 29); return {teg:"medal", tolur:t, ein:" mín.", spurn:"Kári las í " + og(t) + " mín. á sex dögum. Hve lengi las hann að meðaltali á dag?"}; }
+      ] },
+
+    { id:"tala-sem-vantar", heiti:"Tala sem vantar", lysing:"Þú veist meðaltalið en eina töluna vantar.",
+      reglur:["Margfaldaðu meðaltalið með fjölda talnanna. Þá færðu summu allra talnanna.","Leggðu saman tölurnar sem þú veist.","Dragðu frá. Mismunurinn er talan sem vantar."],
+      daemi:{teg:"vantar", tolur:[4, 5, 12, 3]},
+      buatil:[
+        function(){ return {teg:"vantar", tolur:medMedaltali(3, rnd(4, 7), 2, 10)}; },
+        function(){ return {teg:"vantar", tolur:medMedaltali(4, rnd(5, 8), 2, 13)}; },
+        function(){ return {teg:"vantar", tolur:medMedaltali(4, rnd(11, 16), 5, 24)}; },
+        function(){ return {teg:"vantar", tolur:medMedaltali(5, rnd(8, 12), 3, 19)}; }
+      ] }
+  ];
+  var ORD = {3:"Þrjár", 4:"Fjórar", 5:"Fimm"};
+
+  /* ---------- Skrefin ---------- */
+  function skrefin(d){
+    var t = d.tolur, n = t.length, s = [], radad = t.slice().sort(stig);
+    function sy(x){ return T(x, d.dec); }
+
+    /* Tölunum er raðað með því að smella á þær, eina í einu. d.rod geymir spjöldin sem eru komin í röðina. */
+    function radaskref(eftir){
+      if(!d.rod) d.rod = [];
+      var fjoldiEftir = n - d.rod.length;
+      function laus(){ return t.map(function(x, i){ return i; }).filter(function(i){ return d.rod.indexOf(i) === -1; }); }
+      var minnst = Math.min.apply(null, laus().map(function(i){ return t[i]; }));
+      return {spurn:d.rod.length ? "Smelltu á minnstu töluna sem er eftir." : "Raðaðu tölunum í stækkandi röð. Smelltu fyrst á minnstu töluna.",
+        reitir:[{teg:"spjald", rod:"efri"}], svar:[laus().filter(function(i){ return t[i] === minnst; })[0]], svarTexti:sy(minnst), hljott:fjoldiEftir > 2,
+        athuga:function(v){ return t[v[0]] === minnst; },
+        vidRangt:function(v){ return "Það er til minni tala en " + sy(t[v[0]]) + "."; },
+        ab:"Berðu saman tölurnar sem eru eftir í efri röðinni. " + (radad[0] < 0 ? "Negatífar tölur eru minni en 0 og −3 er minni en −2." : d.dec ? "Skoðaðu fyrst töluna framan við kommuna." : "Hver þeirra er minnst?"),
+        lina:fjoldiEftir === 2 ? radad.map(sy).join(" – ") : "",
+        naest:function(v){
+          d.rod.push(v[0]);
+          if(d.rod.length < n - 1) return [radaskref(eftir)];
+          d.rod.push(laus()[0]);             /* síðasta talan fer sjálf á sinn stað */
+          return eftir();
+        }};
+    }
+
+    if(d.teg === "tidast"){
+      var tid = radad.filter(function(x){ return radad.every(function(y){ return fjoldi(t, x) >= fjoldi(t, y); }); })[0], oft = fjoldi(t, tid);
+      d.tid = tid; d.svarUpphaf = "Tíðasta gildið er"; d.svarTexti = sy(tid);
+      return [radaskref(function(){
+        return [{spurn:"Hvert er tíðasta gildið? Skrifaðu töluna sem kemur oftast fyrir.", reitir:[{teg:"tala", neg:radad[0] < 0}], svar:[tid],
+          vidRangt:function(v){ return v[0] === oft ? "Kemur talan " + sy(v[0]) + " oftast fyrir? Skrifaðu töluna sjálfa en ekki hve oft hún kemur fyrir." : fjoldi(t, v[0]) ? "Teldu hve oft hver tala kemur fyrir." : "Þessi tala er ekki í röðinni."; },
+          ab:"Jafnar tölur standa hlið við hlið í röðinni. Hvaða tala er á flestum spjöldum?", lina:"Tíðasta gildið er " + sy(tid), lok:true}];
+      })];
+    }
+
+    if(d.teg === "midja"){
+      var m = (n - 1) / 2;
+      d.svarUpphaf = "Miðgildið er"; d.svarTexti = sy(radad[m]);
+      return [radaskref(function(){
+        return [{spurn:"Smelltu á töluna í miðjunni.", reitir:[{teg:"spjald", rod:"nedri"}], svar:[m], svarTexti:sy(radad[m]),
+          mjukt:function(v){ return v[0] !== m && radad[v[0]] === radad[m] ? "Talan er rétt en þetta spjald er ekki alveg í miðjunni. Teldu jafn margar tölur frá báðum endum." : ""; },
+          vidRangt:function(v){ var a = v[0], b = n - 1 - v[0]; return "Vinstra megin við " + sy(radad[a]) + (a > 1 ? " eru " : " er ") + fjTolur(a) + " en hægra megin " + (b > 1 ? "eru " : "er ") + fjTolur(b) + "."; },
+          ab:"Teldu jafn margar tölur frá báðum endum þangað til ein tala er eftir.", lina:"Miðgildið er " + sy(radad[m]), lok:true}];
+      })];
+    }
+
+    if(d.teg === "tvaer"){
+      var a = n / 2 - 1, b = n / 2, A = radad[a], B = radad[b], svar = (A + B) / 2;
+      d.svarUpphaf = "Miðgildið er"; d.svarTexti = sy(svar);
+      return [radaskref(function(){
+        function mis(v){ var x = v[0], y = n - 1 - v[0]; return "Vinstra megin við " + sy(radad[x]) + (x > 1 ? " eru " : " er ") + fjTolur(x) + " en hægra megin " + (y > 1 ? "eru " : "er ") + fjTolur(y) + "."; }
+        return [{spurn:"Tvær tölur eru í miðjunni. Smelltu á aðra þeirra.", reitir:[{teg:"spjald", rod:"nedri"}], svar:[a], svarTexti:sy(A),
+          athuga:function(v){ return v[0] === a || v[0] === b; }, vidRangt:mis, hljott:true,
+          ab:"Teldu jafn margar tölur frá báðum endum þangað til tvær tölur eru eftir.",
+          naest:function(v){
+            var hin = v[0] === a ? b : a;
+            d.valid = [v[0]];
+            return [{spurn:"Smelltu á hina töluna í miðjunni.", reitir:[{teg:"spjald", rod:"nedri"}], svar:[hin], svarTexti:sy(radad[hin]), vidRangt:mis,
+              mjukt:function(w){ return w[0] === v[0] ? "Þessi tala er þegar valin. Smelltu á hina." : ""; },
+              ab:"Hún er við hliðina á " + sy(radad[v[0]]) + ". Það eiga að vera jafn margar tölur hvorum megin við þær tvær.", lina:"Í miðjunni eru " + sy(A) + " og " + sy(B),
+              naest:function(){
+                d.valid = [a, b];
+                return [{spurn:A === B ? "Tölurnar tvær í miðjunni eru jafnar. Hvert er miðgildið?" : "Hvaða tala er mitt á milli " + sy(A) + " og " + sy(B) + "?", reitir:[{teg:"tala"}], svar:[svar],
+                  vidRangt:function(w){ return w[0] === A + B ? "Þú átt líka að deila með 2." : ""; },
+                  ab:"Leggðu tölurnar tvær saman og deildu með 2.", lina:"(" + sy(A) + " + " + sy(B) + ") : 2 = " + sy(svar), lok:true}];
+              }}];
+          }}];
+      })];
+    }
+
+    var summa = nam(t.reduce(function(x, y){ return x + y; }, 0)), medal = nam(summa / n);
+    if(d.teg === "medal"){
+      d.svarUpphaf = "Meðaltalið er"; d.svarTexti = T(medal) + d.ein;
+      s.push({spurn:"Leggðu allar tölurnar saman. Hver er summan?", reitir:[{teg:"tala"}], svar:[summa],
+        ab:"Reiknaðu " + t.map(sy).join(" + ") + ".", lina:t.map(sy).join(" + ") + " = " + T(summa)});
+      s.push({spurn:"Með hvaða tölu á að deila? Teldu hve margar tölur voru lagðar saman.", reitir:[{teg:"tala"}], svar:[n],
+        vidRangt:function(v){ return t.indexOf(0) !== -1 && v[0] === n - 1 ? "0 telst líka með." : ""; },
+        ab:"Teldu tölurnar í dæminu." + (t.indexOf(0) !== -1 ? " Dagurinn með 0 mm er líka dagur." : ""), lina:"Fjöldi talnanna er " + n});
+      s.push({spurn:"Deildu summunni með fjölda talnanna. Hvað er " + T(summa) + " : " + n + "?", reitir:[{teg:"tala", eining:d.ein.trim()}], svar:[medal],
+        ab:"Hvaða tala margfölduð með " + n + " er " + T(summa) + "?", lina:T(summa) + " : " + n + " = " + T(medal), lok:true});
+      return s;
+    }
+
+    /* Tala sem vantar: síðasta talan er óþekkt */
+    var x = t[n - 1], vit = t.slice(0, -1), vs = summa - x;
+    d.svarUpphaf = "Talan sem vantar er"; d.svarTexti = T(x);
+    s.push({spurn:"Meðaltalið er " + T(medal) + " og tölurnar eru " + ORD[n].toLowerCase() + ". Hver er summa allra talnanna?", reitir:[{teg:"tala"}], svar:[summa],
+      ab:"Ef allar tölurnar væru jafnar væru þær allar " + T(medal) + ". Margfaldaðu " + T(medal) + " með " + n + ".", lina:n + " · " + T(medal) + " = " + T(summa)});
+    s.push({spurn:"Leggðu saman tölurnar sem þú veist. Hver er summa þeirra?", reitir:[{teg:"tala"}], svar:[vs],
+      ab:"Reiknaðu " + vit.join(" + ") + ".", lina:vit.join(" + ") + " = " + vs});
+    s.push({spurn:"Hvaða tölu vantar til að summan verði " + T(summa) + "?", reitir:[{teg:"tala"}], svar:[x],
+      ab:"Dragðu " + vs + " frá " + T(summa) + ".", lina:T(summa) + " − " + vs + " = " + T(x), lok:true});
+    return s;
+  }
+
+  function haus(d){
+    var n = d.tolur.length;
+    if(d.teg === "tidast") return "Finndu tíðasta gildi talnanna.";
+    if(d.teg === "midja" || d.teg === "tvaer") return "Finndu miðgildi talnanna.";
+    if(d.teg === "medal") return d.spurn;
+    var vit = d.tolur.slice(0, -1), m = d.tolur.reduce(function(a, b){ return a + b; }, 0) / n;
+    return ORD[n] + " tölur hafa meðaltalið " + T(m) + ". " + (n === 3 ? "Tvær" : ORD[n - 1]) + " þeirra eru " + og(vit) + ". Hver er " + {3:"þriðja", 4:"fjórða", 5:"fimmta"}[n] + " talan?";
+  }
+
+  function mynd(d, k, buid){
+    var t = d.tolur, n = t.length;
+    if(d.teg === "medal") return buid ? {teg:"jofnun", gildi:t, medal:nam(t.reduce(function(a, b){ return a + b; }, 0) / n)} : {teg:"jofnun", gildi:t};
+    if(d.teg === "vantar") return {teg:"jofnun", gildi:buid ? t : t.slice(0, -1).concat(null), medal:nam(t.reduce(function(a, b){ return a + b; }, 0) / n)};
+    var rod = d.rod || [], radad = rod.map(function(i){ return t[i]; }), m = {teg:"talnaspjold", tolur:t.map(function(x){ return T(x, d.dec); }), rod:rod};
+    if(d.teg === "tidast" && buid) m.merkt = radad.map(function(x, i){ return i; }).filter(function(i){ return radad[i] === d.tid; });
+    if(d.teg === "midja" && buid){ m.merkt = [(n - 1) / 2]; m.strik = true; }
+    if(d.teg === "tvaer" && d.valid){ m.merkt = d.valid.slice().sort(stig); m.strik = d.valid.length === 2; }
+    return m;
+  }
+
+  SKREF({
+    titill:"Tíðasta gildi, miðgildi og meðaltal",
+    inngangur:"Raðaðu tölunum með því að smella á þær, finndu miðjuna og reiknaðu meðaltalið, eitt skref í einu.",
+    efni:EFNI, skrefin:skrefin, haus:haus, mynd:mynd,
+    samhengi:function(d){ return d.sam || ""; },
+    sjalfgefid:2, uppHlid:true,
+    tengill:function(){ return {texti:"Skoðaðu veggspjaldið „Tíðasta gildi, miðgildi og meðaltal“", slod:"veggspjald.html?v=midsaekni"}; },
+    forsidutengill:{texti:"Veggspjald: Tíðasta gildi, miðgildi og meðaltal", slod:"veggspjald.html?v=midsaekni"}
+  });
+})();
+</script>
+</body>
+</html>

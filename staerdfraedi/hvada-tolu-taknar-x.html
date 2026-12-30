@@ -9,7 +9,9 @@
 <link rel="stylesheet" href="reikningur.css">
 </head>
 <body class="fag-staerdfraedi">
-<div class="wrap">
+<script src="../efni.js"></script>
+<script src="kaflar.js"></script>
+<main class="wrap">
   <a class="heim" href="../index.html">← Forsíða</a>
 
   <!-- Upphafsskjár (teiknaður af leikjarammi.js) -->
@@ -57,7 +59,7 @@
 
   <!-- Lokaskjár (teiknaður af leikjarammi.js) -->
   <section id="lok" class="hidden"></section>
-</div>
+</main>
 
 
 <script src="myndbond.js"></script>
@@ -201,7 +203,7 @@
         function(){ var a = rnd(3, 9), b = rnd(11, 40); return {d:"x : " + a + " = " + b}; }
       ]; }},
     { id:"svarid", heiti:"x er svarið", lysing:"(25 + 5) : 5 = x",
-      reglur:["Hér er x eitt sér hægra megin við jafnaðarmerkið.", "Reiknaðu vinstri hliðina í réttri röð: svigar, margföldun og deiling, samlagning og frádráttur.", "Talan sem þú færð er x."],
+      reglur:["Hér er x eitt sér hægra megin við jöfnumerkið.", "Reiknaðu vinstri hliðina í réttri röð: svigar, margföldun og deiling, samlagning og frádráttur.", "Talan sem þú færð er x."],
       daemi:["(25 + 5) : 5 = x"],
       buatil:function(){ return [
         function(){ var c = rnd(2, 9), q = rnd(2, 9), a = rnd(1, c * q - 1); return {d:"(" + a + " + " + (c * q - a) + ") : " + c + " = x"}; },
@@ -244,7 +246,7 @@
         ];
       }},
     { id:"deilt", heiti:"Deilt með sviga", lysing:"48 : (x + 2) = 6",
-      reglur:["Hyldu svigann: 48 : ? = 6.", "Spurðu: 48 deilt með hvaða tölu er 6?", "Haltu svo áfram með það sem var inni í sviganum."],
+      reglur:["Hyldu svigann. Þá stendur 48 : ? = 6.", "Spurðu: 48 deilt með hvaða tölu er 6?", "Haltu svo áfram með það sem var inni í sviganum."],
       daemi:["48 : (x + 2) = 6"],
       buatil:function(){ return [
         function(){ var c = rnd(2, 9), m = rnd(3, 12), b = rnd(1, m - 2); return {d:(c * m) + " : (x + " + b + ") = " + c}; },
@@ -284,7 +286,7 @@
     var html = "<div class=\"jofnur med-skyringu\">" + J.linur.map(function(l, i){
       return rod(RK.teikna(l.v), RK.teikna(l.h), i === J.linur.length - 1 ? "svar-lina" : "", l.skyring || "");
     }).join("") + "</div>";
-    if(J.P) html += "<p class=\"profun-lina\"><b>Prófun:</b> " + J.P.linur.map(function(l){ return RK.texti(l); }).join(" = ") +
+    if(J.P) html += "<p class=\"profun-lina\"><b>Prófun</b><br>" + J.P.linur.map(function(l){ return RK.texti(l); }).join(" = ") +
                     " <span class=\"ok\">✓</span> Sama tala og hægra megin.</p>";
     return html;
   }
@@ -388,7 +390,7 @@
     var J = L.J;
     $("svarform").classList.add("hidden"); $("abendingTakki").classList.add("hidden");
     $("spurning").innerHTML = "Svarið er <span class=\"nidurstada\">x = " + T(J.x) + "</span>";
-    var texti = J.P ? "Prófun: " + T(RK.gildi(J.P.rot)) + " = " + T(J.upph.h.v) + ". Svarið x = " + T(J.x) + " er rétt!" :
+    var texti = J.P ? "Prófunin stemmir því að " + T(RK.gildi(J.P.rot)) + " = " + T(J.upph.h.v) + ". Svarið x = " + T(J.x) + " er rétt!" :
                 (L.villur === 0 ? "Vel gert! Engin villa." : "Vel gert! Þú kláraðir dæmið.");
     if(L.d.geyma) L.d.geyma.x = J.x;
     if(L.d.fyrra && L.d.fyrra.x !== undefined && L.d.fyrra.x !== J.x)

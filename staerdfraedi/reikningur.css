@@ -1,4 +1,4 @@
-/* Sameiginlegt útlit fyrir leikina „Forgangsröð reikniaðgerða“ og „Hvaða tölu táknar x?“ */
+/* Sameiginlegt útlit fyrir aðferðirnar „Forgangsröð reikniaðgerða“ og „Hvaða tölu táknar x?“ */
 .wrap{max-width:1180px}
 .hidden{display:none !important}
 
@@ -19,9 +19,9 @@
 .tk.sv{color:#6B3FA0}
 .opk{font:inherit;font-weight:700;color:var(--ink);background:var(--acc-bg);border:2px solid var(--acc-line);border-radius:10px;min-width:44px;min-height:44px;margin:0 .12em;cursor:pointer;padding:0 .2em}
 .opk:hover,.opk:focus-visible{background:var(--acc);border-color:var(--acc);color:#fff}
-.tk.nagr{background:#FFE7D6;border-radius:6px}
-.valid{border:3px dashed var(--acc);border-radius:10px;padding:0 .15em;background:#FFF4ED}
-.kassi{display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;height:1.3em;border:3px dashed var(--acc);border-radius:10px;color:var(--acc);background:#FFF4ED;margin:0 .12em}
+.tk.nagr{background:var(--acc-line);border-radius:6px}
+.valid{border:3px dashed var(--acc);border-radius:10px;padding:0 .15em;background:var(--acc-bg)}
+.kassi{display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;height:1.3em;border:3px dashed var(--acc);border-radius:10px;color:var(--acc);background:var(--acc-bg);margin:0 .12em}
 .hylkostur{font:inherit;font-weight:700;color:inherit;background:#fff;border:2px solid var(--line);border-radius:10px;padding:0 .15em;margin:0 .1em;cursor:pointer;min-height:44px}
 .hylkostur:hover,.hylkostur:focus-visible{border-color:var(--acc);background:var(--acc-bg)}
 .profun{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}
@@ -49,7 +49,7 @@
   .opk,.hylkostur{min-width:36px;min-height:40px}
 }
 
-/* Jöfnur: vinstri hlið = hægri hlið, jafnaðarmerkin í beinni línu */
+/* Jöfnur: vinstri hlið = hægri hlið, jöfnumerkin í beinni línu */
 .jofnur{display:grid;grid-template-columns:max-content max-content max-content;grid-auto-rows:minmax(58px,auto);column-gap:.3em;align-items:center;justify-content:start;font-size:30px;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
 .jofnur .v{justify-self:end;display:flex;align-items:center}
 .jofnur .j{color:var(--muted)}

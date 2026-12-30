@@ -25,23 +25,24 @@
 .opt{font:inherit;font-size:19px;text-align:left;min-height:60px;padding:14px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .opt:hover:not(:disabled){border-color:var(--acc)}
 .opt:disabled{cursor:default}
-.opt.wrong{border-color:var(--acc-line);background:var(--acc-bg);color:var(--acc-dark);text-decoration:line-through}
+.opt.wrong{border-color:var(--rangt-line);background:var(--rangt-bg);color:var(--rangt);text-decoration:line-through}
 .opt.right{border-color:var(--ok);background:var(--ok-bg);color:#14532D;font-weight:700}
 .opt.faded{opacity:.5}
 .mark{font-weight:700;flex:none}
 .answer-row{display:flex;gap:10px;flex-wrap:wrap}
 .answer-row input{font-family:'Andika',monospace;font-size:26px;font-weight:700;width:220px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;color:var(--ink);min-height:56px}
 .answer-row input.right{border-color:var(--ok);background:var(--ok-bg)}
-.answer-row input.wrong{border-color:var(--acc-line);background:var(--acc-bg)}
-.err{font-size:15px;color:var(--acc-dark);min-height:20px}
+.answer-row input.wrong{border-color:var(--rangt-line);background:var(--rangt-bg)}
+.err{font-size:15px;color:var(--rangt);min-height:20px}
 
 .fb{border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
 .fb.hint{background:var(--card);border:2px dashed var(--acc-line)}
 .fb.good{background:var(--ok-bg);border:1.5px solid var(--ok-line)}
-.fb.bad{background:var(--acc-bg);border:1.5px solid var(--acc-line)}
+.fb.bad{background:var(--card);border:1.5px solid var(--rangt-line)}
 .fb-title{margin:0;font-size:22px;font-weight:700}
 .fb.good .fb-title{color:#14532D}
-.fb.bad .fb-title,.fb.hint .fb-title{color:var(--acc-dark)}
+.fb.bad .fb-title{color:var(--rangt)}
+.fb.hint .fb-title{color:var(--acc-dark)}
 .fb-lines{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
 .visual{background:#fff;border:1px solid #E1E4EA;border-radius:12px;padding:14px;overflow-x:auto}
 
@@ -90,7 +91,7 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
 .status{font-weight:700;border-radius:999px;padding:3px 10px;font-size:14px;white-space:nowrap}
 .s1{background:var(--ok-bg);color:#14532D}
 .s2{background:#FEF6DD;color:#7A5200}
-.s3{background:var(--acc-bg);color:var(--acc-dark)}
+.s3{background:var(--rangt-bg);color:var(--rangt)}
 .table-wrap{overflow-x:auto}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .stat{border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
@@ -104,7 +105,9 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
 </style>
 </head>
 <body class="fag-staerdfraedi">
-<div class="wrap" id="wrap">
+<script src="../efni.js"></script>
+<script src="kaflar.js"></script>
+<main class="wrap" id="wrap">
 <a class="heim" href="../index.html">← Forsíða</a>
 
 <!-- Upphafsskjár (teiknaður af leikjarammi.js) -->
@@ -137,7 +140,7 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
 
 <!-- Niðurstöður (teiknaðar af leikjarammi.js) -->
 <section id="lok" class="hidden"></section>
-</div>
+</main>
 
 <script src="myndbond.js"></script>
 <script src="leikjarammi.js"></script>
@@ -191,13 +194,13 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
     { efni:"Tugabrot", tegund:"skrifa",
       texti:"Skrifaðu „þrír hundraðshlutar“ sem tugabrot.",
       tekid:["0,03",",03"],
-      abending:"Hundraðshlutar eru annað sætið aftan við kommuna.",
+      abending:"Hundraðshlutar eru í öðru sæti aftan við kommuna.",
       abMynd:{teg:"saeti", tolur:["0,00"], merkt:"Hundraðshlutar", tomt:true},
-      utskyring:["Tíundu eru fyrsta sætið aftan við kommu, hundraðshlutar annað sætið.","0,3 eru þrír tíundu en 0,03 eru þrír hundraðshlutar."],
+      utskyring:["Tíundu hlutar eru í fyrsta sæti aftan við kommuna og hundraðshlutar í öðru sæti.","0,3 eru þrír tíundu hlutar en 0,03 eru þrír hundraðshlutar."],
       mynd:{teg:"saeti", tolur:["0,03"], gildi:true, merkt:"Hundraðshlutar"} },
 
     { efni:"Tugabrot", tegund:"val",
-      texti:"Reiknaðu: 1 367,89 + 345,452 − 1 111,120",
+      texti:"Reiknaðu dæmið 1 367,89 + 345,452 − 1 111,120.",
       svor:["602,222","601,222","702,222","599,122"],
       rett:0,
       abending:"Settu dæmið upp þannig að komma sé beint undir kommu. Byrjaðu á samlagningunni.",
@@ -208,7 +211,7 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
         {titill:"2. Frádráttur", linur:["1713,342","1111,120"], adgerd:"−", svar:"602,222"}]} },
 
     { efni:"Tugabrot", tegund:"skrifa",
-      texti:"Reiknaðu: 4,5 + 2,15",
+      texti:"Reiknaðu dæmið 4,5 + 2,15.",
       tekid:["6,65"],
       abending:"Settu kommu beint undir kommu. Þú mátt bæta við núlli: 4,5 = 4,50.",
       abMynd:{teg:"uppsetning", blokkir:[{linur:["4,5","2,15"], adgerd:"+", fylla:true}]},
@@ -221,8 +224,8 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
       rett:0,
       abending:"Berðu tölurnar saman sæti fyrir sæti og byrjaðu vinstra megin.",
       abMynd:{teg:"saeti", tolur:["3,4","3,39"]},
-      utskyring:["Bættu við núlli svo tölurnar hafi jafn marga aukastafi: 3,40 og 3,39.","Einingarnar eru jafnar (3). Í tíundasætinu er 4 stærra en 3.","Þess vegna er 3,4 stærri."],
-      mynd:{teg:"saeti", tolur:["3,4","3,39"], fylla:true, merkt:"Tíundu"} },
+      utskyring:["Bættu við núlli svo tölurnar hafi jafn marga aukastafi: 3,40 og 3,39.","Einingarnar eru jafnar (3). Í tíundahlutasætinu er 4 stærra en 3.","Þess vegna er 3,4 stærri."],
+      mynd:{teg:"saeti", tolur:["3,4","3,39"], fylla:true, merkt:"Tíundu hlutar"} },
 
     { efni:"Negatífar tölur", tegund:"val",
       texti:"Um morguninn var hitinn 4 °C. Um kvöldið hafði kólnað um 7 °C. Hver var hitinn þá?",
@@ -242,7 +245,7 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
       mynd:{teg:"talnalina", min:-5, max:7, punktar:[{v:-3, texti:""},{v:5, texti:""}], bil:{fra:-3, til:5, texti:"8 skref"}} },
 
     { efni:"Negatífar tölur", tegund:"val",
-      texti:"Í hvaða röð er tölunum raðað frá minnstu til stærstu?",
+      texti:"Hvar eru tölurnar í stækkandi röð?",
       svor:["−5, −2, 0, 3","−2, −5, 0, 3","0, −2, −5, 3","3, 0, −2, −5"],
       rett:0,
       abending:"Hugsaðu þér tölurnar á talnalínu. Talan lengst til vinstri er minnst.",
@@ -260,22 +263,22 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
       mynd:{teg:"talnalina", min:12.8, max:12.9, skref:0.01, merkiHvert:5, aukastafir:2, punktar:[{v:12.839, texti:"12,839", merkt:true}]} },
 
     { efni:"Forgangsröð", tegund:"val",
-      texti:"Reiknaðu: 5 + 5 · 5",
+      texti:"Reiknaðu dæmið 5 + 5 · 5.",
       svor:["50","30","25","10"],
       rett:1,
-      abending:"Hvort reiknarðu fyrst, plús eða sinnum?",
+      abending:"Hvort reiknarðu fyrst, samlagninguna eða margföldunina?",
       utskyring:["Margföldun hefur forgang fram yfir samlagningu.","Fyrst 5 · 5 = 25, síðan 5 + 25 = 30."],
       mynd:{teg:"skref", linur:[{s:"5 + [5 · 5]", a:"Margföldun fyrst"},{s:"5 + 25", a:"Svo samlagning"},{s:"30"}]} },
 
     { efni:"Forgangsröð", tegund:"skrifa",
-      texti:"Reiknaðu: 20 − (4 + 6)",
+      texti:"Reiknaðu dæmið 20 − (4 + 6).",
       tekid:["10"],
       abending:"Hvað reiknarðu alltaf fyrst?",
       utskyring:["Svigar hafa alltaf forgang.","4 + 6 = 10, síðan 20 − 10 = 10."],
       mynd:{teg:"skref", linur:[{s:"20 − [(4 + 6)]", a:"Svigar fyrst"},{s:"20 − 10", a:"Svo frádráttur"},{s:"10"}]} },
 
     { efni:"Talnarunur", tegund:"skrifa",
-      texti:"Hvaða tölu vantar: 2, 5, 8, __, 14?",
+      texti:"Hvaða tölu vantar í talnarununa? 2 – 5 – 8 – __ – 14",
       tekid:["11"],
       abending:"Hve mikið stækkar talan í hverju skrefi?",
       abMynd:{teg:"runa", tolur:["2","5","8","?","14"], merki:["?","?","?","?"]},
@@ -316,7 +319,7 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
 
   /* ================= MYNDIR ================= */
   var INT_NAMES = ["Einingar","Tugir","Hundruð","Þúsundir","Tugþúsundir","Hundruð þúsunda","Milljónir"];
-  var DEC_NAMES = ["Tíundu","Hundraðshlutar","Þúsundustu"];
+  var DEC_NAMES = ["Tíundu hlutar","Hundraðshlutar","Þúsundustu hlutar"];
 
   function myndSaeti(m){
     var rows = m.tolur.map(function(t){ var p = t.split(","); return {i:p[0], d:p[1] || ""}; });
@@ -467,7 +470,7 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
   /* ================= UPPRIFJUN =================
      Birtist á undan fyrstu spurningu í hverju efni. Nemandinn getur opnað hana aftur. */
   var UPPRIFJUN = {
-    "Sætisgildi":{atridi:["Hver tölustafur hefur gildi eftir því í hvaða sæti hann er.","Sætin frá hægri: einingar, tugir, hundruð, þúsundir, tugþúsundir …","Aftan við kommu: tíundu, hundraðshlutar, þúsundustu."],
+    "Sætisgildi":{atridi:["Hver tölustafur hefur gildi eftir því í hvaða sæti hann er.","Sætin frá hægri: einingar, tugir, hundruð, þúsundir, tugþúsundir …","Aftan við kommu: tíundu hlutar, hundraðshlutar, þúsundustu hlutar."],
       mynd:{teg:"saeti", tolur:["5307,24"], gildi:true, merkt:"Hundruð"}},
     "Tugabrot":{atridi:["Þegar tugabrot eru lögð saman eða dregin frá er komma sett beint undir kommu.","Það má bæta núlli aftast við aukastafina án þess að talan breytist: 3,7 = 3,70.","Þegar tugabrot eru borin saman er byrjað vinstra megin og borið saman sæti fyrir sæti."],
       mynd:{teg:"uppsetning", blokkir:[{linur:["3,7","1,25"], adgerd:"+", svar:"4,95", fylla:true}]}},
@@ -531,7 +534,9 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
     $("feedback").innerHTML = "";
     $("nextRow").classList.add("hidden");
     $("inputErr").textContent = "";
-    $("btnHint").classList.remove("hidden");
+    /* Í æfingu fyrir kaflapróf er hvorki ábending né upprifjun */
+    $("btnHint").classList.toggle("hidden", game.prof);
+    $("btnRecap").classList.toggle("hidden", game.prof);
     $("btnHint").disabled = false;
     if(q.tegund === "val"){
       $("answerForm").classList.add("hidden");
@@ -580,7 +585,7 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
     if(c.done) return;
     c.tries++;
     if(ok){ finish(true, btn); return; }
-    if(c.tries < 2){
+    if(c.tries < 2 && !game.prof){
       if(btn){ btn.classList.add("wrong"); btn.disabled = true; btn.querySelector(".mark").textContent = "✗"; }
       else { $("answer").className = "wrong"; $("answer").select(); }
       showHint("Ekki alveg. Reyndu aftur!");
@@ -595,7 +600,7 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
     var status = ok ? ((c.tries === 1 && !c.hint) ? 1 : 2) : 3;
     game.results.push({q:q, status:status});
     RAMMI.skra(efniId(q.efni), status === 1);
-    var rettTexti = q.tegund === "val" ? q.svor[q.rett] : q.tekid[0];
+    var rettTexti = q.tegund === "val" ? RAMMI.svarITexta(q.svor[q.rett]) : q.tekid[0];
     if(q.tegund === "val"){
       Array.prototype.forEach.call($("options").children, function(b){
         var k = Number(b.dataset.k);
@@ -633,12 +638,14 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
   function showEnd(){
     var r = game.results, c = {1:0, 2:0, 3:0};
     r.forEach(function(x){ c[x.status]++; });
-    var stats = "<div class=\"stats\">" + [1,2,3].map(function(s){
-      return "<div class=\"stat " + STATUS[s][1] + "\"><b>" + c[s] + "</b><span>" + STATUS[s][0] + "</span></div>";
+    /* Í æfingu fyrir kaflapróf er ein tilraun í hverri spurningu: rétt eða ekki rétt */
+    var ST = game.prof ? {1:["Rétt","s1"], 3:STATUS[3]} : STATUS;
+    var stats = "<div class=\"stats\">" + Object.keys(ST).map(function(s){
+      return "<div class=\"stat " + ST[s][1] + "\"><b>" + c[s] + "</b><span>" + ST[s][0] + "</span></div>";
     }).join("") + "</div>";
     var tafla = "<div class=\"card stack\"><h2 style=\"margin:0\">Allar spurningarnar</h2><div class=\"table-wrap\"><table class=\"res-table\">" +
       "<thead><tr><th>Efni</th><th>Spurning</th><th>Niðurstaða</th></tr></thead><tbody>" + r.map(function(x){
-        return "<tr><td>" + x.q.efni + "</td><td>" + x.q.texti + "</td><td><span class=\"status " + STATUS[x.status][1] + "\">" + STATUS[x.status][0] + "</span></td></tr>";
+        return "<tr><td>" + x.q.efni + "</td><td>" + x.q.texti + "</td><td><span class=\"status " + ST[x.status][1] + "\">" + ST[x.status][0] + "</span></td></tr>";
       }).join("") + "</tbody></table></div></div>";
     var erfitt = c[2] + c[3] > 0, hnappar = [];
     if(erfitt) hnappar.push({texti:"Æfa aftur það sem var erfitt", adal:true, smellt:function(){
@@ -654,7 +661,7 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
   }
 
   /* ================= ÆFING FYRIR KAFLAPRÓF =================
-     Ein til tvær spurningar úr hverju efni, í sömu röð og í kaflanum, án upprifjunar. */
+     Ein til tvær spurningar úr hverju efni, í sömu röð og í kaflanum. Ein tilraun í hverri spurningu, engar ábendingar og engin upprifjun. */
   var VS_TENGLAR = {"Námundun": ["namundun", "Námundun og slumpreikningur"], "Forgangsröð": ["forgangsrod", "Forgangsröð reikniaðgerða"], "Talnarunur": ["talnarunur", "Talnarunur"], "Negatífar tölur": ["negatifar", "Negatífar tölur"], "Sætisgildi": ["tugakerfid", "Tugakerfið og sætisgildi"]};
   function profList(){
     var out = [];
@@ -672,7 +679,7 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
       h = "<h2 style=\"margin:0\">Efni sem þú ættir að rifja upp</h2><div class=\"row\">" + veik.map(function(e){ return "<span class=\"tag\">" + e + "</span>"; }).join("") + "</div>" +
           "<p class=\"muted\">Æfðu öll dæmin í þessum efnum. Upprifjunin birtist á undan hverju efni.</p><div class=\"row\"><button class=\"btn acc\" id=\"btnVeik\">Æfa þessi efni</button></div>";
     } else {
-      h = "<h2 style=\"margin:0\">Vel gert!</h2><p>Þú svaraðir öllum spurningunum rétt í fyrstu tilraun.</p>";
+      h = "<h2 style=\"margin:0\">Vel gert!</h2><p>Þú svaraðir öllum spurningunum rétt.</p>";
     }
     return {html:"<div class=\"card stack\" style=\"max-width:760px\">" + h + "</div>", veik:veik};
   }

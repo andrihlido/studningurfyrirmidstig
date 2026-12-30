@@ -124,7 +124,7 @@
       else if(n.t === "x") s = "<span class=\"tk ox\" data-t=\"" + (t++) + "\">x</span>";
       else {
         var vinstri = f(n.a);
-        var op = o.takkar ? "<button type=\"button\" class=\"tk opk\" data-id=\"" + n.id + "\" data-t=\"" + (t++) + "\" aria-label=\"Reikna þennan hluta: " + texti(n) + "\">" + n.o + "</button>"
+        var op = o.takkar ? "<button type=\"button\" class=\"tk opk\" data-id=\"" + n.id + "\" data-t=\"" + (t++) + "\" aria-label=\"Reikna hlutann " + texti(n) + "\">" + n.o + "</button>"
                           : "<span class=\"tk op\" data-t=\"" + (t++) + "\">" + n.o + "</span>";
         var haegri = f(n.b);
         s = vinstri + op + haegri;

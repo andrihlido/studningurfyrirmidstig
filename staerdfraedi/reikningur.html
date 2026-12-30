@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Æfingapróf: Reikningur</title>
+<link rel="stylesheet" href="../sameiginlegt.css">
+<link rel="stylesheet" href="leikjarammi.css">
+<style>
+.wrap{max-width:900px}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--acc);border-radius:999px;transition:width .3s}
+.tag{align-self:flex-start;background:var(--acc-bg);color:var(--acc-dark);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700}
+.question{margin:0;font-size:26px;line-height:1.4}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{font:inherit;font-size:20px;text-align:left;min-height:60px;padding:12px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.opt.wrong{border-color:var(--rangt-line);background:var(--rangt-bg);color:var(--rangt);text-decoration:line-through}
+.opt.right{border-color:var(--ok);background:var(--ok-bg);color:#14532D;font-weight:700}
+.opt.faded{opacity:.5}
+.mark{font-weight:700;flex:none}
+.answer-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.reitir{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.reitir input{font-family:'Andika',sans-serif;font-size:26px;font-weight:700;width:150px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;color:var(--ink);min-height:56px;text-align:center}
+.reitir input.stutt{width:96px}
+.reitir input.right{border-color:var(--ok);background:var(--ok-bg)}
+.reitir input.wrong{border-color:var(--rangt-line);background:var(--rangt-bg)}
+.reitir .eining{font-size:24px;font-weight:700;color:var(--muted)}
+.reitir .milli{font-size:20px;color:var(--muted);padding:0 4px}
+.err{font-size:15px;color:var(--rangt);min-height:20px}
+.brotreitur{display:inline-flex;flex-direction:column;align-items:center;gap:5px}
+.reitir .brotreitur input{width:86px;min-height:46px;padding:4px 8px;font-size:24px}
+.brotreitur .lina{display:block;width:100%;height:3px;background:var(--ink);border-radius:2px}
+.opt .frac,.fb-lines .frac{font-size:1em}
+@media (min-width:700px){ #qVisual .mynd{zoom:1.3} }
+.reitir input.heil{width:76px}
+
+.fb{border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.fb.hint{background:var(--card);border:2px dashed var(--acc-line)}
+.fb.good{background:var(--ok-bg);border:1.5px solid var(--ok-line)}
+.fb.bad{background:var(--card);border:1.5px solid var(--rangt-line)}
+.fb-title{margin:0;font-size:22px;font-weight:700}
+.fb.good .fb-title{color:#14532D}
+.fb.bad .fb-title{color:var(--rangt)}
+.fb.hint .fb-title{color:var(--acc-dark)}
+.fb-lines{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.fb-lines a{color:var(--acc-dark);font-weight:700}
+.visual{background:#fff;border:1px solid #E1E4EA;border-radius:12px;padding:14px;overflow-x:auto;display:flex;flex-direction:column;gap:14px;align-items:center}
+.visual svg{display:block;max-width:100%;height:auto}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 2px;font-size:.85em}
+.frac span:first-child{border-bottom:2px solid currentColor;padding:0 3px 2px}
+.frac span:last-child{padding:2px 3px 0}
+
+.next-row{display:flex;justify-content:flex-end}
+table.res-table{border-collapse:collapse;width:100%;font-size:17px}
+.res-table th,.res-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.res-table th{font-size:15px;color:var(--muted)}
+.status{font-weight:700;border-radius:999px;padding:3px 10px;font-size:14px;white-space:nowrap}
+.s1{background:var(--ok-bg);color:#14532D}
+.s2{background:#FEF6DD;color:#7A5200}
+.s3{background:var(--rangt-bg);color:var(--rangt)}
+.table-wrap{overflow-x:auto}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.stat b{font-size:32px;line-height:1.1}
+
+@media (max-width:760px){
+  .options{grid-template-columns:minmax(0,1fr)}
+  .question{font-size:22px}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .reitir input{width:120px;font-size:22px}
+}
+</style>
+</head>
+<body class="fag-staerdfraedi">
+<script src="../efni.js"></script>
+<script src="kaflar.js"></script>
+<main class="wrap">
+<a class="heim" href="../index.html">← Forsíða</a>
+
+<!-- Upphafsskjár (teiknaður af leikjarammi.js) -->
+<section id="upphaf"></section>
+
+<!-- Leikjaskjár -->
+<section id="leikur" class="hidden">
+  <div class="stack">
+    <div class="row" style="justify-content:space-between">
+      <p class="muted" id="progress"></p>
+      <button class="btn ghost" id="btnQuit">Hætta</button>
+    </div>
+    <div class="bar" aria-hidden="true"><span id="barFill" style="width:0%"></span></div>
+    <div class="card stack" id="qCard">
+      <span class="tag" id="qTopic"></span>
+      <p class="question" id="qText"></p>
+      <div id="qVisual"></div>
+      <div class="options" id="options"></div>
+      <form class="answer-row hidden" id="answerForm" autocomplete="off">
+        <div class="reitir" id="reitir"></div>
+        <button class="btn acc" type="submit">Athuga</button>
+      </form>
+      <p class="err" id="inputErr" role="status"></p>
+      <div class="row"><button class="btn ghost" id="btnHint">Fá ábendingu</button><button class="btn ghost" id="btnRecap">Upprifjun</button></div>
+    </div>
+    <div id="feedback" aria-live="polite"></div>
+    <div class="next-row hidden" id="nextRow"><button class="btn acc" id="btnNext">Næsta spurning</button></div>
+  </div>
+</section>
+
+<!-- Niðurstöður (teiknaðar af leikjarammi.js) -->
+<section id="lok" class="hidden"></section>
+</main>
+
+<script src="myndir.js"></script>
+<script src="myndbond.js"></script>
+<script src="leikjarammi.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ================= SPURNINGABANKI =================
+     tegund: "val" (fjölval) eða "skrifa" (nemandi skrifar tölu eða formúlu)
+     Í "skrifa": eining er skrifuð aftan við reitinn og tekid eru svör sem eru tekin gild.
+     reitir og tekid: [[…],[…]] ef svarið er í tveimur reitum, t.d. svar og afgangur.
+     lyklar: "text" – venjulegt lyklaborð í síma (fyrir mínusmerki og formúlur)
+     syna: mynd sem fylgir spurningunni · abMynd: mynd í ábendingu · mynd: mynd í útskýringu (má vera listi) */
+  var EFNI = ["Prósentureikningur","Námundun og slumpreikningur","Samlagning og frádráttur","Margföldun","Deiling","Negatífar tölur","Svigar í reikningi","Dæmi með mörgum liðum","Reiknireglur","Formúlur í töflureikni"];
+  var AFG = [{eining:"og"},{eining:"afgangs"}];
+  function tafla4(d3, d4, merkt, ljos){
+    return {teg:"toflureiknir", dalkar:["A","B","C","D"], radir:["Kökubasar",["Dagur","Tekjur","Gjöld","Hagnaður"],["Mánud.","5 400","2 100",d3],["Þriðjud.","4 800","1 900",d4]], merkt:merkt, ljos:ljos || []};
+  }
+  function hiti(d4){
+    return {teg:"toflureiknir", dalkar:["A","B","C","D"], radir:["Hitastigið mælt í °C",["Dagur","Að morgni","Síðdegis","Mismunur"],["Mánud.","4","9","=C3−B3"],["Þriðjud.","−3","6",d4]], merkt:["D4"], ljos:d4 ? ["B4","C4"] : []};
+  }
+
+  /* Röð: efni fyrir efni, auðveldast fyrst og erfiðast síðast */
+  var SPURNINGAR = [
+    /* ---------- Prósentureikningur ---------- */
+    { efni:"Prósentureikningur", tegund:"skrifa", eining:"kr.",
+      texti:"Hvað er 1% af 600 kr.?",
+      tekid:["6"], svar:"6 kr.",
+      abending:"1% er einn hundraðshluti. Deildu 600 með 100.",
+      utskyring:["1% er {600/100} = 6 kr."],
+      mynd:{teg:"prosentunet", eitt:"1% er 6 kr."} },
+
+    { efni:"Prósentureikningur", tegund:"skrifa", eining:"kr.",
+      texti:"Tímarit kostar venjulega 700 kr. Það er selt með 20% afslætti. Hvað kostar tímaritið á útsölunni?",
+      syna:{teg:"strimill", n:10, litad:[8,9], lit:"raud", ofan:[{vid:0,t:"0"},{vid:10,t:"700"}], nedan:[{vid:0,t:"0%"},{vid:10,t:"100%"}], breidd:380},
+      tekid:["560"], svar:"560 kr.",
+      abending:"10% af 700 kr. er 70 kr. Finndu 20% og dragðu afsláttinn frá verðinu.",
+      utskyring:["10% er 70 kr. og 20% er 2 · 70 = 140 kr.","Tímaritið kostar 700 − 140 = 560 kr."] },
+
+    { efni:"Prósentureikningur", tegund:"skrifa", eining:"kr.",
+      texti:"Viðgerð á síma kostar 6 000 kr. Auk þess þarf að borga 25% virðisaukaskatt. Hvað kostar viðgerðin samtals?",
+      tekid:["7500"], svar:"7 500 kr.",
+      abending:"Finndu fyrst 25% af 6 000 kr. Skatturinn bætist við verðið.",
+      utskyring:["1% er 60 kr. og 25% er 25 · 60 = 1 500 kr.","Viðgerðin kostar 6 000 + 1 500 = 7 500 kr."],
+      mynd:{teg:"strimill", n:5, litad:[4], lit:"raud", ofan:[{vid:0,t:"0"},{vid:4,t:"6 000"},{vid:5,t:"7 500"}], nedan:[{vid:0,t:"0%"},{vid:4,t:"100%"},{vid:5,t:"125%"}], breidd:400} },
+
+    { efni:"Prósentureikningur", tegund:"skrifa", eining:"%",
+      texti:"Eva skaut 40 sinnum á körfuna og hitti 18 sinnum. Hver var skotnýting hennar í prósentum?",
+      tekid:["45"], svar:"45%",
+      abending:"Skrifaðu almennt brot, 18 af 40. Breyttu því svo í hundraðshluta.",
+      utskyring:["18 af 40 = {18/40} = {9/20}","{9/20} = {9 · 5/20 · 5} = {45/100} = 45%"] },
+
+    { efni:"Prósentureikningur", tegund:"skrifa", eining:"%",
+      texti:"Skór kosta venjulega 8 000 kr. Óskar fær þá á 6 000 kr. Hve mörg prósent er afslátturinn?",
+      tekid:["25"], svar:"25%",
+      abending:"Finndu fyrst afsláttinn í krónum. Hve stór hluti er hann af 8 000 kr.?",
+      utskyring:["Afslátturinn er 8 000 − 6 000 = 2 000 kr.","{2 000/8 000} = {1/4} = 25%"],
+      mynd:{teg:"strimill", n:4, litad:[3], lit:"raud", ofan:[{vid:0,t:"0"},{vid:3,t:"6 000"},{vid:4,t:"8 000"}], nedan:[{vid:0,t:"0%"},{vid:3,t:"75%"},{vid:4,t:"100%"}], breidd:380} },
+
+    { efni:"Prósentureikningur", tegund:"skrifa", eining:"%",
+      texti:"Hve mörg prósent eru 300 m af 2 km?",
+      tekid:["15"], svar:"15%",
+      abending:"Notaðu sömu mælieiningu fyrir báðar tölurnar. 2 km = 2 000 m.",
+      utskyring:["2 km = 2 000 m","{300/2 000} = {15/100} = 15%"] },
+
+    { efni:"Prósentureikningur", tegund:"skrifa", eining:"km",
+      texti:"Rúta hefur ekið 60 km. Það eru 30% af leiðinni. Hve löng er öll leiðin?",
+      tekid:["200"], svar:"200 km",
+      abending:"30% eru 60 km. Hve margir kílómetrar eru þá 10%?",
+      utskyring:["30% eru 60 km og 10% er þriðjungurinn af 30%.","60 : 3 = 20 km","100% eru 10 · 20 = 200 km."],
+      mynd:{teg:"strimill", n:10, litad:3, lit:"bla", ofan:[{vid:0,t:"0"},{vid:3,t:"60 km"},{vid:10,t:"200 km"}], nedan:[{vid:0,t:"0%"},{vid:3,t:"30%"},{vid:10,t:"100%"}], breidd:400} },
+
+    /* ---------- Námundun og slumpreikningur ---------- */
+    { efni:"Námundun og slumpreikningur", tegund:"skrifa",
+      texti:"Námundaðu 3 271 að næsta hundraði.",
+      tekid:["3300"], svar:"3 300",
+      abending:"Skoðaðu tölustafinn strax á eftir hundruðunum. Hann er 7.",
+      utskyring:["Á eftir hundruðunum kemur 7. Þá er námundað upp.","3 271 ≈ 3 300"],
+      mynd:{teg:"talnalina", fra:3200, til:3300, bil:10, merkiHvert:50, merki:[3271], merkiTexti:["3 271"], w:360} },
+
+    { efni:"Námundun og slumpreikningur", tegund:"skrifa",
+      texti:"Námundaðu 0,83 að næsta tíunda hluta.",
+      tekid:["0,8"], svar:"0,8",
+      abending:"Skoðaðu tölustafinn strax á eftir tíundu hlutunum. Hann er 3.",
+      utskyring:["Á eftir tíundu hlutunum kemur 3. Þá er námundað niður.","0,83 ≈ 0,8"],
+      mynd:{teg:"talnalina", fra:80, til:90, bil:1, deilir:100, aukastafir:2, merkiHvert:5, merki:[83], merkiTexti:["0,83"], w:340} },
+
+    { efni:"Námundun og slumpreikningur", tegund:"skrifa", eining:"m",
+      texti:"Námundaðu 236 cm að næsta heila metra.",
+      tekid:["2"], svar:"2 m",
+      abending:"Breyttu fyrst í metra. 236 cm = 2,36 m.",
+      utskyring:["236 cm = 2,36 m","Á eftir einingunum kemur 3. Þá er námundað niður.","2,36 m ≈ 2 m"] },
+
+    { efni:"Námundun og slumpreikningur", tegund:"skrifa",
+      texti:"Námundaðu hverja tölu að næstu heilu tölu og reiknaðu síðan dæmið 4,8 + 7,3 + 2,6.",
+      tekid:["15"], svar:"15",
+      abending:"4,8 ≈ 5. Námundaðu hinar tölurnar á sama hátt og leggðu svo saman.",
+      utskyring:["4,8 ≈ 5 og 7,3 ≈ 7 og 2,6 ≈ 3","5 + 7 + 3 = 15"] },
+
+    { efni:"Námundun og slumpreikningur", tegund:"val",
+      texti:"Í rútu eru 52 sæti. Um það bil hve margir komast í 19 rútur?",
+      svor:["1 000","100","500","10 000"], rett:0,
+      abending:"Námundaðu báðar tölurnar. 52 ≈ 50 og 19 ≈ 20.",
+      utskyring:["52 ≈ 50 og 19 ≈ 20","50 · 20 = 1 000"] },
+
+    { efni:"Námundun og slumpreikningur", tegund:"val",
+      texti:"Á velli voru 41 900 sæti en nú eru þau 28 200. Um það bil hve mörgum sætum var fækkað?",
+      svor:["14 000","1 400","24 000","70 000"], rett:0,
+      abending:"Námundaðu báðar tölurnar að næsta þúsundi og dragðu frá.",
+      utskyring:["41 900 ≈ 42 000 og 28 200 ≈ 28 000","42 000 − 28 000 = 14 000"] },
+
+    { efni:"Námundun og slumpreikningur", tegund:"val",
+      texti:"Peysa kostar 3 980 kr. Á útsölunni er verðið lækkað um 25%. Um það bil hvað kostar peysan á útsölunni?",
+      svor:["3 000 kr.","1 000 kr.","2 000 kr.","3 900 kr."], rett:0,
+      abending:"3 980 ≈ 4 000. Hvað er 25%, eða fjórðungur, af 4 000?",
+      utskyring:["3 980 ≈ 4 000","25% af 4 000 er 4 000 : 4 = 1 000","4 000 − 1 000 = 3 000. Peysan kostar um það bil 3 000 kr."] },
+
+    /* ---------- Samlagning og frádráttur ---------- */
+    { efni:"Samlagning og frádráttur", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 30 000 + 5 000 + 700 + 4.",
+      tekid:["35704"], svar:"35 704",
+      abending:"Hugsaðu um sætin. Hér eru engir tugir.",
+      utskyring:["3 tugþúsundir, 5 þúsundir, 7 hundruð, 0 tugir og 4 einingar.","Talan er 35 704."] },
+
+    { efni:"Samlagning og frádráttur", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 2 874 + 1 653.",
+      tekid:["4527"], svar:"4 527",
+      abending:"Settu dæmið upp og byrjaðu á einingunum. Mundu að geyma.",
+      utskyring:["4 + 3 = 7 einingar.","7 + 5 = 12 tugir. Við skrifum 2 og geymum 1 hundrað.","1 + 8 + 6 = 15 hundruð. Við skrifum 5 og geymum 1 þúsund.","1 + 2 + 1 = 4 þúsund."],
+      mynd:{teg:"lodrett", a:"2874", b:"1653", adgerd:"+", svar:"4527", geymt:{2:"1",3:"1"}} },
+
+    { efni:"Samlagning og frádráttur", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 7 352 − 2 814.",
+      tekid:["4538"], svar:"4 538",
+      abending:"Við getum ekki dregið 4 frá 2. Taktu 1 tug til láns.",
+      utskyring:["Við tökum 1 tug til láns. 12 − 4 = 8 einingar.","4 − 1 = 3 tugir.","Við tökum 1 þúsund til láns. 13 − 8 = 5 hundruð.","6 − 2 = 4 þúsund."],
+      mynd:{teg:"lodrett", a:"7352", b:"2814", adgerd:"−", svar:"4538", geymt:{0:"10",2:"10"}, lan:[1,3]} },
+
+    { efni:"Samlagning og frádráttur", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 4 000 − 1 275.",
+      tekid:["2725"], svar:"2 725",
+      abending:"Það er gott að telja upp frá 1 275. Farðu fyrst upp í 1 300, svo 2 000 og loks 4 000.",
+      utskyring:["Frá 1 275 upp í 1 300 eru 25.","Frá 1 300 upp í 2 000 eru 700.","Frá 2 000 upp í 4 000 eru 2 000.","25 + 700 + 2 000 = 2 725"] },
+
+    { efni:"Samlagning og frádráttur", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 13,6 + 8,75.",
+      tekid:["22,35"], svar:"22,35",
+      abending:"Skrifaðu 13,6 sem 13,60 og hafðu kommu undir kommu.",
+      utskyring:["13,6 = 13,60","13,60 + 8,75 = 22,35"],
+      mynd:{teg:"lodrett", a:"13,60", b:"8,75", adgerd:"+", svar:"22,35", geymt:{2:"1",3:"1"}, vidbot:[1,0]} },
+
+    { efni:"Samlagning og frádráttur", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 20 − 7,45.",
+      tekid:["12,55"], svar:"12,55",
+      abending:"Teldu upp frá 7,45. Farðu fyrst upp í 8 og svo upp í 20.",
+      utskyring:["Frá 7,45 upp í 8 eru 0,55.","Frá 8 upp í 20 eru 12.","0,55 + 12 = 12,55"] },
+
+    { efni:"Samlagning og frádráttur", tegund:"val",
+      texti:"Veldu rétt merki. 1 300 + 29 __ 1 290 + 39",
+      svor:["=","&lt;","&gt;"], rett:0,
+      abending:"Þú þarft ekki að reikna dæmin. Berðu saman tölurnar, 1 300 og 1 290 annars vegar og 29 og 39 hins vegar.",
+      utskyring:["1 290 er 10 minna en 1 300 og 39 er 10 meira en 29.","Þess vegna hafa dæmin sama svar, 1 300 + 29 = 1 290 + 39."] },
+
+    { efni:"Samlagning og frádráttur", tegund:"skrifa",
+      texti:"Hvaða tölu táknar _x_? _x_ + 25,5 = 60",
+      tekid:["34,5"], svar:"34,5",
+      abending:"Hvað þarf að bæta við 25,5 til að fá 60?",
+      utskyring:["60 − 25,5 = 34,5","34,5 + 25,5 = 60, svo að svarið er rétt."] },
+
+    /* ---------- Margföldun ---------- */
+    { efni:"Margföldun", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 240 · 10.",
+      tekid:["2400"], svar:"2 400",
+      abending:"Hver tölustafur færist um eitt sæti til vinstri.",
+      utskyring:["240 · 10 = 2 400"] },
+
+    { efni:"Margföldun", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 9 · 60.",
+      tekid:["540"], svar:"540",
+      abending:"60 = 6 · 10. Reiknaðu fyrst 9 · 6.",
+      utskyring:["9 · 60 = 9 · 6 · 10 = 54 · 10 = 540"] },
+
+    { efni:"Margföldun", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 27 · 4.",
+      tekid:["108"], svar:"108",
+      abending:"Bútaðu 27 niður í 20 + 7.",
+      utskyring:["20 · 4 = 80 og 7 · 4 = 28","80 + 28 = 108"],
+      mynd:{teg:"rudunet", a:[20,7], b:[4]} },
+
+    { efni:"Margföldun", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 23 · 45.",
+      tekid:["1035"], svar:"1 035",
+      abending:"Teiknaðu rúðunet með fjórum reitum. 23 = 20 + 3 og 45 = 40 + 5.",
+      utskyring:["800 + 120 + 100 + 15 = 1 035"],
+      mynd:{teg:"rudunet", a:[20,3], b:[40,5]} },
+
+    { efni:"Margföldun", tegund:"skrifa", eining:"kr.",
+      texti:"Einn blýantur kostar 65 kr. Hvað kosta 32 blýantar?",
+      tekid:["2080"], svar:"2 080 kr.",
+      abending:"Reiknaðu 32 · 65. Bútaðu tölurnar niður í tugi og einingar.",
+      utskyring:["30 blýantar kosta 30 · 65 = 1 950 kr.","2 blýantar kosta 2 · 65 = 130 kr.","1 950 + 130 = 2 080 kr."],
+      mynd:{teg:"rudunet", a:[60,5], b:[30,2]} },
+
+    { efni:"Margföldun", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 0,6 · 0,9.",
+      tekid:["0,54"], svar:"0,54",
+      abending:"Tíundu hlutar sinnum tíundu hlutar verða hundraðshlutar.",
+      utskyring:["6 · 9 = 54","0,6 · 0,9 eru 54 hundraðshlutar. Það er 0,54."],
+      mynd:{teg:"flatarmal", a:9, b:6} },
+
+    { efni:"Margföldun", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 1,7 · 0,4.",
+      tekid:["0,68"], svar:"0,68",
+      abending:"Reiknaðu fyrst 17 · 4. Hvar á komman að vera?",
+      utskyring:["17 · 4 = 68","Tíundu hlutar sinnum tíundu hlutar verða hundraðshlutar. 68 hundraðshlutar eru 0,68."] },
+
+    { efni:"Margföldun", tegund:"skrifa",
+      texti:"Með hvaða tölu þarf að margfalda 8 til að fá 20?",
+      tekid:["2,5"], svar:"2,5",
+      abending:"8 · 2 = 16 og 8 · 3 = 24. Talan er á milli 2 og 3.",
+      utskyring:["8 · 2 = 16. Þá vantar 4, sem er helmingurinn af 8.","8 · 2,5 = 20"] },
+
+    /* ---------- Deiling ---------- */
+    { efni:"Deiling", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 350 : 10.",
+      tekid:["35"], svar:"35",
+      abending:"Hver tölustafur færist um eitt sæti til hægri.",
+      utskyring:["350 : 10 = 35"] },
+
+    { efni:"Deiling", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 852 : 6.",
+      tekid:["142"], svar:"142",
+      abending:"Byrjaðu á hundruðunum. 6 · 100 = 600.",
+      utskyring:["6 · 100 = 600 og 852 − 600 = 252","6 · 40 = 240 og 252 − 240 = 12","6 · 2 = 12","100 + 40 + 2 = 142"],
+      mynd:{teg:"deiling", tala:"852", deilir:6, skref:[100,40,2]} },
+
+    { efni:"Deiling", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 320 : 40.",
+      tekid:["8"], svar:"8",
+      abending:"Í deilingardæmi má deila í báðar tölurnar með 10.",
+      utskyring:["320 : 40 = 32 : 4 = 8"] },
+
+    { efni:"Deiling", tegund:"skrifa", reitir:AFG,
+      texti:"Reiknaðu dæmið 1 325 : 4. Skráðu svarið og afganginn.",
+      tekid:[["331"],["1"]], svar:"331 og 1 afgangs",
+      abending:"4 · 300 = 1 200. Dragðu frá og haltu áfram með það sem eftir er.",
+      utskyring:["4 · 300 = 1 200 og 1 325 − 1 200 = 125","4 · 30 = 120 og 125 − 120 = 5","4 · 1 = 4 og 5 − 4 = 1","Svarið er 331 og 1 afgangs."],
+      mynd:{teg:"deiling", tala:"1325", deilir:4, skref:[300,30,1]} },
+
+    { efni:"Deiling", tegund:"skrifa", reitir:AFG,
+      texti:"Reiknaðu dæmið 110 : 24. Skráðu svarið og afganginn.",
+      tekid:[["4"],["14"]], svar:"4 og 14 afgangs",
+      abending:"Prófaðu hvort 24 kemst 4 eða 5 sinnum í 110.",
+      utskyring:["24 · 4 = 96 og 24 · 5 = 120, sem er of mikið.","110 − 96 = 14","Svarið er 4 og 14 afgangs."],
+      mynd:{teg:"deiling", tala:"110", deilir:24, skref:[4]} },
+
+    { efni:"Deiling", tegund:"skrifa", eining:"kr.",
+      texti:"Í poka eru 3 kg af eplum. Pokinn kostar 1 170 kr. Hvert er kílóverðið?",
+      tekid:["390"], svar:"390 kr.",
+      abending:"Skiptu verðinu í 3 jafna hluta.",
+      utskyring:["1 170 : 3 = 390","Eitt kíló kostar 390 kr."],
+      mynd:{teg:"deiling", tala:"1170", deilir:3, skref:[300,90]} },
+
+    { efni:"Deiling", tegund:"skrifa", eining:"bútar",
+      texti:"Kaðall er 12 m langur. Honum er skipt í 0,5 m langa búta. Hve margir verða bútarnir?",
+      tekid:["24"], svar:"24 bútar",
+      abending:"Hve margir hálfs metra bútar fást úr 1 m?",
+      utskyring:["Úr hverjum metra fást 2 bútar. Þá fást 12 · 2 = 24 bútar.","Það má líka margfalda báðar tölurnar með 10. Þá verður dæmið 120 : 5 = 24."] },
+
+    /* ---------- Negatífar tölur ---------- */
+    { efni:"Negatífar tölur", tegund:"skrifa", lyklar:"text",
+      texti:"Reiknaðu dæmið 6 − 11.",
+      tekid:["-5"], svar:"−5",
+      abending:"Byrjaðu í 6 á talnalínunni og farðu 11 til vinstri.",
+      abMynd:{teg:"talnalina", fra:-10, til:10, bil:1, merkiHvert:5, merki:[6], w:420},
+      utskyring:["Frá 6 eru 6 skref að 0 og svo 5 skref í viðbót.","6 − 11 = −5"],
+      mynd:{teg:"talnalina", fra:-10, til:10, bil:1, merkiHvert:5, merki:[6,-5], stokk:[{fra:6,til:0,t:"6"},{fra:0,til:-5,t:"5"}], w:420} },
+
+    { efni:"Negatífar tölur", tegund:"skrifa", lyklar:"text",
+      texti:"Reiknaðu dæmið −4 + 9.",
+      tekid:["5"], svar:"5",
+      abending:"Byrjaðu í −4 á talnalínunni og farðu 9 til hægri.",
+      utskyring:["Frá −4 eru 4 skref að 0 og svo 5 skref í viðbót.","−4 + 9 = 5"],
+      mynd:{teg:"talnalina", fra:-10, til:10, bil:1, merkiHvert:5, merki:[-4,5], stokk:[{fra:-4,til:5,t:"+9"}], w:420} },
+
+    { efni:"Negatífar tölur", tegund:"skrifa", lyklar:"text",
+      texti:"Reiknaðu dæmið −7 − 6.",
+      tekid:["-13"], svar:"−13",
+      abending:"Byrjaðu í −7 á talnalínunni og farðu 6 til vinstri.",
+      utskyring:["Þegar við drögum frá förum við til vinstri. Þá verður talan enn minni.","−7 − 6 = −13"],
+      mynd:{teg:"talnalina", fra:-15, til:5, bil:1, merkiHvert:5, merki:[-7,-13], stokk:[{fra:-7,til:-13,t:"−6"}], w:420} },
+
+    { efni:"Negatífar tölur", tegund:"skrifa", lyklar:"text",
+      texti:"Reiknaðu dæmið 9 + (−5).",
+      tekid:["4"], svar:"4",
+      abending:"Að leggja negatífa tölu við er það sama og að draga samsvarandi pósitífa tölu frá.",
+      utskyring:["9 + (−5) = 9 − 5 = 4"] },
+
+    { efni:"Negatífar tölur", tegund:"skrifa", lyklar:"text",
+      texti:"Reiknaðu dæmið −6 + (−8).",
+      tekid:["-14"], svar:"−14",
+      abending:"Skrifaðu dæmið fyrst án sviga, −6 − 8.",
+      utskyring:["−6 + (−8) = −6 − 8 = −14"],
+      mynd:{teg:"talnalina", fra:-15, til:5, bil:1, merkiHvert:5, merki:[-6,-14], stokk:[{fra:-6,til:-14,t:"−8"}], w:420} },
+
+    { efni:"Negatífar tölur", tegund:"skrifa", lyklar:"text",
+      texti:"Reiknaðu dæmið 8 − (−4).",
+      tekid:["12"], svar:"12",
+      abending:"Að draga negatífa tölu frá er það sama og að leggja samsvarandi pósitífa tölu við.",
+      utskyring:["8 − (−4) = 8 + 4 = 12"] },
+
+    { efni:"Negatífar tölur", tegund:"skrifa", lyklar:"text",
+      texti:"Reiknaðu dæmið −3 − (−10).",
+      tekid:["7"], svar:"7",
+      abending:"Skrifaðu dæmið fyrst án sviga, −3 + 10.",
+      utskyring:["−3 − (−10) = −3 + 10 = 7"],
+      mynd:{teg:"talnalina", fra:-5, til:10, bil:1, merkiHvert:5, merki:[-3,7], stokk:[{fra:-3,til:7,t:"+10"}], w:420} },
+
+    { efni:"Negatífar tölur", tegund:"skrifa", eining:"gráður",
+      texti:"Um hve margar gráður hækkar hitinn frá −8° til 3°?",
+      syna:{teg:"hitamaelar", por:[{fra:-8, til:3}]},
+      tekid:["11"], svar:"11 gráður",
+      abending:"Hve margar gráður eru upp í 0° og hve margar eru þaðan upp í 3°?",
+      utskyring:["3 − (−8) = 3 + 8 = 11","Hitinn hækkar um 11°."] },
+
+    { efni:"Negatífar tölur", tegund:"val",
+      texti:"Hve mikið hækkar eða lækkar hitinn frá 5° til −6°?",
+      svor:["Hitinn lækkar um 11°.","Hitinn lækkar um 1°.","Hitinn hækkar um 11°.","Hitinn hækkar um 1°."], rett:0,
+      abending:"Hve margar gráður eru niður í 0° og hve margar eru þaðan niður í −6°?",
+      utskyring:["−6 − 5 = −11","Svarið er negatíf tala, svo að hitinn lækkar um 11°."],
+      mynd:{teg:"hitamaelar", por:[{fra:5, til:-6}]} },
+
+    { efni:"Negatífar tölur", tegund:"skrifa", eining:"kúlur", lyklar:"text",
+      texti:"Taflan sýnir hve margar kúlur Birta vann hvern dag. Negatíf tala merkir að hún tapaði kúlum. Hve margar kúlur vann hún samtals þessa viku?",
+      syna:{teg:"tafla", haus:["Mánud.","Þriðjud.","Miðvikud.","Fimmtud.","Föstud."], radir:[["5","−3","4","−6","7"]]},
+      tekid:["7"], svar:"7 kúlur",
+      abending:"Reiknaðu 5 − 3 + 4 − 6 + 7. Það má líka leggja fyrst saman það sem hún vann og draga svo frá það sem hún tapaði.",
+      utskyring:["Hún vann 5 + 4 + 7 = 16 kúlur og tapaði 3 + 6 = 9 kúlum.","16 − 9 = 7 kúlur"] },
+
+    /* ---------- Svigar í reikningi ---------- */
+    { efni:"Svigar í reikningi", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 90 − (25 + 35).",
+      tekid:["30"], svar:"30",
+      abending:"Reiknaðu fyrst út úr sviganum.",
+      utskyring:["25 + 35 = 60","90 − 60 = 30"],
+      mynd:{teg:"bogar", lidir:["90","−","(25","+","35)"], bogar:[[2,4],[0,"b1"]]} },
+
+    { efni:"Svigar í reikningi", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 300 − (180 − 60).",
+      tekid:["180"], svar:"180",
+      abending:"Reiknaðu fyrst út úr sviganum, 180 − 60.",
+      utskyring:["180 − 60 = 120","300 − 120 = 180"],
+      mynd:{teg:"bogar", lidir:["300","−","(180","−","60)"], bogar:[[2,4],[0,"b1"]]} },
+
+    { efni:"Svigar í reikningi", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 8 · (12 − 5).",
+      tekid:["56"], svar:"56",
+      abending:"Reiknaðu fyrst út úr sviganum og margfaldaðu svo.",
+      utskyring:["12 − 5 = 7","8 · 7 = 56"],
+      mynd:{teg:"bogar", lidir:["8","·","(12","−","5)"], bogar:[[2,4],[0,"b1"]]} },
+
+    { efni:"Svigar í reikningi", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 240 : (17 + 13).",
+      tekid:["8"], svar:"8",
+      abending:"Reiknaðu fyrst út úr sviganum. Síðan má deila í báðar tölurnar með 10.",
+      utskyring:["17 + 13 = 30","240 : 30 = 24 : 3 = 8"],
+      mynd:{teg:"bogar", lidir:["240",":","(17","+","13)"], bogar:[[2,4],[0,"b1"]]} },
+
+    { efni:"Svigar í reikningi", tegund:"val",
+      texti:"Felix á 1 000 kr. Hann verslar fyrir 650 kr. og fær 200 kr. í skilagjald fyrir flöskur. Hvaða dæmi sýnir hve mikið hann á eftir?",
+      svor:["1 000 − (650 − 200)","1 000 − (650 + 200)","1 000 − 650 − 200","650 − (1 000 − 200)"], rett:0,
+      abending:"Skilagjaldið er dregið frá því sem hann verslar fyrir. Þess vegna á þetta tvennt að vera saman í sviga.",
+      utskyring:["Hann borgar 650 − 200 = 450 kr.","1 000 − (650 − 200) = 1 000 − 450 = 550","Felix á 550 kr. eftir."] },
+
+    { efni:"Svigar í reikningi", tegund:"skrifa", eining:"kr.",
+      texti:"Fimm börn fara í sund. Hvert barn borgar 250 kr. í sund og 300 kr. í strætó. Hvað borga þau samtals?",
+      tekid:["2750"], svar:"2 750 kr.",
+      abending:"Hvað borgar eitt barn? Settu það í sviga og margfaldaðu með 5.",
+      utskyring:["5 · (250 + 300) = 5 · 550 = 2 750","Þau borga samtals 2 750 kr."] },
+
+    { efni:"Svigar í reikningi", tegund:"val",
+      texti:"Settu sviga í dæmið 60 − 30 + 10 = 20 þannig að svarið verði rétt.",
+      svor:["60 − (30 + 10)","(60 − 30) + 10","(60 − 30 + 10)"], rett:0,
+      abending:"Prófaðu að reikna hvert dæmi fyrir sig.",
+      utskyring:["60 − (30 + 10) = 60 − 40 = 20","Hin dæmin gefa 40."] },
+
+    { efni:"Svigar í reikningi", tegund:"skrifa", lyklar:"text",
+      texti:"Reiknaðu dæmið 500 − (200 − 250).",
+      tekid:["550"], svar:"550",
+      abending:"Svarið í sviganum er negatíf tala. Hvað gerist þegar negatíf tala er dregin frá?",
+      utskyring:["200 − 250 = −50","500 − (−50) = 500 + 50 = 550"] },
+
+    /* ---------- Dæmi með mörgum liðum ---------- */
+    { efni:"Dæmi með mörgum liðum", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 20 + 4 · 6.",
+      tekid:["44"], svar:"44",
+      abending:"Margföldun kemur á undan samlagningu.",
+      utskyring:["4 · 6 = 24","20 + 24 = 44"],
+      mynd:{teg:"bogar", lidir:["20","+","4","·","6"], bogar:[[2,4],[0,"b1"]]} },
+
+    { efni:"Dæmi með mörgum liðum", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 70 − 18 : 3.",
+      tekid:["64"], svar:"64",
+      abending:"Deiling kemur á undan frádrætti.",
+      utskyring:["18 : 3 = 6","70 − 6 = 64"],
+      mynd:{teg:"bogar", lidir:["70","−","18",":","3"], bogar:[[2,4],[0,"b1"]]} },
+
+    { efni:"Dæmi með mörgum liðum", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 7 · 8 − 3 · 5.",
+      tekid:["41"], svar:"41",
+      abending:"Margfaldaðu á báðum stöðum áður en þú dregur frá.",
+      utskyring:["7 · 8 = 56 og 3 · 5 = 15","56 − 15 = 41"],
+      mynd:{teg:"bogar", lidir:["7","·","8","−","3","·","5"], bogar:[[0,2],[4,6],["b1","b2"]]} },
+
+    { efni:"Dæmi með mörgum liðum", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 100 − 40 + 15.",
+      tekid:["75"], svar:"75",
+      abending:"Hér er enginn svigi. Reiknaðu frá vinstri til hægri.",
+      utskyring:["100 − 40 = 60","60 + 15 = 75"],
+      mynd:{teg:"bogar", lidir:["100","−","40","+","15"], bogar:[[0,2],["b1",4]]} },
+
+    { efni:"Dæmi með mörgum liðum", tegund:"skrifa", eining:"kr.",
+      texti:"Ari á 1 000 kr. Hann kaupir sex epli sem kosta 80 kr. stykkið. Hve mikla peninga á hann eftir?",
+      tekid:["520"], svar:"520 kr.",
+      abending:"Skrifaðu orðadæmið sem talnadæmi, 1 000 − 6 · 80.",
+      utskyring:["1 000 − 6 · 80 = 1 000 − 480 = 520","Ari á 520 kr. eftir."] },
+
+    { efni:"Dæmi með mörgum liðum", tegund:"skrifa",
+      texti:"Reiknaðu dæmið (9 + 3) · (10 − 6).",
+      tekid:["48"], svar:"48",
+      abending:"Reiknaðu fyrst út úr báðum svigunum.",
+      utskyring:["9 + 3 = 12 og 10 − 6 = 4","12 · 4 = 48"],
+      mynd:{teg:"bogar", lidir:["(9","+","3)","·","(10","−","6)"], bogar:[[0,2],[4,6],["b1","b2"]]} },
+
+    { efni:"Dæmi með mörgum liðum", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 500 + 3 · 50 + 80 : 4.",
+      tekid:["670"], svar:"670",
+      abending:"Margfaldaðu og deildu fyrst. Leggðu svo liðina þrjá saman.",
+      utskyring:["3 · 50 = 150 og 80 : 4 = 20","500 + 150 + 20 = 670"] },
+
+    { efni:"Dæmi með mörgum liðum", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 600 : (38 − 8) − 4 · (12 − 9).",
+      tekid:["8"], svar:"8",
+      abending:"Svigarnir fyrst, svo deiling og margföldun og síðast frádráttur.",
+      utskyring:["Svigarnir eru 38 − 8 = 30 og 12 − 9 = 3.","600 : 30 = 20 og 4 · 3 = 12","20 − 12 = 8"] },
+
+    { efni:"Dæmi með mörgum liðum", tegund:"skrifa",
+      texti:"Hvaða tölu táknar _x_? _x_ · 4 − 20 = 8",
+      tekid:["7"], svar:"7",
+      abending:"Hyldu _x_ · 4. Frá hvaða tölu þarf að draga 20 til að fá 8?",
+      utskyring:["28 − 20 = 8, svo að _x_ · 4 = 28.","7 · 4 = 28, svo að _x_ = 7."] },
+
+    /* ---------- Reiknireglur ---------- */
+    { efni:"Reiknireglur", tegund:"val",
+      texti:"Hvaða dæmi hefur sama svar og 6 · 14?",
+      svor:["14 · 6","6 + 14","14 : 6","14 − 6"], rett:0,
+      abending:"Það má víxla þáttunum þegar margfaldað er.",
+      utskyring:["6 · 14 = 14 · 6 = 84","Þetta er víxlregla margföldunar."] },
+
+    { efni:"Reiknireglur", tegund:"val",
+      texti:"Hvaða regla sýnir að 7 + 15 = 15 + 7?",
+      svor:["Víxlregla","Tengiregla","Dreifiregla"], rett:0,
+      abending:"Hvað hefur verið gert við tölurnar?",
+      utskyring:["Tölunum hefur verið víxlað. Þetta er víxlregla samlagningar."] },
+
+    { efni:"Reiknireglur", tegund:"val",
+      texti:"Um hvaða reikniaðgerð gildir víxlreglan ekki?",
+      svor:["Frádrátt","Samlagningu","Margföldun"], rett:0,
+      abending:"Prófaðu með tölunum 5 og 2.",
+      utskyring:["5 + 2 = 2 + 5 og 5 · 2 = 2 · 5","En 5 − 2 = 3 og 2 − 5 = −3. Víxlreglan gildir ekki um frádrátt."] },
+
+    { efni:"Reiknireglur", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 28 + 37 + 2 í huganum.",
+      tekid:["67"], svar:"67",
+      abending:"Hvaða tvær tölur er þægilegast að leggja saman fyrst?",
+      utskyring:["28 + 2 = 30","30 + 37 = 67"] },
+
+    { efni:"Reiknireglur", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 5 · 19 · 2 í huganum.",
+      tekid:["190"], svar:"190",
+      abending:"Hvaða tvær tölur er þægilegast að margfalda saman fyrst?",
+      utskyring:["5 · 2 = 10","10 · 19 = 190"] },
+
+    { efni:"Reiknireglur", tegund:"val",
+      texti:"Hvaða dæmi hefur sama svar og (20 + 3) · 7?",
+      svor:["20 · 7 + 3 · 7","20 · 7 + 3","20 + 3 · 7","20 · 3 · 7"], rett:0,
+      abending:"Það verður að margfalda báða liðina í sviganum með 7.",
+      utskyring:["(20 + 3) · 7 = 20 · 7 + 3 · 7 = 140 + 21 = 161","Þetta er dreifiregla."],
+      mynd:{teg:"rudunet", a:[20,3], b:[7]} },
+
+    { efni:"Reiknireglur", tegund:"skrifa",
+      texti:"Reiknaðu dæmið 6 · 99 í huganum.",
+      tekid:["594"], svar:"594",
+      abending:"99 = 100 − 1. Reiknaðu fyrst 6 · 100.",
+      utskyring:["6 · 99 = 6 · (100 − 1)","6 · 100 − 6 · 1 = 600 − 6 = 594"] },
+
+    /* ---------- Formúlur í töflureikni ---------- */
+    { efni:"Formúlur í töflureikni", tegund:"val",
+      texti:"Hvað heitir merkti reiturinn?",
+      syna:{teg:"toflureiknir", dalkar:["A","B","C","D"], radir:[["","","",""],["","","",""],["","","",""],["","","",""]], merkt:["C3"]},
+      svor:["C3","B3","C4","3C"], rett:0,
+      abending:"Lestu fyrst bókstafinn fyrir ofan dálkinn og svo töluna fyrir framan röðina.",
+      utskyring:["Reiturinn er í dálki C og röð 3. Hann heitir C3."] },
+
+    { efni:"Formúlur í töflureikni", tegund:"val",
+      texti:"Á hvaða merki byrjar formúla í töflureikni alltaf?",
+      svor:["=","+","·",":"], rett:0,
+      abending:"Merkið segir töflureikninum að hann eigi að reikna.",
+      utskyring:["Formúla byrjar alltaf á jöfnumerki, t.d. =B3−C3."] },
+
+    { efni:"Formúlur í töflureikni", tegund:"skrifa",
+      texti:"Formúlan =A2*B2 er skrifuð í reit C2. Hvaða tala birtist í reitnum?",
+      syna:{teg:"toflureiknir", dalkar:["A","B","C"], radir:[["Fjöldi","Verð","Samtals"],["6","70","=A2*B2"]], merkt:["C2"], ljos:["A2","B2"]},
+      tekid:["420"], svar:"420",
+      abending:"Merkið * táknar margföldun í töflureikni. Hvaða tölur eru í reitunum A2 og B2?",
+      utskyring:["Í A2 er 6 og í B2 er 70.","6 · 70 = 420"] },
+
+    { efni:"Formúlur í töflureikni", tegund:"val",
+      texti:"Hvaða formúla á að standa í reit D3 til að reikna út hagnaðinn á mánudegi?",
+      syna:tafla4("","",["D3"]),
+      svor:["=B3−C3","=C3−B3","=B3+C3","B3−C3"], rett:0,
+      abending:"Dragðu gjöldin frá tekjunum til að finna hagnaðinn. Mundu á hverju formúla byrjar.",
+      utskyring:["Tekjurnar eru í B3 og gjöldin í C3.","Formúlan =B3−C3 reiknar 5 400 − 2 100 = 3 300."],
+      mynd:tafla4("3 300","",["D3"],["B3","C3"]) },
+
+    { efni:"Formúlur í töflureikni", tegund:"skrifa", lyklar:"text",
+      texti:"Skoðaðu formúluna í reit D3. Hvaða formúla á að standa í reit D4?",
+      syna:hiti(""),
+      tekid:["=C4-B4"], svar:"=C4−B4",
+      abending:"Formúlan er eins en hún notar reitina í röð 4. Mundu eftir jöfnumerkinu.",
+      utskyring:["Í röð 3 er formúlan =C3−B3. Í röð 4 verður hún =C4−B4.","Hún reiknar 6 − (−3) = 9."],
+      mynd:hiti("=C4−B4") },
+
+    { efni:"Formúlur í töflureikni", tegund:"val",
+      texti:"Hvað gerir formúlan =SUM(B2:B6)?",
+      svor:["Leggur saman tölurnar í öllum reitunum frá B2 til B6.","Deilir tölunni í B2 með tölunni í B6.","Leggur aðeins saman tölurnar í B2 og B6."], rett:0,
+      abending:"Tvípunkturinn á milli B2 og B6 merkir „frá og með B2 til og með B6“.",
+      utskyring:["SUM leggur saman tölurnar í öllum reitunum frá B2 til B6.","Hér er tvípunkturinn ekki deilingarmerki."] },
+
+    { efni:"Formúlur í töflureikni", tegund:"skrifa", eining:"kr.",
+      texti:"Inga leggur 20 000 kr. í banka. Hún fær 5% vexti á ári. Í reit C6 er formúlan =B6*B3. Hve margar krónur fær Inga í vexti fyrsta árið?",
+      syna:{teg:"toflureiknir", dalkar:["A","B","C"], radir:["Sparnaður",["","",""],["Vextir","5%",""],["","",""],["Ár","Upphæð","Vextir"],["0","20 000","=B6*B3"]], merkt:["C6"], ljos:["B3","B6"]},
+      tekid:["1000"], svar:"1 000 kr.",
+      abending:"Formúlan reiknar 5% af 20 000 kr. Finndu fyrst 1%.",
+      utskyring:["1% er 20 000 : 100 = 200 kr.","5% er 5 · 200 = 1 000 kr."] }
+  ];
+  window.__S = SPURNINGAR; /* fyrir sjálfvirkar prófanir */
+
+  /* ================= HJÁLPARFÖLL ================= */
+  var HROS = ["Rétt!","Vel gert!","Flott hjá þér!","Rétt svar!"];
+  function ein(n){ return (n % 10 === 1 && n % 100 !== 11); }
+  function shuffle(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  var fmt = MYNDIR.fmt;
+  function plain(s){ return String(s).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/(\d)\{/g, "$1 ").replace(/\{([^{}\/]+)\/([^{}\/]+)\}/g, "$1/$2").replace(/_([A-Za-z])_/g, "$1"); }
+  /* Tala úr svari nemanda: bil, eining og punktur í stað kommu eru í lagi */
+  /* Eining eða orð aftan við töluna (kr., %, nemendur …) er í lagi */
+  function minus(s){ return String(s).replace(/[−–‐‑]/g, "-"); }
+  function talagildi(s){
+    var t = minus(s).toLowerCase().replace(/[\s\u00a0]/g, "").replace(/[^\d]+$/, "").replace(/,/g, ".");
+    return /^-?\d+(\.\d+)?$/.test(t) ? parseFloat(t) : NaN;
+  }
+  function klukkuMin(s){
+    var m = /^(?:kl\.?)?\s*(\d{1,2})\s*[:.,]?\s*(\d{2})$/.exec(String(s).trim().toLowerCase());
+    return m ? (Number(m[1]) % 24) * 60 + Number(m[2]) : NaN;
+  }
+  function saman(rett, svar, klukka){
+    if(klukka){ var a = klukkuMin(rett), b = klukkuMin(svar); return !isNaN(b) && a === b; }
+    var x = talagildi(rett), y = talagildi(svar);
+    if(!isNaN(x) && !isNaN(y)) return Math.abs(x - y) < 1e-9;
+    return minus(rett).toLowerCase().replace(/\s/g, "") === minus(svar).toLowerCase().replace(/\s/g, "");
+  }
+  function teikna(m){
+    if(!m) return "";
+    /* Tímalínur eru hafðar mjórri í síma svo að letrið verði ekki of smátt */
+    var listi = (Array.isArray(m) ? m : [m]).map(function(x){
+      if(x.teg !== "timalina") return x;
+      var y = {}; for(var k in x) y[k] = x[k];
+      y.breidd = Math.round(Math.min(x.breidd || 480, Math.max(300, (window.innerWidth || 1000) - 90)));
+      return y;
+    });
+    return "<div class=\"visual\">" + MYNDIR.teikna(listi) + "</div>";
+  }
+
+  /* ================= UPPRIFJUN =================
+     Birtist á undan fyrstu spurningu í hverju efni. Nemandinn getur opnað hana aftur. */
+  var UPPRIFJUN = {
+    "Prósentureikningur":{atridi:["Prósent þýðir hundraðshluti. 1% = {1/100} = 0,01.","Finndu fyrst 1% og margfaldaðu svo með fjölda prósentanna.","Þegar verð hækkar er hækkunin lögð við. Þegar verð lækkar er lækkunin dregin frá."],
+      mynd:{teg:"jofnur", linur:[{s:"1% af 600 er {600/100} = 6"},{s:"20% af 600 er 20 · 6 = 120"},{s:"7 af 25 = {7 · 4/25 · 4} = {28/100} = 28%"}]}},
+    "Námundun og slumpreikningur":{atridi:["Skoðaðu tölustafinn strax á eftir sætinu sem þú námundar að.","Námundaðu niður ef hann er 0, 1, 2, 3 eða 4. Námundaðu upp ef hann er 5, 6, 7, 8 eða 9.","Í slumpreikningi er námundað fyrst og svo reiknað um það bil."],
+      mynd:{teg:"jofnur", linur:[{s:"6 890 ≈ 6 900", a:"næsta hundrað"},{s:"3,46 ≈ 3,5", a:"næsti tíundi hluti"},{s:"48 · 21 ≈ 50 · 20 = 1 000", a:"slumpreikningur"}]}},
+    "Samlagning og frádráttur":{atridi:["Skrifaðu tölurnar hvora undir aðra þannig að sömu sætin standist á. Byrjaðu á einingunum.","Ef svarið í dálki er 10 eða meira geymum við 1 í næsta dálki.","Ef ekki er hægt að draga frá tökum við 1 til láns úr næsta dálki."],
+      mynd:[{teg:"lodrett", a:"4738", b:"2596", adgerd:"+", svar:"7334", geymt:{1:"1",2:"1",3:"1"}},{teg:"lodrett", a:"5264", b:"2738", adgerd:"−", svar:"2526", geymt:{0:"10",2:"10"}, lan:[1,3]}]},
+    "Margföldun":{atridi:["Bútaðu tölurnar niður í tugi og einingar og reiknaðu hvern reit í rúðunetinu.","Þegar margfaldað er með tugum má margfalda fyrst með einingunum og svo með 10.","Tíundu hlutar sinnum tíundu hlutar verða hundraðshlutar, t.d. 0,4 · 0,7 = 0,28."],
+      mynd:[{teg:"rudunet", a:[20,6], b:[30,4]},{teg:"jofnur", linur:[{s:"600 + 180 + 80 + 24 = 884", a:"26 · 34"}]}]},
+    "Deiling":{atridi:["Deildu með margföldun sem þú kannt. Byrjaðu á hundruðunum, svo tugunum og loks einingunum.","Það sem er eftir í lokin er afgangurinn. Hann er alltaf minni en talan sem deilt er með.","Í deilingardæmi má deila í báðar tölurnar með 10, t.d. 240 : 30 = 24 : 3 = 8."],
+      mynd:{teg:"deiling", tala:"870", deilir:7, skref:[100,20,4]}},
+    "Negatífar tölur":{atridi:["Á talnalínu förum við til vinstri þegar við drögum frá og til hægri þegar við leggjum við.","Að leggja negatífa tölu við er það sama og að draga samsvarandi pósitífa tölu frá.","Að draga negatífa tölu frá er það sama og að leggja samsvarandi pósitífa tölu við."],
+      mynd:[{teg:"talnalina", fra:-10, til:5, bil:1, merkiHvert:5, merki:[4,-6], stokk:[{fra:4,til:0,t:"4"},{fra:0,til:-6,t:"6"}], titill:"4 − 10 = −6", w:400},{teg:"jofnur", linur:[{s:"7 + (−4) = 7 − 4 = 3"},{s:"6 − (−2) = 6 + 2 = 8"}]}]},
+    "Svigar í reikningi":{atridi:["Það sem er inni í sviganum er reiknað fyrst.","Með svigum er hægt að skrifa allt orðadæmið sem eitt talnadæmi."],
+      mynd:[{teg:"bogar", lidir:["900","−","(560","−","180)"], bogar:[[2,4],[0,"b1"]]},{teg:"jofnur", linur:[{s:"900 − 380 = 520"}]}]},
+    "Dæmi með mörgum liðum":{atridi:["Reiknaðu fyrst út úr svigunum.","Margfaldaðu og deildu áður en þú leggur saman og dregur frá.","Þegar aðeins er eftir að leggja saman og draga frá er reiknað frá vinstri til hægri."],
+      mynd:[{teg:"bogar", lidir:["8","·","9","−","12",":","4"], bogar:[[0,2],[4,6],["b1","b2"]]},{teg:"jofnur", linur:[{s:"72 − 3 = 69"}]}]},
+    "Reiknireglur":{atridi:["Samkvæmt víxlreglunni má víxla tölunum þegar lagt er saman og þegar margfaldað er.","Samkvæmt tengireglunni ræður þú hvað þú reiknar fyrst þegar aðeins er lagt saman eða aðeins margfaldað.","Samkvæmt dreifireglunni má margfalda hvorn lið í sviganum fyrir sig og leggja svo saman."],
+      mynd:{teg:"tafla", haus:["Regla","Dæmi"], radir:[["Víxlregla","3 · 5 = 5 · 3"],["Tengiregla","(17 + 6) + 4 = 17 + (6 + 4)"],["Dreifiregla","(10 + 3) · 6 = 10 · 6 + 3 · 6"]]}},
+    "Formúlur í töflureikni":{atridi:["Reitur fær heiti eftir dálki og röð, t.d. D3.","Formúla byrjar alltaf á jöfnumerki. Í henni eru heiti reita í stað talna.","Í töflureikni er * notað fyrir margföldun og / fyrir deilingu. SUM leggur saman marga reiti."],
+      mynd:{teg:"toflureiknir", dalkar:["A","B","C","D"], radir:["Kökubasar",["Dagur","Tekjur","Gjöld","Hagnaður"],["Fimmtud.","6 200","2 500","=B3−C3"]], merkt:["D3"], ljos:["B3","C3"]}}
+  };
+  var VS_TENGLAR = {"Prósentureikningur":["verdbreytingar","Hækkun og lækkun í prósentum"], "Námundun og slumpreikningur":["slump","Að reikna um það bil"],
+    "Samlagning og frádráttur":["samlagning","Samlagning og frádráttur"], "Margföldun":["margftugir","Margföldun með tveggja stafa tölum"],
+    "Deiling":["deilingtugir","Deiling með tveggja stafa tölum"], "Negatífar tölur":["negreikningur","Reikningur með negatífum tölum"],
+    "Svigar í reikningi":["svigar","Svigar í reikningi"], "Dæmi með mörgum liðum":["margirlidir","Dæmi með mörgum liðum"],
+    "Reiknireglur":["reiknireglur","Víxlregla, tengiregla og dreifiregla"], "Formúlur í töflureikni":["toflureiknir","Formúlur í töflureikni"]};
+  function showRecap(efni, hlid){
+    var u = UPPRIFJUN[efni];
+    if(!u) return false;
+    RAMMI.upprifjun({titill:efni, atridi:u.atridi.map(fmt), mynd:teikna(u.mynd),
+      tengill: VS_TENGLAR[efni] ? {texti:"Skoðaðu veggspjaldið „" + VS_TENGLAR[efni][1] + "“", slod:"veggspjald.html?v=" + VS_TENGLAR[efni][0]} : null,
+      hnappur: hlid ? "Byrja á spurningunum" : "Loka upprifjun",
+      eftir:function(){ if(game && game.cur && game.cur.q.tegund !== "val" && !game.cur.done) setTimeout(fokus, 30); }});
+    return true;
+  }
+  $("btnRecap").addEventListener("click", function(){ if(game && game.cur) showRecap(game.cur.q.efni, false); });
+
+  function show(id){ RAMMI.syna({start:"upphaf", play:"leikur", end:"lok"}[id] || id); }
+  function efniId(e){ return RAMMI.audkenni(e); }
+  function velja(ids){ return SPURNINGAR.filter(function(q){ return ids.indexOf(efniId(q.efni)) !== -1; }); }
+
+  /* ================= LEIKUR ================= */
+  var game = null;
+  function start(list, prof){
+    game = {list: list.slice(), i: 0, results: [], prof: !!prof, seen: {}};
+    RAMMI.hefja(game.list.map(function(q){ return efniId(q.efni); }), {prof:!!prof});
+    if(prof) EFNI.forEach(function(e){ game.seen[e] = true; });
+    load();
+    show("play");
+  }
+  function inntak(){ return Array.prototype.slice.call($("reitir").querySelectorAll("input")); }
+  /* Reitir fyrir almennt brot: teljari yfir nefnara og reitur fyrir heila tölu framan við ef svarið er heil tala og brot */
+  function brotReitir(q){
+    return (q.blandin ? "<label class=\"sr-only\" for=\"svarH\">Heil tala</label><input id=\"svarH\" class=\"heil\" inputmode=\"numeric\" autocomplete=\"off\">" : "") +
+      "<span class=\"brotreitur\"><label class=\"sr-only\" for=\"svarT\">Teljari</label><input id=\"svarT\" inputmode=\"numeric\" autocomplete=\"off\">" +
+      "<span class=\"lina\" aria-hidden=\"true\"></span><label class=\"sr-only\" for=\"svarN\">Nefnari</label><input id=\"svarN\" inputmode=\"numeric\" autocomplete=\"off\"></span>";
+  }
+  function heiltala(v){ var t = String(v).replace(/[\s\u00a0]/g, ""); return /^\d+$/.test(t) ? Number(t) : NaN; }
+  function sfd(a, b){ while(b){ var t = b; b = a % b; a = t; } return a; }
+  /* Skilar {ok, mjukt}: mjukt er skilaboð um að laga svarið án þess að það teljist tilraun */
+  function athugaBrot(q){
+    var h = q.blandin ? $("svarH").value.trim() : "", t = heiltala($("svarT").value), n = heiltala($("svarN").value);
+    var H = h === "" ? 0 : heiltala(h);
+    if(isNaN(t) || isNaN(n) || isNaN(H)) return {villa:"Skrifaðu heilar tölur í reitina."};
+    if(n === 0) return {villa:"Nefnarinn getur ekki verið 0."};
+    var g = q.gildi, jafnt = (H * n + t) * g[2] === (g[0] * g[2] + g[1]) * n;
+    if(!jafnt) return {ok:false};
+    if(q.nakvaemt) return {ok:H === g[0] && t === g[1] && n === g[2]};
+    if(q.blandin && t >= n) return {mjukt:"Þetta er rétt en skrifaðu svarið sem heila tölu og brot sem er minna en 1."};
+    if(q.stytt && t > 0 && sfd(t, n) > 1) return {mjukt:"Þetta er rétt en það er hægt að stytta brotið. Styttu það eins mikið og hægt er."};
+    return {ok:true};
+  }
+  function fokus(){ var a = inntak()[0]; if(a && !a.disabled && !RAMMI.upprifjunOpin()) a.focus(); }
+
+  function load(){
+    var q = game.list[game.i];
+    if(!game.seen[q.efni]){ game.seen[q.efni] = true; showRecap(q.efni, true); }
+    game.cur = {q:q, tries:0, hint:false, done:false};
+    var n = game.list.length;
+    $("progress").textContent = (game.prof ? "Æfing fyrir kaflapróf · " : "") + "Spurning " + (game.i + 1) + " af " + n;
+    $("barFill").style.width = (game.i / n * 100) + "%";
+    $("qTopic").textContent = q.efni;
+    $("qText").innerHTML = fmt(q.texti);
+    $("qVisual").innerHTML = teikna(q.syna);
+    $("feedback").innerHTML = "";
+    $("nextRow").classList.add("hidden");
+    $("inputErr").textContent = "";
+    /* Í æfingu fyrir kaflapróf er hvorki ábending né upprifjun */
+    $("btnHint").classList.toggle("hidden", game.prof);
+    $("btnRecap").classList.toggle("hidden", game.prof);
+    if(q.tegund === "val"){
+      $("answerForm").classList.add("hidden");
+      $("options").classList.remove("hidden");
+      $("options").innerHTML = "";
+      shuffle(q.svor.map(function(_, k){ return k; })).forEach(function(k){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.dataset.k = k;
+        b.innerHTML = "<span>" + fmt(q.svor[k]) + "</span><span class=\"mark\"></span>";
+        b.setAttribute("aria-label", plain(q.svor[k]));
+        b.addEventListener("click", function(){ answer(k === q.rett, b); });
+        $("options").appendChild(b);
+      });
+    } else {
+      $("options").classList.add("hidden");
+      $("answerForm").classList.remove("hidden");
+      var reitir = q.reitir || [{eining:q.eining || ""}];
+      if(q.tegund === "brot") $("reitir").innerHTML = brotReitir(q);
+      else $("reitir").innerHTML = reitir.map(function(r, i){
+        return (r.milli ? "<span class=\"milli\">" + r.milli + "</span>" : "") +
+               (r.forskeyti ? "<span class=\"eining\">" + r.forskeyti + "</span>" : "") +
+               "<label class=\"sr-only\" for=\"svar" + i + "\">Svar" + (r.eining ? " í " + plain(r.eining) : "") + "</label>" +
+               "<input id=\"svar" + i + "\" class=\"" + (q.reitir && !r.klukka ? "stutt" : "") + "\" inputmode=\"" + (r.klukka || q.lyklar ? "text" : "decimal") + "\" autocomplete=\"off\"" + (r.klukka ? " placeholder=\"00:00\"" : "") + ">" +
+               (r.eining ? "<span class=\"eining\">" + fmt(r.eining) + "</span>" : "");
+      }).join("");
+      inntak().forEach(function(a){ a.addEventListener("input", function(){ $("inputErr").textContent = ""; inntak().forEach(function(b){ b.className = b.className.replace(/\s*(right|wrong)/g, ""); }); }); });
+      setTimeout(fokus, 30);
+    }
+  }
+
+  function showHint(prefix){
+    var q = game.cur.q;
+    game.cur.hint = true;
+    $("btnHint").classList.add("hidden");
+    $("feedback").innerHTML = "<div class=\"fb " + (prefix ? "bad" : "hint") + "\">" +
+      "<p class=\"fb-title\">" + (prefix || "Ábending") + "</p>" +
+      "<p>" + fmt(q.abending) + "</p>" + teikna(q.abMynd) + "</div>";
+  }
+  $("btnHint").addEventListener("click", function(){ showHint(""); });
+
+  function merkjaInntak(flokkur){ inntak().forEach(function(a){ a.className = a.className.replace(/\s*(right|wrong)/g, "") + " " + flokkur; }); }
+  $("answerForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var q = game.cur.q, gildi = inntak().map(function(a){ return a.value.trim(); });
+    if(q.tegund === "brot"){
+      var ofyllt = inntak().filter(function(a){ return a.id !== "svarH" && a.value.trim() === ""; }).length;
+      if(ofyllt){ $("inputErr").textContent = "Skrifaðu bæði teljara og nefnara."; return; }
+      var b = athugaBrot(q);
+      if(b.villa || b.mjukt){ $("inputErr").textContent = b.villa || b.mjukt; return; }
+      $("inputErr").textContent = "";
+      answer(b.ok, null);
+      return;
+    }
+    if(gildi.some(function(v){ return v === ""; })){ $("inputErr").textContent = gildi.length > 1 ? "Skrifaðu svar í báða reitina." : "Skrifaðu svar fyrst."; return; }
+    $("inputErr").textContent = "";
+    var ok;
+    if(q.reitir && q.reitir.length > 1) ok = q.tekid.every(function(t, i){ return t.some(function(x){ return saman(x, gildi[i], q.klukka); }); });
+    else ok = q.tekid.some(function(x){ return saman(x, gildi[0], q.klukka); });
+    answer(ok, null);
+  });
+
+  function answer(ok, btn){
+    var c = game.cur;
+    if(c.done) return;
+    c.tries++;
+    if(ok){ finish(true, btn); return; }
+    if(c.tries < 2 && !game.prof){
+      if(btn){ btn.classList.add("wrong"); btn.disabled = true; btn.querySelector(".mark").textContent = "✗"; }
+      else { merkjaInntak("wrong"); var a = inntak()[0]; if(a) a.select(); }
+      showHint("Ekki alveg. Reyndu aftur!");
+      return;
+    }
+    finish(false, btn);
+  }
+
+  function finish(ok, btn){
+    var c = game.cur, q = c.q;
+    c.done = true;
+    var status = ok ? ((c.tries === 1 && !c.hint) ? 1 : 2) : 3;
+    game.results.push({q:q, status:status});
+    RAMMI.skra(efniId(q.efni), status === 1);
+    var rettSvar = q.tegund === "val" ? RAMMI.svarITexta(q.svor[q.rett]) : q.svar;
+    if(q.tegund === "val"){
+      Array.prototype.forEach.call($("options").children, function(b){
+        var k = Number(b.dataset.k);
+        b.disabled = true;
+        if(k === q.rett){ b.classList.add("right"); b.querySelector(".mark").textContent = "✓"; }
+        else if(b === btn){ b.classList.add("wrong"); b.querySelector(".mark").textContent = "✗"; }
+        else if(!b.classList.contains("wrong")) b.classList.add("faded");
+      });
+    } else {
+      inntak().forEach(function(a){ a.disabled = true; });
+      merkjaInntak(ok ? "right" : "wrong");
+    }
+    $("btnHint").classList.add("hidden");
+    var title = ok ? HROS[Math.floor(Math.random() * HROS.length)] : "Ekki rétt. Rétta svarið er " + fmt(rettSvar) + (/\.$/.test(rettSvar) ? "" : ".");
+    var sub = ok ? (status === 2 ? "<p>Ábendingin hjálpaði. Svona hugsum við:</p>" : "<p>Svona hugsum við:</p>") : "<p>Skoðaðu útskýringuna:</p>";
+    $("feedback").innerHTML = "<div class=\"fb " + (ok ? "good" : "bad") + "\">" +
+      "<p class=\"fb-title\">" + title + "</p>" + sub +
+      "<ul class=\"fb-lines\">" + q.utskyring.map(function(l){ return "<li>" + fmt(l) + "</li>"; }).join("") + "</ul>" +
+      teikna(q.mynd) + "</div>";
+    $("barFill").style.width = ((game.i + 1) / game.list.length * 100) + "%";
+    $("btnNext").textContent = game.i < game.list.length - 1 ? "Næsta spurning" : "Sjá niðurstöður";
+    $("nextRow").classList.remove("hidden");
+    setTimeout(function(){ $("btnNext").focus(); }, 30);
+  }
+
+  $("btnNext").addEventListener("click", function(){
+    if(game.i < game.list.length - 1){ game.i++; load(); }
+    else showEnd();
+  });
+  $("btnQuit").addEventListener("click", function(){ show("start"); });
+
+  /* ================= NIÐURSTÖÐUR ================= */
+  var STATUS = {1:["Rétt í fyrstu tilraun","s1"], 2:["Rétt með hjálp","s2"], 3:["Ekki rétt","s3"]};
+  function showEnd(){
+    var r = game.results, c = {1:0, 2:0, 3:0};
+    r.forEach(function(x){ c[x.status]++; });
+    /* Í æfingu fyrir kaflapróf er ein tilraun í hverri spurningu: rétt eða ekki rétt */
+    var ST = game.prof ? {1:["Rétt","s1"], 3:STATUS[3]} : STATUS;
+    var stats = "<div class=\"stats\">" + Object.keys(ST).map(function(s){
+      return "<div class=\"stat " + ST[s][1] + "\"><b>" + c[s] + "</b><span>" + ST[s][0] + "</span></div>";
+    }).join("") + "</div>";
+    var tafla = "<div class=\"card stack\"><h2 style=\"margin:0\">Allar spurningarnar</h2><div class=\"table-wrap\"><table class=\"res-table\">" +
+      "<thead><tr><th>Efni</th><th>Spurning</th><th>Niðurstaða</th></tr></thead><tbody>" + r.map(function(x){
+        return "<tr><td>" + x.q.efni + "</td><td>" + fmt(x.q.texti) + "</td><td><span class=\"status " + ST[x.status][1] + "\">" + ST[x.status][0] + "</span></td></tr>";
+      }).join("") + "</tbody></table></div></div>";
+    var erfitt = c[2] + c[3] > 0, hnappar = [];
+    if(erfitt) hnappar.push({texti:"Æfa aftur það sem var erfitt", adal:true, smellt:function(){
+      start(game.results.filter(function(x){ return x.status > 1; }).map(function(x){ return x.q; }));
+    }});
+    hnappar.push({texti:"Taka prófið aftur", adal:!erfitt, smellt:function(){ if(game.prof) start(profList(), true); else start(game.results.map(function(x){ return x.q; })); }});
+    hnappar.push({texti:"Velja efni", smellt:function(){ show("start"); }});
+    var prof = profNidurstodur();
+    RAMMI.lok({ofan:prof.html, nedan:stats + tafla, hnappar:hnappar, eftir:function(){
+      var b = $("btnVeik");
+      if(b) b.addEventListener("click", function(){ start(velja(prof.veik.map(efniId))); });
+    }});
+  }
+
+  /* ================= ÆFING FYRIR KAFLAPRÓF =================
+     Tvær spurningar úr hverju efni, í sömu röð og í kaflanum. Ein tilraun í hverri spurningu, engar ábendingar og engin upprifjun. */
+  function profList(){
+    var out = [];
+    EFNI.forEach(function(e){
+      var qs = SPURNINGAR.filter(function(q){ return q.efni === e; });
+      shuffle(qs.map(function(_, i){ return i; })).slice(0, 2).sort(function(a, b){ return a - b; }).forEach(function(i){ out.push(qs[i]); });
+    });
+    return out;
+  }
+  function profNidurstodur(){
+    if(!game.prof) return {html:"", veik:[]};
+    var veik = EFNI.filter(function(e){ return game.results.some(function(x){ return x.q.efni === e && x.status > 1; }); });
+    var h;
+    if(veik.length){
+      h = "<h2 style=\"margin:0\">Efni sem þú ættir að rifja upp</h2><div class=\"row\">" + veik.map(function(e){ return "<span class=\"tag\">" + e + "</span>"; }).join("") + "</div>" +
+          "<p class=\"muted\">Æfðu öll dæmin í þessum efnum. Upprifjunin birtist á undan hverju efni.</p><div class=\"row\"><button class=\"btn acc\" id=\"btnVeik\">Æfa þessi efni</button></div>";
+    } else {
+      h = "<h2 style=\"margin:0\">Vel gert!</h2><p>Þú svaraðir öllum spurningunum rétt.</p>";
+    }
+    return {html:"<div class=\"card stack\" style=\"max-width:760px\">" + h + "</div>", veik:veik};
+  }
+
+  var upphaf = RAMMI.upphaf({
+    titill:"Æfingapróf: Reikningur", profTitill:"Kaflapróf: Reikningur",
+    inngangur:"Æfingapróf úr 7. kafla í Stiku 3b. Á undan hverju efni er stutt upprifjun. Ef svarið er rangt færðu ábendingu og aðra tilraun. Eftir hverja spurningu sérðu útskýringu með mynd.",
+    efni:EFNI.map(function(e){ var n = SPURNINGAR.filter(function(q){ return q.efni === e; }).length;
+      return {id:efniId(e), heiti:e, lysing:n + (ein(n) ? " spurning" : " spurningar"), fjoldi:n}; }),
+    sjalfgefid:"allt", einingar:["spurningu", "spurningar"], kaflaprof:true,
+    fjoldiTexti:function(ids){ var n = velja(ids).length; return n === 0 ? "Ekkert efni valið." : n + (ein(n) ? " spurning" : " spurningar") + " í völdu efni."; },
+    hnappar:[{texti:"Æfing fyrir kaflapróf", smellt:function(){ start(profList(), true); }}],
+    tengill:{forskeyti:"Viltu rifja upp orðin?", texti:"Hugtök úr 7. kafla", slod:"hugtakasafn.html#kafli-7"},
+    byrja:function(ids){ start(velja(ids)); }
+  });
+  if(!upphaf.beinSlod && location.hash === "#kaflaprof") start(profList(), true);
+})();
+</script>
+</body>
+</html>

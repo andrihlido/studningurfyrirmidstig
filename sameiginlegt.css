@@ -1,4 +1,4 @@
-/* Sameiginlegt útlit fyrir Stuðning fyrir miðstig.
+/* Sameiginlegt útlit allra síðna.
    Hver síða tengir þessa skrá og setur fag á <body>, t.d. <body class="fag-staerdfraedi">. */
 @import url("https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap");
 
@@ -6,10 +6,11 @@
   --ink:#1F2A44;--muted:#4B5568;--bg:#F4F5F8;--card:#FFFFFF;--line:#D9DCE3;
   --soft:#F1F3F7;--grid:#ECEEF3;
   --ok:#15803D;--ok-bg:#ECFDF3;--ok-line:#A7E3BD;
+  --rangt:#8A1C1C;--rangt-bg:#FDECEC;--rangt-line:#E5A3A3;
   /* Litur fags (sjálfgefið dökkblár) */
   --acc:#1F2A44;--acc-dark:#141B2D;--acc-bg:#EEF0F5;--acc-line:#C9CEDA;
 }
-/* Litir tegunda: veggspjald (vs), hugtök (hu), myndbönd (my), aðferð (ad), æfingapróf (ap), kaflapróf (pr) */
+/* Litir tegunda: veggspjald (vs), hugtök (hu), myndbönd (my), aðferð (ad), æfingapróf (ap), kaflapróf (pr), uppgötva (up) */
 :root{
   --vs-bg:#EEF5FE; --vs-line:#C7DBF4; --vs-tag:#D6E6FB; --vs-ink:#1E4C8A; --vs-acc:#3B78C4;
   --my-bg:#EAF8F8; --my-line:#B4E1E2; --my-tag:#CDEEEF; --my-ink:#0B5C63; --my-acc:#1C9AA3;
@@ -17,10 +18,24 @@
   --ad-bg:#FFF1F1; --ad-line:#F5CACA; --ad-tag:#FBDADA; --ad-ink:#9B2226; --ad-acc:#D64545;
   --ap-bg:#FFF8EB; --ap-line:#F2D7A6; --ap-tag:#FBE6C2; --ap-ink:#7A4208; --ap-acc:#D9891A;
   --pr-bg:#EEFAF2; --pr-line:#BFE5CC; --pr-tag:#D5F1DF; --pr-ink:#14532D; --pr-acc:#2E9E5B;
+  --up-bg:#23202F; --up-ink:#F5EEE1; --up-muted:#C4BBCF; --up-acc:#FFB454;
 }
+/* Áherslulitur í myndum og rammi utan um dæmi. Hann er alltaf appelsínugulur svo að „appelsínugula strikið“ passi í öllum köflum. */
+:root{--or:#C2410C;--or-dark:#9A3412;--or-bg:#FFF4ED;--or-line:#F3C3A6}
 /* Litir faga */
-.fag-staerdfraedi{--acc:#C2410C;--acc-dark:#9A3412;--acc-bg:#FFF4ED;--acc-line:#F3C3A6}
+.fag-staerdfraedi{--acc:var(--or);--acc-dark:var(--or-dark);--acc-bg:var(--or-bg);--acc-line:var(--or-line)}
 .fag-islenska{--acc:#0F766E;--acc-dark:#115E59;--acc-bg:#EEF9F7;--acc-line:#A7DCD3}
+/* Litir kaflanna. Tákn þeirra eru í staerdfraedi/kaflar.js */
+.kafli-1{--acc:#0B62B0;--acc-dark:#00458A;--acc-bg:#F1F8FF;--acc-line:#BFD9F6}
+.kafli-2{--acc:#4D7C0F;--acc-dark:#345E00;--acc-bg:#F4F9F0;--acc-line:#CBDDBD}
+.kafli-3{--acc:#C2410C;--acc-dark:#9A3412;--acc-bg:#FFF4ED;--acc-line:#F3C3A6}
+.kafli-4{--acc:#7E22CE;--acc-dark:#5F00A4;--acc-bg:#F9F4FF;--acc-line:#DDCDF9}
+.kafli-5{--acc:#BE185D;--acc-dark:#960043;--acc-bg:#FFF3F5;--acc-line:#FBC6D1}
+.kafli-6{--acc:#0F766E;--acc-dark:#005851;--acc-bg:#F1F9F7;--acc-line:#C1DDD9}
+.kafli-7{--acc:#4338CA;--acc-dark:#2E189F;--acc-bg:#F4F6FF;--acc-line:#CBD3FF}
+.kafli-8{--acc:#8A6100;--acc-dark:#6A4600;--acc-bg:#FAF6F0;--acc-line:#E3D4BB}
+/* Myndir halda áherslulitnum hver sem kaflinn er */
+.mynd,.visual{--acc:var(--or);--acc-dark:var(--or-dark);--acc-bg:var(--or-bg);--acc-line:var(--or-line)}
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Andika',system-ui,sans-serif;font-size:18px;line-height:1.45;font-variant-numeric:tabular-nums}
@@ -68,3 +83,26 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2563
 .mb-tengill::before{content:"";flex:none;width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor;margin-left:4px}
 .mb-tengill:hover{background:var(--my-line)}
 .mb-tenglar{display:flex;flex-wrap:wrap;gap:8px}
+/* Hnitakerfi sem hægt er að smella á (líka með örvalyklum) */
+svg[data-hk]:focus{outline:none}
+svg[data-hk]:focus-visible{outline:3px solid var(--acc-line);outline-offset:-3px;border-radius:8px}
+/* Flís með tákni kaflans og merki kaflans efst á síðu (kaflar.js) */
+.kflis{flex:none;display:inline-grid;place-items:center;width:48px;height:48px;border-radius:13px;background:var(--acc);color:#fff}
+.kflis svg{width:70%;height:70%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.kflis .f{fill:currentColor;stroke:none}
+.kmerki{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:700;color:var(--acc-dark)}
+.kmerki .kflis{width:34px;height:34px;border-radius:10px}
+.heim svg.or{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.kfyrirsogn{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:25px;line-height:1.2}
+.kfyrirsogn small{display:block;font-size:16px;font-weight:400;color:var(--muted)}
+/* Titill og leitarreitur efst á síðu */
+.titilrod{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap}
+.search{font:inherit;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);flex:0 1 320px;min-width:220px}
+@media (max-width:600px){ .search{flex:1 1 100%} }
+/* Hnappar til að velja kafla (KAFLAR.sia) */
+.sia{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.filter{font:inherit;font-size:16px;font-weight:700;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:5px 11px 5px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filter.allir{--acc:var(--ink);padding:5px 13px}
+.filter:hover{border-color:var(--acc)}
+.filter[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.filter .kflis{width:28px;height:28px;border-radius:8px}

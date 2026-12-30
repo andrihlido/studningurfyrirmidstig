@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Æfingapróf: Mælingar</title>
+<link rel="stylesheet" href="../sameiginlegt.css">
+<link rel="stylesheet" href="leikjarammi.css">
+<style>
+.wrap{max-width:900px}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--acc);border-radius:999px;transition:width .3s}
+.tag{align-self:flex-start;background:var(--acc-bg);color:var(--acc-dark);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700}
+.question{margin:0;font-size:26px;line-height:1.4}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{font:inherit;font-size:20px;text-align:left;min-height:60px;padding:12px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.opt.wrong{border-color:var(--rangt-line);background:var(--rangt-bg);color:var(--rangt);text-decoration:line-through}
+.opt.right{border-color:var(--ok);background:var(--ok-bg);color:#14532D;font-weight:700}
+.opt.faded{opacity:.5}
+.mark{font-weight:700;flex:none}
+.answer-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.reitir{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.reitir input{font-family:'Andika',sans-serif;font-size:26px;font-weight:700;width:150px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;color:var(--ink);min-height:56px;text-align:center}
+.reitir input.stutt{width:96px}
+.reitir input.right{border-color:var(--ok);background:var(--ok-bg)}
+.reitir input.wrong{border-color:var(--rangt-line);background:var(--rangt-bg)}
+.reitir .eining{font-size:24px;font-weight:700;color:var(--muted)}
+.reitir .milli{font-size:20px;color:var(--muted);padding:0 4px}
+.err{font-size:15px;color:var(--rangt);min-height:20px}
+
+.fb{border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.fb.hint{background:var(--card);border:2px dashed var(--acc-line)}
+.fb.good{background:var(--ok-bg);border:1.5px solid var(--ok-line)}
+.fb.bad{background:var(--card);border:1.5px solid var(--rangt-line)}
+.fb-title{margin:0;font-size:22px;font-weight:700}
+.fb.good .fb-title{color:#14532D}
+.fb.bad .fb-title{color:var(--rangt)}
+.fb.hint .fb-title{color:var(--acc-dark)}
+.fb-lines{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.fb-lines a{color:var(--acc-dark);font-weight:700}
+.visual{background:#fff;border:1px solid #E1E4EA;border-radius:12px;padding:14px;overflow-x:auto;display:flex;flex-direction:column;gap:14px;align-items:center}
+.visual svg{display:block;max-width:100%;height:auto}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 2px;font-size:.85em}
+.frac span:first-child{border-bottom:2px solid currentColor;padding:0 3px 2px}
+.frac span:last-child{padding:2px 3px 0}
+
+.next-row{display:flex;justify-content:flex-end}
+table.res-table{border-collapse:collapse;width:100%;font-size:17px}
+.res-table th,.res-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.res-table th{font-size:15px;color:var(--muted)}
+.status{font-weight:700;border-radius:999px;padding:3px 10px;font-size:14px;white-space:nowrap}
+.s1{background:var(--ok-bg);color:#14532D}
+.s2{background:#FEF6DD;color:#7A5200}
+.s3{background:var(--rangt-bg);color:var(--rangt)}
+.table-wrap{overflow-x:auto}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.stat b{font-size:32px;line-height:1.1}
+
+@media (max-width:760px){
+  .options{grid-template-columns:minmax(0,1fr)}
+  .question{font-size:22px}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .reitir input{width:120px;font-size:22px}
+}
+</style>
+</head>
+<body class="fag-staerdfraedi">
+<script src="../efni.js"></script>
+<script src="kaflar.js"></script>
+<main class="wrap">
+<a class="heim" href="../index.html">← Forsíða</a>
+
+<!-- Upphafsskjár (teiknaður af leikjarammi.js) -->
+<section id="upphaf"></section>
+
+<!-- Leikjaskjár -->
+<section id="leikur" class="hidden">
+  <div class="stack">
+    <div class="row" style="justify-content:space-between">
+      <p class="muted" id="progress"></p>
+      <button class="btn ghost" id="btnQuit">Hætta</button>
+    </div>
+    <div class="bar" aria-hidden="true"><span id="barFill" style="width:0%"></span></div>
+    <div class="card stack" id="qCard">
+      <span class="tag" id="qTopic"></span>
+      <p class="question" id="qText"></p>
+      <div id="qVisual"></div>
+      <div class="options" id="options"></div>
+      <form class="answer-row hidden" id="answerForm" autocomplete="off">
+        <div class="reitir" id="reitir"></div>
+        <button class="btn acc" type="submit">Athuga</button>
+      </form>
+      <p class="err" id="inputErr" role="status"></p>
+      <div class="row"><button class="btn ghost" id="btnHint">Fá ábendingu</button><button class="btn ghost" id="btnRecap">Upprifjun</button></div>
+    </div>
+    <div id="feedback" aria-live="polite"></div>
+    <div class="next-row hidden" id="nextRow"><button class="btn acc" id="btnNext">Næsta spurning</button></div>
+  </div>
+</section>
+
+<!-- Niðurstöður (teiknaðar af leikjarammi.js) -->
+<section id="lok" class="hidden"></section>
+</main>
+
+<script src="myndir.js"></script>
+<script src="myndbond.js"></script>
+<script src="leikjarammi.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ================= SPURNINGABANKI =================
+     tegund: "val" (fjölval) eða "skrifa" (nemandi skrifar svar)
+     Í "skrifa": eining er skrifuð aftan við reitinn og tekid eru svör sem eru tekin gild.
+       reitir: [{eining, milli}] fyrir fleiri en einn reit (t.d. klst. og mín.); þá er tekid listi af listum.
+       klukka: true ef svarið er klukkan, t.d. 13:10.
+     syna: mynd sem fylgir spurningunni · abMynd: mynd í ábendingu · mynd: mynd í útskýringu (má vera listi)
+     Myndirnar eru teiknaðar með myndir.js. _l_ er skáletrað eins og breyturnar í bókinni. */
+  var EFNI = ["Mælieiningar","Ummál","Flatarmál rétthyrninga","Flatarmál þríhyrninga","Samsíðungar og samsettar myndir","Yfirborðsflatarmál","Rúmmál","Tími","Vegalengd, hraði og tími"];
+
+  var KLST_MIN = [{eining:"klst."},{eining:"mín.", milli:"og"}];
+  var L_FORM = [[0,0],[6,0],[6,2],[2,2],[2,5],[0,5]];
+  function rett(l, b, merki, o){ var m = {teg:"flatarmynd", pts:[[0,0],[l,0],[l,b],[0,b]], hlidar:merki}; for(var k in (o || {})) m[k] = o[k]; return m; }
+
+  /* Röð: efni fyrir efni, auðveldast fyrst og erfiðast síðast */
+  var SPURNINGAR = [
+    /* ---------- Mælieiningar ---------- */
+    { efni:"Mælieiningar", tegund:"val",
+      texti:"Hve margir sentimetrar eru í einum metra?",
+      svor:["100","10","1 000","60"], rett:0,
+      abending:"Metri er 10 desimetrar og desimetri er 10 sentimetrar.",
+      utskyring:["1 m = 10 dm = 100 cm","Í einum metra eru 100 sentimetrar."],
+      mynd:{teg:"einingar", einingar:["m","dm","cm","mm"], merkt:[0,2], nidur:false} },
+
+    { efni:"Mælieiningar", tegund:"skrifa",
+      texti:"Skrifaðu 4 m í sentimetrum.",
+      eining:"cm", tekid:["400"], svar:"400 cm",
+      abending:"Sentimetri er minni eining en metri. Þá er margfaldað. Í einum metra eru 100 cm.",
+      utskyring:["4 · 100 = 400","4 m = 400 cm"],
+      mynd:{teg:"tafla", haus:["m","dm","cm"], radir:[["4","40","400"]]} },
+
+    { efni:"Mælieiningar", tegund:"skrifa",
+      texti:"Skrifaðu 2,7 m í sentimetrum.",
+      eining:"cm", tekid:["270"], svar:"270 cm",
+      abending:"Margfaldaðu með 100. Komman færist tvö sæti til hægri.",
+      utskyring:["2,7 · 100 = 270","2,7 m = 270 cm"],
+      mynd:{teg:"tafla", haus:["m","dm","cm"], radir:[["2,7","27","270"]]} },
+
+    { efni:"Mælieiningar", tegund:"skrifa",
+      texti:"Skrifaðu 380 cm í metrum.",
+      eining:"m", tekid:["3,8"], svar:"3,8 m",
+      abending:"Metri er stærri eining en sentimetri. Þá er deilt með 100.",
+      utskyring:["380 : 100 = 3,8","380 cm = 3,8 m"],
+      mynd:{teg:"einingar", einingar:["m","dm","cm","mm"], merkt:[0,2], upp:false} },
+
+    { efni:"Mælieiningar", tegund:"skrifa",
+      texti:"Skrifaðu 35 mm í sentimetrum.",
+      eining:"cm", tekid:["3,5"], svar:"3,5 cm",
+      abending:"Í einum sentimetra eru 10 millimetrar. Deildu með 10.",
+      utskyring:["35 : 10 = 3,5","35 mm = 3,5 cm"] },
+
+    { efni:"Mælieiningar", tegund:"skrifa",
+      texti:"Skrifaðu 3,5 km í metrum.",
+      eining:"m", tekid:["3500"], svar:"3 500 m",
+      abending:"Í einum kílómetra eru 1 000 metrar.",
+      utskyring:["3,5 · 1 000 = 3 500","3,5 km = 3 500 m"],
+      mynd:{teg:"tafla", haus:["km","m"], radir:[["1","1 000"],["3,5","3 500"]], hl:1} },
+
+    { efni:"Mælieiningar", tegund:"val",
+      texti:"Hvaða mælieiningu vantar? 40 cm + 25 ? = 42,5 cm",
+      svor:["mm","cm","dm","m"], rett:0,
+      abending:"42,5 cm − 40 cm = 2,5 cm. Í hvaða einingu verður 2,5 cm að 25?",
+      utskyring:["42,5 cm − 40 cm = 2,5 cm","2,5 cm = 25 mm","40 cm + 25 mm = 42,5 cm"] },
+
+    /* ---------- Ummál ---------- */
+    { efni:"Ummál", tegund:"skrifa",
+      texti:"Hvert er ummál rétthyrningsins?",
+      syna:rett(6, 4, {0:"6 cm", 3:"4 cm"}, {max:[220,150]}),
+      eining:"cm", tekid:["20"], svar:"20 cm",
+      abending:"Ummálið er lengdin allan hringinn. Gagnstæðar hliðar í rétthyrningi eru jafn langar.",
+      utskyring:["6 + 4 + 6 + 4 = 20","Ummálið er 20 cm."],
+      mynd:rett(6, 4, {0:"6 cm", 1:"4 cm", 2:"6 cm", 3:"4 cm"}, {max:[220,150]}) },
+
+    { efni:"Ummál", tegund:"skrifa",
+      texti:"Hvert er ummál þríhyrningsins?",
+      syna:{teg:"flatarmynd", pts:[[0,0],[5,0],[1.5,3]], hlidar:{0:"5,0 cm", 1:"4,3 cm", 2:"3,4 cm"}, max:[240,150]},
+      eining:"cm", tekid:["12,7"], svar:"12,7 cm",
+      abending:"Leggðu saman lengdir allra hliðanna.",
+      utskyring:["5,0 + 4,3 + 3,4 = 12,7","Ummálið er 12,7 cm."] },
+
+    { efni:"Ummál", tegund:"skrifa",
+      texti:"Ferningur hefur 7 cm langar hliðar. Hvert er ummálið?",
+      eining:"cm", tekid:["28"], svar:"28 cm",
+      abending:"Ferningur hefur fjórar jafn langar hliðar.",
+      utskyring:["_U_ = 4 · 7 = 28","Ummálið er 28 cm."],
+      mynd:{teg:"flatarmynd", pts:[[0,0],[1,0],[1,1],[0,1]], jafnar:[[0,1],[1,1],[2,1],[3,1]], hlidar:{0:"7 cm"}, max:[120,120]} },
+
+    { efni:"Ummál", tegund:"skrifa",
+      texti:"Reglulegur sexhyrningur hefur 4,5 cm langar hliðar. Hvert er ummálið?",
+      syna:{teg:"flatarmynd", pts:[[0,0],[1,0],[1.5,0.866],[1,1.732],[0,1.732],[-0.5,0.866]], jafnar:[[0,1],[1,1],[2,1],[3,1],[4,1],[5,1]], hlidar:{0:"4,5 cm"}, max:[170,150]},
+      eining:"cm", tekid:["27"], svar:"27 cm",
+      abending:"Í reglulegum marghyrningi eru allar hliðarnar jafn langar. Hve margar hliðar hefur sexhyrningur?",
+      utskyring:["Sexhyrningur hefur 6 hliðar.","_U_ = 6 · 4,5 = 27","Ummálið er 27 cm."] },
+
+    { efni:"Ummál", tegund:"skrifa",
+      texti:"Ummál reglulegs fimmhyrnings er 45 cm. Hve löng er hver hlið?",
+      eining:"cm", tekid:["9"], svar:"9 cm",
+      abending:"Fimmhyrningur hefur 5 jafn langar hliðar. Deildu ummálinu með 5.",
+      utskyring:["45 : 5 = 9","Hver hlið er 9 cm."],
+      mynd:{teg:"flatarmynd", pts:[[0,0],[4,0],[5.236,3.804],[2,6.155],[-1.236,3.804]], jafnar:[[0,1],[1,1],[2,1],[3,1],[4,1]], hlidar:{0:"9 cm"}, max:[150,120]} },
+
+    { efni:"Ummál", tegund:"skrifa",
+      texti:"Ummál rétthyrnings er 30 cm. Lengdin er 9 cm. Hver er breiddin?",
+      eining:"cm", tekid:["6"], svar:"6 cm",
+      abending:"Lengdin og breiddin eru saman hálft ummálið.",
+      utskyring:["30 : 2 = 15","15 − 9 = 6","Breiddin er 6 cm."],
+      mynd:rett(9, 6, {0:"9 cm", 1:"6 cm", 2:"9 cm", 3:"6 cm"}, {max:[220,150]}) },
+
+    /* ---------- Flatarmál rétthyrninga ---------- */
+    { efni:"Flatarmál rétthyrninga", tegund:"val",
+      texti:"Í hvaða mælieiningu er gott að mæla flatarmál gólfsins í kennslustofunni?",
+      svor:["m²","m","cm³","km"], rett:0,
+      abending:"Flatarmál er mælt í einingum eins og fersentimetrum, fermetrum og ferkílómetrum.",
+      utskyring:["Flatarmál er mælt í einingum eins og cm², m² og km².","Gólf í kennslustofu er mælt í fermetrum, m²."] },
+
+    { efni:"Flatarmál rétthyrninga", tegund:"skrifa",
+      texti:"Hvert er flatarmál rétthyrningsins? Hver reitur er 1 cm².",
+      syna:rett(5, 3, {}, {rudunet:"inni", kvardi:34}),
+      eining:"cm²", tekid:["15"], svar:"15 cm²",
+      abending:"Teldu reitina í neðstu röðinni og margfaldaðu með fjölda raða.",
+      utskyring:["Í neðstu röðinni eru 5 reitir og raðirnar eru 3.","5 · 3 = 15","Flatarmálið er 15 cm²."] },
+
+    { efni:"Flatarmál rétthyrninga", tegund:"skrifa",
+      texti:"Rétthyrningur er 8 m á lengd og 5 m á breidd. Hvert er flatarmálið?",
+      syna:rett(8, 5, {0:"8 m", 3:"5 m"}, {max:[220,150]}),
+      eining:"m²", tekid:["40"], svar:"40 m²",
+      abending:"Flatarmál rétthyrnings: _F_ = _l_ · _b_ (lengd · breidd).",
+      utskyring:["_F_ = 8 · 5 = 40","Flatarmálið er 40 m²."] },
+
+    { efni:"Flatarmál rétthyrninga", tegund:"skrifa",
+      texti:"Ferningur hefur 6 m langar hliðar. Hvert er flatarmálið?",
+      eining:"m²", tekid:["36"], svar:"36 m²",
+      abending:"Í ferningi eru allar hliðarnar jafn langar: _F_ = _l_ · _l_.",
+      utskyring:["_F_ = 6 · 6 = 36","Flatarmálið er 36 m²."] },
+
+    { efni:"Flatarmál rétthyrninga", tegund:"skrifa",
+      texti:"Reiknaðu flatarmál rétthyrnings þar sem lengdin er 4,5 cm og breiddin 2,0 cm.",
+      eining:"cm²", tekid:["9"], svar:"9 cm²",
+      abending:"Margfaldaðu lengdina með breiddinni. 4,5 · 2 er það sama og 4,5 + 4,5.",
+      utskyring:["_F_ = 4,5 · 2,0 = 9,0","Flatarmálið er 9 cm²."],
+      mynd:rett(4.5, 2, {0:"4,5 cm", 3:"2,0 cm"}, {max:[220,120]}) },
+
+    { efni:"Flatarmál rétthyrninga", tegund:"skrifa",
+      texti:"Flatarmál rétthyrnings er 24 cm² og lengdin er 8 cm. Hver er breiddin?",
+      syna:rett(8, 3, {0:"8 cm", 3:"?"}, {texti:"_F_ = 24 cm²", max:[230,120]}),
+      eining:"cm", tekid:["3"], svar:"3 cm",
+      abending:"Hugsaðu: 8 · ? = 24.",
+      utskyring:["24 : 8 = 3","Breiddin er 3 cm."] },
+
+    { efni:"Flatarmál rétthyrninga", tegund:"skrifa",
+      texti:"Flatarmál fernings er 49 m². Hve löng er hver hlið?",
+      eining:"m", tekid:["7"], svar:"7 m",
+      abending:"Hvaða tala margfölduð með sjálfri sér gefur 49?",
+      utskyring:["7 · 7 = 49","Hver hlið er 7 m."] },
+
+    { efni:"Flatarmál rétthyrninga", tegund:"skrifa",
+      texti:"Rétthyrningur er 12 m á lengd og 5 m á breidd. Ferningur hefur 7 m langar hliðar. Hve miklu stærra er flatarmál rétthyrningsins en ferningsins?",
+      eining:"m²", tekid:["11"], svar:"11 m²",
+      abending:"Reiknaðu fyrst flatarmál beggja myndanna og dragðu svo minna flatarmálið frá því stærra.",
+      utskyring:["Rétthyrningurinn: 12 · 5 = 60 m²","Ferningurinn: 7 · 7 = 49 m²","60 − 49 = 11 m²"] },
+
+    /* ---------- Flatarmál þríhyrninga ---------- */
+    { efni:"Flatarmál þríhyrninga", tegund:"val",
+      texti:"Hvað þarftu að vita til að reikna flatarmál þríhyrnings?",
+      svor:["Grunnlínuna og hæðina","Allar þrjár hliðarnar","Öll hornin","Ummálið"], rett:0,
+      abending:"Flatarmál þríhyrnings er _F_ = {_g_ · _h_/2}.",
+      utskyring:["Til að reikna flatarmál þríhyrnings þurfum við að vita lengd grunnlínunnar og hæðarinnar.","_F_ = {_g_ · _h_/2}"],
+      mynd:{teg:"flatarmynd", pts:[[0,0],[8,0],[3,4]], strik:[{a:[3,4], b:[3,0], merki:"_h_", rettVid:[8,0]}], hlidar:{0:"_g_"}, max:[220,120]} },
+
+    { efni:"Flatarmál þríhyrninga", tegund:"skrifa",
+      texti:"Hvert er flatarmál þríhyrningsins?",
+      syna:{teg:"flatarmynd", pts:[[0,0],[6,0],[2,4]], strik:[{a:[2,4], b:[2,0], merki:"4 cm", rettVid:[6,0]}], hlidar:{0:"6 cm"}, max:[240,160]},
+      eining:"cm²", tekid:["12"], svar:"12 cm²",
+      abending:"Margfaldaðu grunnlínuna með hæðinni og deildu með 2.",
+      utskyring:["_F_ = {6 · 4/2} = {24/2} = 12","Flatarmálið er 12 cm²."],
+      mynd:{teg:"flatarmynd", pts:[[0,0],[6,0],[6,4],[0,4]], fylla:"#FFFFFF", svaedi:[{pts:[[0,0],[6,0],[2,4]], lit:"#FCEFB4", utlina:true}], strik:[{a:[2,4], b:[2,0], rettVid:[6,0]}], hlidar:{0:"6 cm", 1:"4 cm"}, max:[220,140]} },
+
+    { efni:"Flatarmál þríhyrninga", tegund:"skrifa",
+      texti:"Grunnlína þríhyrnings er 10 cm og hæðin 7 cm. Hvert er flatarmálið?",
+      eining:"cm²", tekid:["35"], svar:"35 cm²",
+      abending:"_F_ = {_g_ · _h_/2}",
+      utskyring:["_F_ = {10 · 7/2} = {70/2} = 35","Flatarmálið er 35 cm²."] },
+
+    { efni:"Flatarmál þríhyrninga", tegund:"val",
+      texti:"Grunnlínan er AB. Hvaða strik er hæðin?",
+      syna:{teg:"flatarmynd", pts:[[0,0],[7,0],[2.5,4]], strik:[{a:[2.5,4], b:[2.5,0], rettVid:[7,0]}], nofn:{0:"A", 1:"B", 2:"C"}, punktar:[{p:[2.5,0], t:"D", dy:16}], max:[240,150]},
+      svor:["CD","AC","BC","AB"], rett:0,
+      abending:"Hæðin er hornrétt á grunnlínuna. Leitaðu að litla ferningnum sem sýnir rétt horn.",
+      utskyring:["Strikið CD er hornrétt á grunnlínuna AB.","Hæðin er CD."] },
+
+    { efni:"Flatarmál þríhyrninga", tegund:"skrifa",
+      texti:"Hvert er flatarmál þríhyrningsins?",
+      syna:{teg:"flatarmynd", pts:[[0,0],[5,0],[7.5,4]], strik:[{a:[7.5,4], b:[7.5,0], merki:"4 cm", rettVid:[0,0], framlengja:[[5,0],[7.5,0]]}], hlidar:{0:"5 cm"}, max:[240,140]},
+      eining:"cm²", tekid:["10"], svar:"10 cm²",
+      abending:"Hæðin lendir utan við þríhyrninginn en reglan er sú sama: _F_ = {_g_ · _h_/2}.",
+      utskyring:["Grunnlínan er 5 cm og hæðin 4 cm.","_F_ = {5 · 4/2} = {20/2} = 10","Flatarmálið er 10 cm²."] },
+
+    { efni:"Flatarmál þríhyrninga", tegund:"skrifa",
+      texti:"Flatarmál þríhyrnings er 20 cm² og grunnlínan er 8 cm. Hver er hæðin?",
+      eining:"cm", tekid:["5"], svar:"5 cm",
+      abending:"Rétthyrningur með sömu grunnlínu og hæð er tvöfalt stærri en þríhyrningurinn.",
+      utskyring:["Rétthyrningurinn er 2 · 20 = 40 cm².","40 : 8 = 5","Hæðin er 5 cm."] },
+
+    /* ---------- Samsíðungar og samsettar myndir ---------- */
+    { efni:"Samsíðungar og samsettar myndir", tegund:"skrifa",
+      texti:"Hvert er flatarmál samsíðungsins?",
+      syna:{teg:"flatarmynd", pts:[[0,0],[7,0],[9,4],[2,4]], strik:[{a:[2,4], b:[2,0], merki:"4 cm", rettVid:[7,0]}], hlidar:{0:"7 cm"}, max:[250,140]},
+      eining:"cm²", tekid:["28"], svar:"28 cm²",
+      abending:"Flatarmál samsíðungs er grunnlína sinnum hæð: _F_ = _g_ · _h_.",
+      utskyring:["_F_ = 7 · 4 = 28","Flatarmálið er 28 cm²."],
+      mynd:{teg:"flatarmynd", pts:[[0,0],[7,0],[9,4],[2,4]], svaedi:[{pts:[[0,0],[2,0],[2,4]], lit:"#E3D7F3", utlina:true},{pts:[[7,0],[9,0],[9,4]], strikad:true}], strik:[{a:[2,4], b:[2,0]}], orv:{fra:[1,0], til:[8,0]}, max:[250,130]} },
+
+    { efni:"Samsíðungar og samsettar myndir", tegund:"skrifa",
+      texti:"Grunnlína samsíðungs er 8,0 m og hæðin 5,5 m. Hvert er flatarmálið?",
+      eining:"m²", tekid:["44"], svar:"44 m²",
+      abending:"_F_ = _g_ · _h_. 8 · 5,5 er það sama og 8 · 5 + 8 · 0,5.",
+      utskyring:["_F_ = 8,0 · 5,5 = 44","Flatarmálið er 44 m²."] },
+
+    { efni:"Samsíðungar og samsettar myndir", tegund:"skrifa",
+      texti:"Hvert er flatarmál myndarinnar?",
+      syna:{teg:"flatarmynd", pts:L_FORM, hlidar:{0:"6 m", 1:"2 m", 2:"4 m", 3:"3 m", 4:"2 m", 5:"5 m"}, max:[230,180]},
+      eining:"m²", tekid:["18"], svar:"18 m²",
+      abending:"Skiptu myndinni í tvo rétthyrninga.",
+      utskyring:["Vinstri hlutinn: 2 · 5 = 10 m²","Hægri hlutinn: 4 · 2 = 8 m²","10 + 8 = 18","Flatarmálið er 18 m²."],
+      mynd:{teg:"flatarmynd", pts:L_FORM, svaedi:[{pts:[[0,0],[2,0],[2,5],[0,5]], lit:"#BFE3F5", texti:"10"},{pts:[[2,0],[6,0],[6,2],[2,2]], lit:"#F9D0E1", texti:"8"}], strik:[{a:[2,2], b:[2,0]}], hlidar:{0:"6 m", 1:"2 m", 2:"4 m", 3:"3 m", 4:"2 m", 5:"5 m"}, max:[230,180]} },
+
+    { efni:"Samsíðungar og samsettar myndir", tegund:"skrifa",
+      texti:"Hvert er ummál myndarinnar?",
+      syna:{teg:"flatarmynd", pts:L_FORM, hlidar:{0:"6 m", 1:"2 m", 2:"4 m", 3:"3 m", 4:"2 m", 5:"5 m"}, max:[230,180]},
+      eining:"m", tekid:["22"], svar:"22 m",
+      abending:"Leggðu saman allar sex hliðarnar.",
+      utskyring:["6 + 2 + 4 + 3 + 2 + 5 = 22","Ummálið er 22 m."] },
+
+    { efni:"Samsíðungar og samsettar myndir", tegund:"skrifa",
+      texti:"Hvert er flatarmál trapisunnar?",
+      syna:{teg:"flatarmynd", pts:[[0,0],[10,0],[8,4],[2,4]], strik:[{a:[2,4], b:[2,0], merki:"4 cm", hlid:"h", rettVid:[10,0]}], hlidar:{0:"10 cm", 2:"6 cm"}, max:[260,130]},
+      eining:"cm²", tekid:["32"], svar:"32 cm²",
+      abending:"Skiptu trapisunni í rétthyrning og tvo þríhyrninga.",
+      utskyring:["Rétthyrningurinn: 6 · 4 = 24 cm²","Hvor þríhyrningur: {2 · 4/2} = 4 cm²","24 + 4 + 4 = 32","Flatarmálið er 32 cm²."],
+      mynd:{teg:"flatarmynd", pts:[[0,0],[10,0],[8,4],[2,4]], svaedi:[{pts:[[0,0],[2,0],[2,4]], lit:"#F9D0E1", texti:"4", dx:-6, dy:12},{pts:[[2,0],[8,0],[8,4],[2,4]], lit:"#BFE3F5", texti:"24"},{pts:[[8,0],[10,0],[8,4]], lit:"#F9D0E1", texti:"4", dx:6, dy:12}], strik:[{a:[2,4], b:[2,0]},{a:[8,4], b:[8,0]}], hlidar:{0:"10 cm", 2:"6 cm"}, max:[260,130]} },
+
+    { efni:"Samsíðungar og samsettar myndir", tegund:"skrifa",
+      texti:"Grunnlína samsíðungs er 9 m og hæðin 7 m. Ferningur hefur 6 m langar hliðar. Hve miklu stærra er flatarmál samsíðungsins en ferningsins?",
+      eining:"m²", tekid:["27"], svar:"27 m²",
+      abending:"Reiknaðu flatarmál beggja myndanna og dragðu svo minna flatarmálið frá því stærra.",
+      utskyring:["Samsíðungurinn: 9 · 7 = 63 m²","Ferningurinn: 6 · 6 = 36 m²","63 − 36 = 27 m²"] },
+
+    /* ---------- Yfirborðsflatarmál ---------- */
+    { efni:"Yfirborðsflatarmál", tegund:"val",
+      texti:"Hve marga fleti hefur kassi (réttstrendingur)?",
+      syna:{teg:"kassi", l:5, b:3, h:3, falin:true, max:[200,140]},
+      svor:["6","4","8","12"], rett:0,
+      abending:"Teldu botn, lok og hliðarfletina. Sumir fletir sjást ekki á myndinni.",
+      utskyring:["Kassi hefur botn, lok og fjóra hliðarfleti.","Samtals eru fletirnir 6."],
+      mynd:{teg:"utflatt", l:5, b:3, h:3, max:[300,170]} },
+
+    { efni:"Yfirborðsflatarmál", tegund:"skrifa",
+      texti:"Teningur hefur 3 cm langar hliðar. Hvert er yfirborðsflatarmálið?",
+      syna:{teg:"kassi", l:3, b:3, h:3, merki:{l:"3 cm"}, max:[150,130]},
+      eining:"cm²", tekid:["54"], svar:"54 cm²",
+      abending:"Allir sex fletir tenings eru eins ferningar. Reiknaðu einn flöt fyrst.",
+      utskyring:["Einn flötur: 3 · 3 = 9 cm²","6 · 9 = 54","Yfirborðsflatarmálið er 54 cm²."] },
+
+    { efni:"Yfirborðsflatarmál", tegund:"skrifa",
+      texti:"Reiknaðu yfirborðsflatarmál kassans.",
+      syna:{teg:"kassi", l:5, b:4, h:2, litir:true, merki:{l:"5 cm", b:"4 cm", h:"2 cm"}, max:[220,140]},
+      eining:"cm²", tekid:["76"], svar:"76 cm²",
+      abending:"Fletirnir eru tveir og tveir eins. Reiknaðu bleiku, bláu og gulu fletina.",
+      utskyring:["Bleikir fletir: 2 · 5 · 4 = 40","Bláir fletir: 2 · 5 · 2 = 20","Gulir fletir: 2 · 4 · 2 = 16","40 + 20 + 16 = 76","Yfirborðsflatarmálið er 76 cm²."],
+      mynd:{teg:"utflatt", l:5, b:4, h:2, merki:{l:"5 cm", b:"4 cm", h:"2 cm"}, max:[320,180]} },
+
+    { efni:"Yfirborðsflatarmál", tegund:"skrifa",
+      texti:"Reiknaðu yfirborðsflatarmál kassans.",
+      syna:{teg:"kassi", l:6, b:2.5, h:4, litir:true, merki:{l:"6 cm", b:"2,5 cm", h:"4 cm"}, max:[220,150]},
+      eining:"cm²", tekid:["98"], svar:"98 cm²",
+      abending:"Reiknaðu flatarmál þriggja ólíkra flata. Margfaldaðu hvert flatarmál með 2 og leggðu svo saman.",
+      utskyring:["Bleikir fletir: 2 · 6 · 2,5 = 30","Bláir fletir: 2 · 6 · 4 = 48","Gulir fletir: 2 · 2,5 · 4 = 20","30 + 48 + 20 = 98","Yfirborðsflatarmálið er 98 cm²."] },
+
+    { efni:"Yfirborðsflatarmál", tegund:"skrifa",
+      texti:"Reiknaðu yfirborðsflatarmál píramídans. Botninn er ferningur.",
+      syna:{teg:"piramidi", a:4, hT:5, merki:{a:"4 cm", a2:"4 cm", hT:"5 cm"}, max:[210,170]},
+      eining:"cm²", tekid:["56"], svar:"56 cm²",
+      abending:"Píramídinn hefur ferningslaga botn og fjóra eins þríhyrninga.",
+      utskyring:["Botninn: 4 · 4 = 16 cm²","Hver þríhyrningur: {4 · 5/2} = 10 cm²","16 + 4 · 10 = 16 + 40 = 56","Yfirborðsflatarmálið er 56 cm²."],
+      mynd:{teg:"piramidiUtflatt", a:4, hT:5, merki:{a:"4 cm", hT:"5 cm"}, kv:16} },
+
+    /* ---------- Rúmmál ---------- */
+    { efni:"Rúmmál", tegund:"skrifa",
+      texti:"Hve margir kubbar eru í kassanum?",
+      syna:{teg:"kubbar", l:4, b:2, h:3, kv:30},
+      eining:"kubbar", tekid:["24"], svar:"24 kubbar",
+      abending:"Teldu kubbana í botninum og margfaldaðu með fjölda laga.",
+      utskyring:["Í botninum eru 4 · 2 = 8 kubbar.","Lögin eru 3. Kubbarnir eru því 3 · 8 = 24.","Í kassanum eru 24 kubbar."],
+      mynd:{teg:"kubbar", l:4, b:2, h:3, kv:26, adskilin:true, botn:true} },
+
+    { efni:"Rúmmál", tegund:"skrifa",
+      texti:"Reiknaðu rúmmál kassans.",
+      syna:{teg:"kassi", l:5, b:3, h:2, merki:{l:"5 cm", b:"3 cm", h:"2 cm"}, max:[220,140]},
+      eining:"cm³", tekid:["30"], svar:"30 cm³",
+      abending:"_R_ = _l_ · _b_ · _h_ (lengd · breidd · hæð)",
+      utskyring:["_R_ = 5 · 3 · 2 = 30","Rúmmálið er 30 cm³."] },
+
+    { efni:"Rúmmál", tegund:"skrifa",
+      texti:"Teningur hefur 5 cm langar hliðar. Hvert er rúmmálið?",
+      eining:"cm³", tekid:["125"], svar:"125 cm³",
+      abending:"Í teningi eru allar hliðarnar jafn langar: _R_ = _a_ · _a_ · _a_.",
+      utskyring:["_R_ = 5 · 5 · 5 = 125","Rúmmálið er 125 cm³."] },
+
+    { efni:"Rúmmál", tegund:"val",
+      texti:"Hve margir lítrar eru 1 dm³?",
+      svor:["1 lítri","10 lítrar","100 lítrar","1 000 lítrar"], rett:0,
+      abending:"1 dm³ er teningur með 10 cm langar hliðar.",
+      utskyring:["1 dm³ = 1 lítri"],
+      mynd:{teg:"kassi", l:10, b:10, h:10, merki:{l:"10 cm", h:"10 cm"}, textar:{fram:"1 dm³"}, max:[140,120]} },
+
+    { efni:"Rúmmál", tegund:"skrifa",
+      texti:"Kennslustofa er 10 m á lengd, 7 m á breidd og 3 m á hæð. Hvert er rúmmál kennslustofunnar?",
+      eining:"m³", tekid:["210"], svar:"210 m³",
+      abending:"_R_ = _l_ · _b_ · _h_",
+      utskyring:["_R_ = 10 · 7 · 3 = 210","Rúmmál kennslustofunnar er 210 m³."] },
+
+    { efni:"Rúmmál", tegund:"skrifa",
+      texti:"Fiskabúr er 4 dm á lengd, 2 dm á breidd og 3 dm á hæð. Hve marga lítra rúmar það?",
+      eining:"lítra", tekid:["24"], svar:"24 lítrar",
+      abending:"Reiknaðu rúmmálið í dm³. 1 dm³ = 1 lítri.",
+      utskyring:["4 · 2 · 3 = 24","24 dm³ = 24 lítrar"] },
+
+    { efni:"Rúmmál", tegund:"skrifa",
+      texti:"Kassi er 30 cm á lengd, 20 cm á breidd og 10 cm á hæð. Hve marga lítra rúmar hann?",
+      eining:"lítra", tekid:["6"], svar:"6 lítrar",
+      abending:"Breyttu öllum mælitölum í dm áður en þú reiknar.",
+      utskyring:["30 cm = 3 dm, 20 cm = 2 dm og 10 cm = 1 dm","3 · 2 · 1 = 6","6 dm³ = 6 lítrar"] },
+
+    /* ---------- Tími ---------- */
+    { efni:"Tími", tegund:"skrifa",
+      texti:"Hve margar mínútur eru í 2{1/2} klst.?",
+      eining:"mín.", tekid:["150"], svar:"150 mín.",
+      abending:"1 klst. = 60 mín. Hálf klukkustund er 30 mín.",
+      utskyring:["2 · 60 = 120","120 + 30 = 150","2{1/2} klst. = 150 mín."] },
+
+    { efni:"Tími", tegund:"skrifa",
+      texti:"Klukkurnar sýna tímann fyrst og svo seinna. Hve langur tími líður?",
+      syna:{teg:"klukka", klukkur:["10:15","10:50"], titlar:["Fyrst","Svo"]},
+      eining:"mín.", tekid:["35"], svar:"35 mín.",
+      abending:"Stóri vísirinn sýnir mínúturnar. Hann fer frá 3 til 10. Hvert bil á milli talnanna er 5 mínútur.",
+      utskyring:["Klukkan er fyrst 10:15 og svo 10:50.","Frá kl. 10:15 til kl. 10:50 eru 35 mínútur."] },
+
+    { efni:"Tími", tegund:"skrifa",
+      texti:"Hve langur tími líður frá kl. 08:40 til kl. 11:15?",
+      reitir:KLST_MIN, tekid:[["2"],["35"]], svar:"2 klst. og 35 mín.",
+      abending:"Farðu fyrst upp í heila klukkustund: frá kl. 08:40 til kl. 09:00.",
+      utskyring:["Frá kl. 08:40 til 09:00 eru 20 mín.","Frá kl. 09:00 til 11:00 eru 2 klst.","Frá kl. 11:00 til 11:15 eru 15 mín.","Samtals 2 klst. og 35 mín."],
+      mynd:{teg:"timalina", fra:"08:40", til:"11:15", hopp:[{fra:"08:40", til:"09:00", t:"20 mín."},{fra:"09:00", til:"11:00", t:"2 klst."},{fra:"11:00", til:"11:15", t:"15 mín."}]} },
+
+    { efni:"Tími", tegund:"skrifa",
+      texti:"Rúta leggur af stað kl. 09:35 og kemur á áfangastað kl. 13:10. Hve lengi er rútan á leiðinni?",
+      reitir:KLST_MIN, tekid:[["3"],["35"]], svar:"3 klst. og 35 mín.",
+      abending:"Brottfarartíminn er kl. 09:35 og komutíminn kl. 13:10. Farðu fyrst upp í kl. 10:00.",
+      utskyring:["Frá kl. 09:35 til 10:00 eru 25 mín.","Frá kl. 10:00 til 13:00 eru 3 klst.","Frá kl. 13:00 til 13:10 eru 10 mín.","Samtals 3 klst. og 35 mín."],
+      mynd:{teg:"timalina", fra:"09:35", til:"13:10", hopp:[{fra:"09:35", til:"10:00", t:"25 mín."},{fra:"10:00", til:"13:00", t:"3 klst."},{fra:"13:00", til:"13:10", t:"10 mín."}]} },
+
+    { efni:"Tími", tegund:"skrifa",
+      texti:"Æfing byrjar kl. 16:30 og endar kl. 18:45. Hve löng er æfingin?",
+      reitir:KLST_MIN, tekid:[["2"],["15"]], svar:"2 klst. og 15 mín.",
+      abending:"Ef mínúturnar verða 60 eða fleiri er 60 mín. breytt í 1 klst.",
+      utskyring:["Frá kl. 16:30 til 17:00 eru 30 mín.","Frá kl. 17:00 til 18:00 er 1 klst.","Frá kl. 18:00 til 18:45 eru 45 mín.","30 mín. + 45 mín. = 75 mín.","75 mín. = 1 klst. og 15 mín.","Samtals 2 klst. og 15 mín."],
+      mynd:{teg:"timalina", fra:"16:30", til:"18:45", hopp:[{fra:"16:30", til:"17:00", t:"30 mín."},{fra:"17:00", til:"18:00", t:"1 klst."},{fra:"18:00", til:"18:45", t:"45 mín."}]} },
+
+    { efni:"Tími", tegund:"skrifa",
+      texti:"Embla fór á skíði kl. 10:40 og var á skíðum í 2 klst. og 30 mín. Hvað var klukkan þegar hún hætti?",
+      reitir:[{forskeyti:"kl.", klukka:true}], klukka:true, tekid:["13:10"], svar:"kl. 13:10",
+      abending:"Bættu fyrst við heilu klukkustundunum. Þá er klukkan 12:40. Svo eru 30 mínútur eftir.",
+      utskyring:["Kl. 10:40 + 2 klst. = kl. 12:40","Frá kl. 12:40 eru 20 mín. upp í kl. 13:00 og þá eru 10 mín. eftir.","Klukkan var 13:10."],
+      mynd:{teg:"timalina", fra:"10:40", til:"13:10", hopp:[{fra:"10:40", til:"12:40", t:"2 klst."},{fra:"12:40", til:"13:00", t:"20 mín."},{fra:"13:00", til:"13:10", t:"10 mín."}]} },
+
+    { efni:"Tími", tegund:"skrifa",
+      texti:"Vala fór að sofa kl. 21:50 og vaknaði kl. 07:15 næsta morgun. Hve lengi svaf hún?",
+      reitir:KLST_MIN, tekid:[["9"],["25"]], svar:"9 klst. og 25 mín.",
+      abending:"Farðu fyrst upp í kl. 22:00. Teldu svo heilu klukkustundirnar fram yfir miðnætti upp í kl. 07:00.",
+      utskyring:["Frá kl. 21:50 til 22:00 eru 10 mín.","Frá kl. 22:00 til 07:00 eru 9 klst.","Frá kl. 07:00 til 07:15 eru 15 mín.","Samtals 9 klst. og 25 mín."],
+      mynd:{teg:"timalina", fra:"21:50", til:"07:15", hopp:[{fra:"21:50", til:"22:00", t:"10 mín."},{fra:"22:00", til:"07:00", t:"9 klst."},{fra:"07:00", til:"07:15", t:"15 mín."}]} },
+
+    /* ---------- Vegalengd, hraði og tími ---------- */
+    { efni:"Vegalengd, hraði og tími", tegund:"skrifa",
+      texti:"Bíll ekur 70 km á klukkustund. Hve langt fer hann á 3 klst.?",
+      eining:"km", tekid:["210"], svar:"210 km",
+      abending:"Við finnum vegalengdina með því að margfalda hraðann með tímanum sem ferðin tekur.",
+      utskyring:["3 · 70 = 210","Bíllinn fer 210 km."] },
+
+    { efni:"Vegalengd, hraði og tími", tegund:"skrifa",
+      texti:"Sigga gengur 4 km á klukkustund. Hve langt gengur hún á hálfri klukkustund?",
+      eining:"km", tekid:["2"], svar:"2 km",
+      abending:"Á hálfri klukkustund gengur hún helmingi styttra en á einni klukkustund.",
+      utskyring:["4 : 2 = 2","Hún gengur 2 km."] },
+
+    { efni:"Vegalengd, hraði og tími", tegund:"skrifa",
+      texti:"Ragnar ók 240 km og var 4 klst. á leiðinni. Hver var meðalhraðinn?",
+      eining:"km/klst.", tekid:["60"], svar:"60 km/klst.",
+      abending:"Við finnum meðalhraðann með því að deila í vegalengdina með tímanum sem ferðin tekur.",
+      utskyring:["240 : 4 = 60","Meðalhraðinn var 60 km/klst."] },
+
+    { efni:"Vegalengd, hraði og tími", tegund:"skrifa",
+      texti:"Línuritið sýnir ferð bíls. Hver er hraði bílsins?",
+      syna:{teg:"ferdarit", klst:4, km:320, skref:80, linur:[{pts:[[0,0],[4,320]]}]},
+      eining:"km/klst.", tekid:["80"], svar:"80 km/klst.",
+      abending:"Lestu af línuritinu hve langt bíllinn er kominn eftir 1 klst.",
+      utskyring:["Eftir 1 klst. er bíllinn kominn 80 km.","Hraðinn er 80 km/klst."],
+      mynd:{teg:"ferdarit", klst:4, km:320, skref:80, linur:[{pts:[[0,0],[4,320]]}], lesa:[[1,80]]} },
+
+    { efni:"Vegalengd, hraði og tími", tegund:"skrifa",
+      texti:"Hekla hljóp 80 metra á 16 sekúndum. Hve marga metra hljóp hún á sekúndu?",
+      eining:"m/sek.", tekid:["5"], svar:"5 m/sek.",
+      abending:"Deildu í vegalengdina með fjölda sekúndnanna.",
+      utskyring:["80 : 16 = 5","Hraðinn var 5 m/sek."] },
+
+    { efni:"Vegalengd, hraði og tími", tegund:"val",
+      texti:"Línuritið sýnir bílferð. Hve lengi stóð bíllinn kyrr?",
+      syna:{teg:"ferdarit", klst:5, km:300, skref:100, yas:"Eknir km", linur:[{pts:[[0,0],[2,140],[2.5,140],[4,230],[5,300]]}]},
+      svor:["30 mín.","1 klst.","2 klst.","15 mín."], rett:0,
+      abending:"Þar sem línan er lárétt stendur bíllinn kyrr. Hvert lítið bil á lárétta ásnum er hálf klukkustund.",
+      utskyring:["Línan er lárétt frá 2 klst. til 2{1/2} klst.","Bíllinn stóð kyrr í hálfa klukkustund, 30 mín."] },
+
+    { efni:"Vegalengd, hraði og tími", tegund:"skrifa",
+      texti:"Anna hjólaði 45 km á 2{1/2} klst. Hver var meðalhraðinn?",
+      eining:"km/klst.", tekid:["18"], svar:"18 km/klst.",
+      abending:"2{1/2} klst. eru 5 hálfar klukkustundir. Hve langt fór hún á hálfri klukkustund?",
+      utskyring:["45 : 5 = 9 km á hálfri klukkustund","2 · 9 = 18","Meðalhraðinn var 18 km/klst."] },
+
+    { efni:"Vegalengd, hraði og tími", tegund:"skrifa",
+      texti:"Óli hjólar 12 km á klukkustund. Hann er 15 mínútur að hjóla í skólann. Hve langt hjólar hann?",
+      eining:"km", tekid:["3"], svar:"3 km",
+      abending:"15 mínútur eru {1/4} úr klukkustund.",
+      utskyring:["15 mín. = {1/4} klst.","12 : 4 = 3","Hann hjólar 3 km."] }
+  ];
+  window.__S = SPURNINGAR; /* fyrir sjálfvirkar prófanir */
+
+  /* ================= HJÁLPARFÖLL ================= */
+  var HROS = ["Rétt!","Vel gert!","Flott hjá þér!","Rétt svar!"];
+  function ein(n){ return (n % 10 === 1 && n % 100 !== 11); }
+  function shuffle(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  var fmt = MYNDIR.fmt;
+  function plain(s){ return String(s).replace(/\{([^{}\/]+)\/([^{}\/]+)\}/g, "$1/$2").replace(/_([A-Za-z])_/g, "$1"); }
+  /* Tala úr svari nemanda: bil, eining og punktur í stað kommu eru í lagi */
+  var EININGAR = /(km\/klst\.?|m\/sek\.?|cm²|cm2|cm³|cm3|dm²|dm2|dm³|dm3|m²|m2|m³|m3|km²|km2|km|dm|cm|mm|m|lítrar|lítra|lítri|l|klst\.?|mín\.?|sek\.?|kubbar|kubba|kubbur)$/;
+  function talagildi(s){
+    var t = String(s).toLowerCase().replace(/[\s\u00a0]/g, "").replace(EININGAR, "").replace(/,/g, ".");
+    return /^-?\d+(\.\d+)?$/.test(t) ? parseFloat(t) : NaN;
+  }
+  function klukkuMin(s){
+    var m = /^(?:kl\.?)?\s*(\d{1,2})\s*[:.,]?\s*(\d{2})$/.exec(String(s).trim().toLowerCase());
+    return m ? (Number(m[1]) % 24) * 60 + Number(m[2]) : NaN;
+  }
+  function saman(rett, svar, klukka){
+    if(klukka){ var a = klukkuMin(rett), b = klukkuMin(svar); return !isNaN(b) && a === b; }
+    var x = talagildi(rett), y = talagildi(svar);
+    if(!isNaN(x) && !isNaN(y)) return Math.abs(x - y) < 1e-9;
+    return String(rett).toLowerCase().replace(/\s/g, "") === String(svar).toLowerCase().replace(/\s/g, "");
+  }
+  function teikna(m){
+    if(!m) return "";
+    /* Tímalínur eru hafðar mjórri í síma svo að letrið verði ekki of smátt */
+    var listi = (Array.isArray(m) ? m : [m]).map(function(x){
+      if(x.teg !== "timalina") return x;
+      var y = {}; for(var k in x) y[k] = x[k];
+      y.breidd = Math.round(Math.min(x.breidd || 480, Math.max(300, (window.innerWidth || 1000) - 90)));
+      return y;
+    });
+    return "<div class=\"visual\">" + MYNDIR.teikna(listi) + "</div>";
+  }
+
+  /* ================= UPPRIFJUN =================
+     Birtist á undan fyrstu spurningu í hverju efni. Nemandinn getur opnað hana aftur. */
+  var UPPRIFJUN = {
+    "Mælieiningar":{atridi:["1 km = 1 000 m og 1 m = 10 dm = 100 cm = 1 000 mm.","Þegar farið er í minni einingu er margfaldað. Talan verður stærri.","Þegar farið er í stærri einingu er deilt. Talan verður minni."],
+      mynd:{teg:"einingar"}},
+    "Ummál":{atridi:["Ummál er lengdin allan hringinn í kringum mynd. Leggðu saman lengdir allra hliðanna.","Í reglulegum marghyrningi eru allar hliðarnar jafn langar og öll hornin jafn stór.","Ummál reglulegs marghyrnings er lengd einnar hliðar sinnum fjöldi hliðanna, t.d. _U_ = 5 · 12 = 60 cm."],
+      mynd:rett(9, 7, {0:"9 m", 1:"7 m", 2:"9 m", 3:"7 m"}, {max:[200,140]})},
+    "Flatarmál rétthyrninga":{atridi:["Flatarmál er stærð flatar. Það er mælt í einingum eins og cm², m² og km².","Rétthyrningur: _F_ = _l_ · _b_ (lengd · breidd). Ferningur: _F_ = _l_ · _l_.","Ef flatarmálið og önnur hliðin eru þekkt er deilt til að finna hina hliðina."],
+      mynd:rett(6, 3, {0:"6 cm", 3:"3 cm"}, {rudunet:"inni", texti:"18 cm²", max:[220,120]})},
+    "Flatarmál þríhyrninga":{atridi:["Í þríhyrningi eru notuð heitin grunnlína (_g_) og hæð (_h_). Hæðin er alltaf hornrétt á grunnlínuna.","Flatarmál þríhyrnings er helmingurinn af flatarmáli rétthyrnings með sömu grunnlínu og hæð.","_F_ = {_g_ · _h_/2}"],
+      mynd:{teg:"flatarmynd", pts:[[0,0],[8,0],[8,4],[0,4]], fylla:"#FFFFFF", svaedi:[{pts:[[0,0],[8,0],[3,4]], lit:"#FCEFB4", utlina:true}], strik:[{a:[3,4], b:[3,0], merki:"_h_", rettVid:[8,0]}], hlidar:{0:"_g_"}, max:[220,120]}},
+    "Samsíðungar og samsettar myndir":{atridi:["Flatarmál samsíðungs: _F_ = _g_ · _h_ (grunnlína · hæð).","Samsettri mynd er skipt í rétthyrninga og þríhyrninga. Svo er flatarmál hlutanna lagt saman.","Ummál samsettrar myndar: leggðu saman allar hliðarnar."],
+      mynd:{teg:"flatarmynd", pts:[[0,0],[6,0],[8,4],[2,4]], svaedi:[{pts:[[0,0],[2,0],[2,4]], lit:"#E3D7F3", utlina:true},{pts:[[6,0],[8,0],[8,4]], strikad:true}], strik:[{a:[2,4], b:[2,0], merki:"_h_"}], hlidar:{0:"_g_"}, orv:{fra:[1,0], til:[7,0]}, max:[220,110]}},
+    "Yfirborðsflatarmál":{atridi:["Yfirborðsflatarmál er samanlagt flatarmál allra flata þrívíðs forms.","Kassi hefur sex fleti. Gagnstæðir fletir eru eins.","Allir sex fletir tenings eru eins ferningar."],
+      mynd:[{teg:"kassi", l:6.5, b:4, h:3, litir:true, max:[200,120]},{teg:"utflatt", l:6.5, b:4, h:3, max:[280,150]}]},
+    "Rúmmál":{atridi:["Rúmmál er mælt í cm³, dm³ og m³.","Kassi: _R_ = _l_ · _b_ · _h_ (lengd · breidd · hæð). Teningur: _R_ = _a_ · _a_ · _a_.","1 dm³ = 1 lítri. Breyttu öllum mælitölum í dm áður en þú reiknar lítra."],
+      mynd:{teg:"kubbar", l:6, b:3, h:5, adskilin:true, botn:true, kv:20}},
+    "Tími":{atridi:["1 klst. = 60 mín. og 1 mín. = 60 sek.","Farðu fyrst upp í heila klukkustund. Teldu svo heilu klukkustundirnar og síðast mínúturnar sem eftir eru.","Ef mínúturnar verða 60 eða fleiri er 60 mín. breytt í 1 klst."],
+      mynd:{teg:"timalina", fra:"08:45", til:"13:20", hopp:[{fra:"08:45", til:"09:00", t:"15 mín."},{fra:"09:00", til:"13:00", t:"4 klst."},{fra:"13:00", til:"13:20", t:"20 mín."}]}},
+    "Vegalengd, hraði og tími":{atridi:["Hraði segir hve langt er farið á einni klukkustund (km/klst.) eða einni sekúndu (m/sek.).","Við finnum vegalengdina með því að margfalda hraðann með tímanum sem ferðin tekur, t.d. 3 · 15 = 45 km.","Við finnum meðalhraðann með því að deila í vegalengdina með tímanum sem ferðin tekur, t.d. 420 : 6 = 70 km/klst."],
+      mynd:{teg:"ferdarit", klst:3, km:240, skref:80, linur:[{pts:[[0,0],[3,240]]}], lesa:[[1,80]], breidd:320}}
+  };
+  var VS_TENGLAR = {"Mælieiningar":["maelieiningar","Mælieiningar"], "Ummál":["flatarmal","Ummál og flatarmál"], "Flatarmál rétthyrninga":["flatarmal","Ummál og flatarmál"],
+    "Flatarmál þríhyrninga":["thrihyrningur","Flatarmál þríhyrninga og samsíðunga"], "Samsíðungar og samsettar myndir":["samsettar","Flatarmál samsettra mynda"],
+    "Yfirborðsflatarmál":["yfirbord","Yfirborðsflatarmál"], "Rúmmál":["rummal","Rúmmál"], "Tími":["timi","Tími og tímaútreikningar"], "Vegalengd, hraði og tími":["hradi","Vegalengd, hraði og tími"]};
+  function showRecap(efni, hlid){
+    var u = UPPRIFJUN[efni];
+    if(!u) return false;
+    RAMMI.upprifjun({titill:efni, atridi:u.atridi.map(fmt), mynd:teikna(u.mynd),
+      tengill: VS_TENGLAR[efni] ? {texti:"Skoðaðu veggspjaldið „" + VS_TENGLAR[efni][1] + "“", slod:"veggspjald.html?v=" + VS_TENGLAR[efni][0]} : null,
+      hnappur: hlid ? "Byrja á spurningunum" : "Loka upprifjun",
+      eftir:function(){ if(game && game.cur && game.cur.q.tegund === "skrifa" && !game.cur.done) setTimeout(fokus, 30); }});
+    return true;
+  }
+  $("btnRecap").addEventListener("click", function(){ if(game && game.cur) showRecap(game.cur.q.efni, false); });
+
+  function show(id){ RAMMI.syna({start:"upphaf", play:"leikur", end:"lok"}[id] || id); }
+  function efniId(e){ return RAMMI.audkenni(e); }
+  function velja(ids){ return SPURNINGAR.filter(function(q){ return ids.indexOf(efniId(q.efni)) !== -1; }); }
+
+  /* ================= LEIKUR ================= */
+  var game = null;
+  function start(list, prof){
+    game = {list: list.slice(), i: 0, results: [], prof: !!prof, seen: {}};
+    RAMMI.hefja(game.list.map(function(q){ return efniId(q.efni); }), {prof:!!prof});
+    if(prof) EFNI.forEach(function(e){ game.seen[e] = true; });
+    load();
+    show("play");
+  }
+  function inntak(){ return Array.prototype.slice.call($("reitir").querySelectorAll("input")); }
+  function fokus(){ var a = inntak()[0]; if(a && !a.disabled && !RAMMI.upprifjunOpin()) a.focus(); }
+
+  function load(){
+    var q = game.list[game.i];
+    if(!game.seen[q.efni]){ game.seen[q.efni] = true; showRecap(q.efni, true); }
+    game.cur = {q:q, tries:0, hint:false, done:false};
+    var n = game.list.length;
+    $("progress").textContent = (game.prof ? "Æfing fyrir kaflapróf · " : "") + "Spurning " + (game.i + 1) + " af " + n;
+    $("barFill").style.width = (game.i / n * 100) + "%";
+    $("qTopic").textContent = q.efni;
+    $("qText").innerHTML = fmt(q.texti);
+    $("qVisual").innerHTML = teikna(q.syna);
+    $("feedback").innerHTML = "";
+    $("nextRow").classList.add("hidden");
+    $("inputErr").textContent = "";
+    /* Í æfingu fyrir kaflapróf er hvorki ábending né upprifjun */
+    $("btnHint").classList.toggle("hidden", game.prof);
+    $("btnRecap").classList.toggle("hidden", game.prof);
+    if(q.tegund === "val"){
+      $("answerForm").classList.add("hidden");
+      $("options").classList.remove("hidden");
+      $("options").innerHTML = "";
+      shuffle(q.svor.map(function(_, k){ return k; })).forEach(function(k){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.dataset.k = k;
+        b.innerHTML = "<span>" + fmt(q.svor[k]) + "</span><span class=\"mark\"></span>";
+        b.setAttribute("aria-label", plain(q.svor[k]));
+        b.addEventListener("click", function(){ answer(k === q.rett, b); });
+        $("options").appendChild(b);
+      });
+    } else {
+      $("options").classList.add("hidden");
+      $("answerForm").classList.remove("hidden");
+      var reitir = q.reitir || [{eining:q.eining || ""}];
+      $("reitir").innerHTML = reitir.map(function(r, i){
+        return (r.milli ? "<span class=\"milli\">" + r.milli + "</span>" : "") +
+               (r.forskeyti ? "<span class=\"eining\">" + r.forskeyti + "</span>" : "") +
+               "<label class=\"sr-only\" for=\"svar" + i + "\">Svar" + (r.eining ? " í " + plain(r.eining) : "") + "</label>" +
+               "<input id=\"svar" + i + "\" class=\"" + (q.reitir && !r.klukka ? "stutt" : "") + "\" inputmode=\"" + (r.klukka ? "text" : "decimal") + "\" autocomplete=\"off\"" + (r.klukka ? " placeholder=\"00:00\"" : "") + ">" +
+               (r.eining ? "<span class=\"eining\">" + fmt(r.eining) + "</span>" : "");
+      }).join("");
+      inntak().forEach(function(a){ a.addEventListener("input", function(){ $("inputErr").textContent = ""; inntak().forEach(function(b){ b.className = b.className.replace(/\s*(right|wrong)/g, ""); }); }); });
+      setTimeout(fokus, 30);
+    }
+  }
+
+  function showHint(prefix){
+    var q = game.cur.q;
+    game.cur.hint = true;
+    $("btnHint").classList.add("hidden");
+    $("feedback").innerHTML = "<div class=\"fb " + (prefix ? "bad" : "hint") + "\">" +
+      "<p class=\"fb-title\">" + (prefix || "Ábending") + "</p>" +
+      "<p>" + fmt(q.abending) + "</p>" + teikna(q.abMynd) + "</div>";
+  }
+  $("btnHint").addEventListener("click", function(){ showHint(""); });
+
+  function merkjaInntak(flokkur){ inntak().forEach(function(a){ a.className = a.className.replace(/\s*(right|wrong)/g, "") + " " + flokkur; }); }
+  $("answerForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var q = game.cur.q, gildi = inntak().map(function(a){ return a.value.trim(); });
+    if(gildi.some(function(v){ return v === ""; })){ $("inputErr").textContent = gildi.length > 1 ? "Skrifaðu svar í báða reitina." : "Skrifaðu svar fyrst."; return; }
+    $("inputErr").textContent = "";
+    var ok;
+    if(q.reitir && q.reitir.length > 1) ok = q.tekid.every(function(t, i){ return t.some(function(x){ return saman(x, gildi[i], q.klukka); }); });
+    else ok = q.tekid.some(function(x){ return saman(x, gildi[0], q.klukka); });
+    answer(ok, null);
+  });
+
+  function answer(ok, btn){
+    var c = game.cur;
+    if(c.done) return;
+    c.tries++;
+    if(ok){ finish(true, btn); return; }
+    if(c.tries < 2 && !game.prof){
+      if(btn){ btn.classList.add("wrong"); btn.disabled = true; btn.querySelector(".mark").textContent = "✗"; }
+      else { merkjaInntak("wrong"); var a = inntak()[0]; if(a) a.select(); }
+      showHint("Ekki alveg. Reyndu aftur!");
+      return;
+    }
+    finish(false, btn);
+  }
+
+  function finish(ok, btn){
+    var c = game.cur, q = c.q;
+    c.done = true;
+    var status = ok ? ((c.tries === 1 && !c.hint) ? 1 : 2) : 3;
+    game.results.push({q:q, status:status});
+    RAMMI.skra(efniId(q.efni), status === 1);
+    var rettSvar = q.tegund === "val" ? RAMMI.svarITexta(q.svor[q.rett]) : q.svar;
+    if(q.tegund === "val"){
+      Array.prototype.forEach.call($("options").children, function(b){
+        var k = Number(b.dataset.k);
+        b.disabled = true;
+        if(k === q.rett){ b.classList.add("right"); b.querySelector(".mark").textContent = "✓"; }
+        else if(b === btn){ b.classList.add("wrong"); b.querySelector(".mark").textContent = "✗"; }
+        else if(!b.classList.contains("wrong")) b.classList.add("faded");
+      });
+    } else {
+      inntak().forEach(function(a){ a.disabled = true; });
+      merkjaInntak(ok ? "right" : "wrong");
+    }
+    $("btnHint").classList.add("hidden");
+    var title = ok ? HROS[Math.floor(Math.random() * HROS.length)] : "Ekki rétt. Rétta svarið er " + fmt(rettSvar) + (/\.$/.test(rettSvar) ? "" : ".");
+    var sub = ok ? (status === 2 ? "<p>Ábendingin hjálpaði. Svona hugsum við:</p>" : "<p>Svona hugsum við:</p>") : "<p>Skoðaðu útskýringuna:</p>";
+    $("feedback").innerHTML = "<div class=\"fb " + (ok ? "good" : "bad") + "\">" +
+      "<p class=\"fb-title\">" + title + "</p>" + sub +
+      "<ul class=\"fb-lines\">" + q.utskyring.map(function(l){ return "<li>" + fmt(l) + "</li>"; }).join("") + "</ul>" +
+      teikna(q.mynd) + "</div>";
+    $("barFill").style.width = ((game.i + 1) / game.list.length * 100) + "%";
+    $("btnNext").textContent = game.i < game.list.length - 1 ? "Næsta spurning" : "Sjá niðurstöður";
+    $("nextRow").classList.remove("hidden");
+    setTimeout(function(){ $("btnNext").focus(); }, 30);
+  }
+
+  $("btnNext").addEventListener("click", function(){
+    if(game.i < game.list.length - 1){ game.i++; load(); }
+    else showEnd();
+  });
+  $("btnQuit").addEventListener("click", function(){ show("start"); });
+
+  /* ================= NIÐURSTÖÐUR ================= */
+  var STATUS = {1:["Rétt í fyrstu tilraun","s1"], 2:["Rétt með hjálp","s2"], 3:["Ekki rétt","s3"]};
+  function showEnd(){
+    var r = game.results, c = {1:0, 2:0, 3:0};
+    r.forEach(function(x){ c[x.status]++; });
+    /* Í æfingu fyrir kaflapróf er ein tilraun í hverri spurningu: rétt eða ekki rétt */
+    var ST = game.prof ? {1:["Rétt","s1"], 3:STATUS[3]} : STATUS;
+    var stats = "<div class=\"stats\">" + Object.keys(ST).map(function(s){
+      return "<div class=\"stat " + ST[s][1] + "\"><b>" + c[s] + "</b><span>" + ST[s][0] + "</span></div>";
+    }).join("") + "</div>";
+    var tafla = "<div class=\"card stack\"><h2 style=\"margin:0\">Allar spurningarnar</h2><div class=\"table-wrap\"><table class=\"res-table\">" +
+      "<thead><tr><th>Efni</th><th>Spurning</th><th>Niðurstaða</th></tr></thead><tbody>" + r.map(function(x){
+        return "<tr><td>" + x.q.efni + "</td><td>" + fmt(x.q.texti) + "</td><td><span class=\"status " + ST[x.status][1] + "\">" + ST[x.status][0] + "</span></td></tr>";
+      }).join("") + "</tbody></table></div></div>";
+    var erfitt = c[2] + c[3] > 0, hnappar = [];
+    if(erfitt) hnappar.push({texti:"Æfa aftur það sem var erfitt", adal:true, smellt:function(){
+      start(game.results.filter(function(x){ return x.status > 1; }).map(function(x){ return x.q; }));
+    }});
+    hnappar.push({texti:"Taka prófið aftur", adal:!erfitt, smellt:function(){ if(game.prof) start(profList(), true); else start(game.results.map(function(x){ return x.q; })); }});
+    hnappar.push({texti:"Velja efni", smellt:function(){ show("start"); }});
+    var prof = profNidurstodur();
+    RAMMI.lok({ofan:prof.html, nedan:stats + tafla, hnappar:hnappar, eftir:function(){
+      var b = $("btnVeik");
+      if(b) b.addEventListener("click", function(){ start(velja(prof.veik.map(efniId))); });
+    }});
+  }
+
+  /* ================= ÆFING FYRIR KAFLAPRÓF =================
+     Tvær spurningar úr hverju efni, í sömu röð og í kaflanum. Ein tilraun í hverri spurningu, engar ábendingar og engin upprifjun. */
+  function profList(){
+    var out = [];
+    EFNI.forEach(function(e){
+      var qs = SPURNINGAR.filter(function(q){ return q.efni === e; });
+      shuffle(qs.map(function(_, i){ return i; })).slice(0, 2).sort(function(a, b){ return a - b; }).forEach(function(i){ out.push(qs[i]); });
+    });
+    return out;
+  }
+  function profNidurstodur(){
+    if(!game.prof) return {html:"", veik:[]};
+    var veik = EFNI.filter(function(e){ return game.results.some(function(x){ return x.q.efni === e && x.status > 1; }); });
+    var h;
+    if(veik.length){
+      h = "<h2 style=\"margin:0\">Efni sem þú ættir að rifja upp</h2><div class=\"row\">" + veik.map(function(e){ return "<span class=\"tag\">" + e + "</span>"; }).join("") + "</div>" +
+          "<p class=\"muted\">Æfðu öll dæmin í þessum efnum. Upprifjunin birtist á undan hverju efni.</p><div class=\"row\"><button class=\"btn acc\" id=\"btnVeik\">Æfa þessi efni</button></div>";
+    } else {
+      h = "<h2 style=\"margin:0\">Vel gert!</h2><p>Þú svaraðir öllum spurningunum rétt.</p>";
+    }
+    return {html:"<div class=\"card stack\" style=\"max-width:760px\">" + h + "</div>", veik:veik};
+  }
+
+  var upphaf = RAMMI.upphaf({
+    titill:"Æfingapróf: Mælingar", profTitill:"Kaflapróf: Mælingar",
+    inngangur:"Æfingapróf úr 5. kafla í Stiku 3b. Á undan hverju efni er stutt upprifjun. Ef svarið er rangt færðu ábendingu og aðra tilraun. Eftir hverja spurningu sérðu útskýringu með mynd.",
+    efni:EFNI.map(function(e){ var n = SPURNINGAR.filter(function(q){ return q.efni === e; }).length;
+      return {id:efniId(e), heiti:e, lysing:n + (ein(n) ? " spurning" : " spurningar"), fjoldi:n}; }),
+    sjalfgefid:"allt", einingar:["spurningu", "spurningar"], kaflaprof:true,
+    fjoldiTexti:function(ids){ var n = velja(ids).length; return n === 0 ? "Ekkert efni valið." : n + (ein(n) ? " spurning" : " spurningar") + " í völdu efni."; },
+    hnappar:[{texti:"Æfing fyrir kaflapróf", smellt:function(){ start(profList(), true); }}],
+    tengill:{forskeyti:"Viltu rifja upp orðin?", texti:"Hugtök úr 5. kafla", slod:"hugtakasafn.html#kafli-5"},
+    byrja:function(ids){ start(velja(ids)); }
+  });
+  if(!upphaf.beinSlod && location.hash === "#kaflaprof") start(profList(), true);
+})();
+</script>
+</body>
+</html>

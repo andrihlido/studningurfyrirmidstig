@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Að finna horn</title>
+<link rel="stylesheet" href="../sameiginlegt.css">
+<link rel="stylesheet" href="leikjarammi.css">
+</head>
+<body class="fag-staerdfraedi">
+<script src="../efni.js"></script>
+<script src="kaflar.js"></script>
+<main class="wrap">
+  <a class="heim" href="../index.html">← Forsíða</a>
+  <!-- Upphafsskjár og lokaskjár eru teiknaðir af leikjarammi.js og leikskjárinn af skrefadferd.js -->
+  <section id="upphaf"></section>
+  <section id="leikur" class="hidden"></section>
+  <section id="lok" class="hidden"></section>
+</main>
+
+<script src="myndir.js"></script>
+<script src="myndbond.js"></script>
+<script src="leikjarammi.js"></script>
+<script src="skrefadferd.js"></script>
+<script>
+(function(){
+  "use strict";
+  function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+  function velja(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+  function stokka(a){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = rnd(0, i), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function G(x){ return String(x).replace(".", ",") + "°"; }
+  function og(a){ return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " og " + a[a.length - 1]; }
+  function summa(a){ return a.reduce(function(x, y){ return x + y; }, 0); }
+  var N = ["A", "B", "C", "D"];
+  function nafn(i){ return "∠" + N[i]; }
+
+  /* ---------- Dæmin ---------- */
+  function strik(horn, u){ return {teg:"strik", horn:horn, u:u, snua:velja([0, 0, 12, -12, 18])}; }
+  function skurdur(t){ return {teg:"skurdur", t:t, stafir:stokka(["a", "b", "c"]), snua:velja([0, 8, -14, 20])}; }
+  function thri(A, B, u){ return {teg:"thri", horn:[A, B, 180 - A - B], u:u}; }
+
+  /* Ferhyrningur með hornunum A, B, C og D. AB er grunnlínan og AD er d sinnum lengri en hún. Skilar punktum á skjánum. */
+  function ferPunktar(h, d){
+    function att(g){ return [Math.cos(g * Math.PI / 180), Math.sin(g * Math.PI / 180)]; }
+    var a = att(h[0]), D = [d * a[0], d * a[1]], bc = att(180 - h[1]), dc = att(180 - h[1] - h[2]);  /* stefnan frá D í átt að C */
+    var det = -bc[0] * dc[1] + dc[0] * bc[1]; if(Math.abs(det) < 0.05) return null;
+    var dx = D[0] - 1, dy = D[1], s = (-dx * dc[1] + dc[0] * dy) / det, C = [1 + s * bc[0], s * bc[1]];
+    if(s <= 0) return null;
+    var p = [[0, 0], [1, 0], C, D], xs = p.map(function(q){ return q[0]; }), ys = p.map(function(q){ return q[1]; });
+    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y1 = Math.max.apply(null, ys), sk = Math.min(250 / (x1 - x0), 180 / y1);
+    var ut = p.map(function(q){ return [28 + (q[0] - x0) * sk, 26 + (y1 - q[1]) * sk]; });
+    for(var i = 0; i < 4; i++){ var e = ut[(i + 1) % 4]; if(Math.sqrt(Math.pow(e[0] - ut[i][0], 2) + Math.pow(e[1] - ut[i][1], 2)) < 84) return null; }
+    return {pts:ut, w:Math.round((x1 - x0) * sk + 56), h:Math.round(y1 * sk + 52)};
+  }
+  /* rett: hvaða horn eru rétt */
+  function ferhyrningur(rett, u){
+    var h, f, i;
+    do {
+      h = [0, 1, 2, 3].map(function(j){ return rett.indexOf(j) !== -1 ? 90 : 5 * rnd(12, 26); });
+      i = [2, 3, 0, 1].filter(function(j){ return rett.indexOf(j) === -1; })[0];
+      h[i] = 360 - (summa(h) - h[i]);
+      f = ferPunktar(h, velja([0.6, 0.7, 0.8, 0.9]));
+    } while(!f || h.some(function(x, j){ return x < 55 || x > 135 || (x === 90 && rett.indexOf(j) === -1); }));
+    return {teg:"fer", horn:h, u:u, rett:rett, f:f};
+  }
+  function samsidungur(){
+    var A = 5 * rnd(11, 15), h = [A, 180 - A, A, 180 - A];
+    return {teg:"sams", horn:h, f:ferPunktar(h, 0.62)};
+  }
+
+  var EFNI = [
+    { id:"beint-strik", heiti:"Horn á beinu striki", lysing:"Grannhorn eru samtals 180°.",
+      reglur:["Grannhorn liggja hlið við hlið á beinu striki. Þau eru samtals 180°.","Ef hornin á striki eru fleiri en tvö eru þau líka samtals 180°.","Leggðu saman hornin sem eru gefin og dragðu frá 180°."],
+      daemi:{teg:"strik", horn:[65, 115], u:1, snua:0},
+      buatil:[
+        function(){ var t = 10 * velja([3, 4, 5, 6, 7, 8]); return velja([0, 1]) ? strik([t, 180 - t], 1) : strik([180 - t, t], 0); },
+        function(){ var t = velja([rnd(102, 149), rnd(31, 78)]), u = velja([0, 1]); return strik(u ? [t, 180 - t] : [180 - t, t], u); },
+        function(){ var a = 5 * rnd(7, 12), b = 5 * rnd(8, 14), h = [a, b, 180 - a - b], u = rnd(0, 2); return strik(u === 0 ? [h[2], a, b] : u === 1 ? [a, h[2], b] : h, u); },
+        function(){ var a = rnd(31, 59); return velja([0, 1]) ? strik([a, 90, 90 - a], 2) : strik([90 - a, 90, a], 0); }
+      ] },
+
+    { id:"topphorn", heiti:"Topphorn", lysing:"Topphorn eru jafn stór.",
+      reglur:["Þegar tvö bein strik skerast myndast fjögur horn.","Horn sem snúa hvort á móti öðru kallast topphorn og eru jafn stór.","Horn sem liggja hlið við hlið eru grannhorn. Þau eru samtals 180°."],
+      daemi:{teg:"skurdur", t:50, stafir:["a", "b", "c"], snua:0},
+      buatil:[
+        function(){ return skurdur(10 * velja([4, 5, 6, 7])); },
+        function(){ return skurdur(rnd(36, 78)); },
+        function(){ return skurdur(rnd(102, 146)); },
+        function(){ return skurdur(rnd(38, 77) + 0.5); }
+      ] },
+
+    { id:"thrihyrningar", heiti:"Þríhyrningar", lysing:"Hornasumma þríhyrnings er 180°.",
+      reglur:["Hornasumma þríhyrnings er alltaf 180°.","Leggðu saman hornin tvö sem eru gefin og dragðu frá 180°.","Litli ferningurinn merkir rétt horn, 90°."],
+      daemi:{teg:"thri", horn:[75, 35, 70], u:2},
+      buatil:[
+        function(){ var g = velja([[50, 30], [60, 40], [70, 30], [80, 30], [80, 40], [70, 50], [60, 50], [50, 60]]); return thri(g[0], g[1], 2); },
+        function(){ var t; do { t = thri(rnd(38, 84), rnd(33, 78), velja([0, 1])); } while(t.horn[2] < 34 || t.horn[2] > 95 || t.horn.indexOf(90) !== -1 || t.horn[0] === t.horn[1] || t.horn[1] === t.horn[2] || t.horn[0] === t.horn[2]); return t; },
+        function(){ var b = velja([rnd(27, 43), rnd(47, 60)]); return velja([0, 1]) ? {teg:"thri", horn:[90, b, 90 - b], u:2, rett:0} : {teg:"thri", horn:[b, 90, 90 - b], u:2, rett:1}; },
+        function(){ var A = rnd(56, 74) + 0.5, B = rnd(35, 52) + 0.5; return thri(A, B, 2); }
+      ] },
+
+    { id:"jafnarma", heiti:"Jafnarma þríhyrningar", lysing:"Tvö horn eru jafn stór.",
+      reglur:["Í jafnarma þríhyrningi eru tvær hliðar jafn langar og tvö horn jafn stór.","Strikin á hliðunum sýna að þær eru jafn langar.","Hornasumman er 180° eins og í öllum þríhyrningum."],
+      daemi:{teg:"jafn", C:40},
+      buatil:[
+        function(){ return {teg:"jafn", C:20 * velja([2, 4, 5])}; },
+        function(){ return {teg:"jafnA", A:5 * velja([8, 9, 10, 11, 13, 14])}; },
+        function(){ return {teg:"jafn", C:2 * velja([rnd(17, 29), rnd(31, 48)])}; },
+        function(){ return {teg:"jafnA", A:velja([rnd(33, 44), rnd(46, 59), rnd(61, 73)])}; }
+      ] },
+
+    { id:"ferhyrningar", heiti:"Ferhyrningar", lysing:"Hornasumma ferhyrnings er 360°.",
+      reglur:["Hornasumma ferhyrnings er 360°. Hornalína skiptir honum í tvo þríhyrninga og 2 · 180° = 360°.","Leggðu saman hornin þrjú sem eru gefin og dragðu frá 360°.","Í samsíðungi eru gagnstæð horn jafn stór."],
+      daemi:{teg:"fer", horn:[90, 90, 55, 125], u:2, rett:[0, 1], f:{w:262, h:246, pts:[[53,205],[209,205],[209,31],[53,140]]}},
+      buatil:[
+        function(){ return ferhyrningur([0, 1], 2); },
+        function(){ return ferhyrningur([], velja([2, 3])); },
+        function(){ var r = velja([0, 1]); return ferhyrningur([r], velja([2, 3])); },
+        samsidungur
+      ] }
+  ];
+
+  /* ---------- Skrefin ---------- */
+  function skrefin(d){
+    var s = [], ein = {teg:"tala", eining:"°"};
+
+    /* Leggja saman hornin sem eru gefin og draga summuna frá heild (180° eða 360°) */
+    function finna(gefin, heild, heiti, nidur){
+      var x = heild - summa(gefin);
+      if(gefin.length > 1) s.push({spurn:"Leggðu saman hornin sem eru gefin.", reitir:[ein], svar:[summa(gefin)],
+        vidRangt:function(v){ return gefin.indexOf(90) !== -1 && v[0] === summa(gefin) - 90 ? "Litli ferningurinn merkir rétt horn. Það er 90° og á að vera með." : ""; },
+        ab:(gefin.indexOf(90) !== -1 ? "Rétt horn er 90°. " : "") + "Reiknaðu " + gefin.map(G).join(" + ") + ".", lina:gefin.map(G).join(" + ") + " = " + G(summa(gefin))});
+      s.push({spurn:nidur, reitir:[ein], svar:[x], vidRangt:function(v){ return v[0] === (heild === 180 ? 360 : 180) - summa(gefin) ? "Hornin eru samtals " + G(heild) + "." : ""; },
+        ab:"Dragðu " + G(summa(gefin)) + " frá " + G(heild) + ".", lina:heiti + " = " + G(heild) + " − " + G(summa(gefin)) + " = " + G(x), lok:true});
+      return x;
+    }
+
+    if(d.teg === "strik"){
+      var g = d.horn.filter(function(x, i){ return i !== d.u; }), tvo = g.length === 1;
+      d.svarUpphaf = "Hornið _a_ er"; d.svarTexti = G(d.horn[d.u]);
+      s.push({spurn:(tvo ? "Hornin eru grannhorn." : "Hornin þrjú liggja hlið við hlið á beinu striki.") + " Hve stór eru þau samtals?", reitir:[ein], svar:[180],
+        vidRangt:function(v){ return v[0] === 360 ? "360° er heill hringur. Beint strik er hálfur hringur." : ""; },
+        ab:"Beint strik er hálfur hringur. Heill hringur er 360°.", lina:tvo ? "Grannhorn eru samtals 180°" : "Hornin eru samtals 180°"});
+      finna(g, 180, "_a_", "Hve stórt er hornið _a_?");
+      return s;
+    }
+
+    if(d.teg === "skurdur"){
+      /* stafir[1] er á topphorninu, stafir[0] og stafir[2] á grannhornunum */
+      var st = d.stafir, t = d.t, r = nam(180 - t), rod = ["a", "b", "c"];
+      d.svarTexti = og(rod.map(function(x){ return "_" + x + "_ = " + G(x === st[1] ? t : r); })); d.svarUpphaf = "Hornin eru";
+      s.push({spurn:"Hvert hornanna er topphorn við " + G(t) + " hornið?", reitir:[{teg:"val", svor:rod.map(function(x){ return "_" + x + "_"; })}], svar:[rod.indexOf(st[1])],
+        vidRangt:function(){ return "Þetta horn liggur við hliðina á " + G(t) + " horninu. Þau eru grannhorn."; },
+        ab:"Topphorn snúa hvort á móti öðru.", lina:"_" + st[1] + "_ og " + G(t) + " hornið eru topphorn"});
+      s.push({spurn:"Hve stórt er hornið _" + st[1] + "_?", reitir:[ein], svar:[t], ab:"Topphorn eru jafn stór.", lina:"_" + st[1] + "_ = " + G(t)});
+      s.push({spurn:"Hornið _" + st[0] + "_ og " + G(t) + " hornið eru grannhorn. Hve stórt er _" + st[0] + "_?", reitir:[ein], svar:[r],
+        vidRangt:function(v){ return v[0] === t ? "Hornin eru ekki topphorn heldur grannhorn. Þau eru samtals 180°." : ""; },
+        ab:"Grannhorn eru samtals 180°. Dragðu " + G(t) + " frá 180°.", lina:"_" + st[0] + "_ = 180° − " + G(t) + " = " + G(r)});
+      s.push({spurn:"Hve stórt er hornið _" + st[2] + "_?", reitir:[ein], svar:[r], ab:"Hornin _" + st[0] + "_ og _" + st[2] + "_ eru topphorn.", lina:"_" + st[2] + "_ = _" + st[0] + "_ = " + G(r), lok:true});
+      return s;
+    }
+
+    if(d.teg === "thri" || d.teg === "fer"){
+      var thr = d.teg === "thri", heild = thr ? 180 : 360, gef = d.horn.filter(function(x, i){ return i !== d.u; });
+      d.svarUpphaf = "Svarið er"; d.svarTexti = nafn(d.u) + " = " + G(d.horn[d.u]);
+      s.push({spurn:"Hve stór eru hornin í " + (thr ? "þríhyrningi" : "ferhyrningi") + " samtals?", reitir:[ein], svar:[heild],
+        vidRangt:function(v){ return thr && v[0] === 360 ? "360° er hornasumma ferhyrnings." : !thr && v[0] === 180 ? "180° er hornasumma þríhyrnings. Hornalína skiptir ferhyrningi í tvo þríhyrninga." : ""; },
+        ab:thr ? "Ef hornin þrjú eru klippt af og lögð hlið við hlið mynda þau beint strik." : "Hornalína skiptir ferhyrningnum í tvo þríhyrninga. Hvað er 2 · 180°?",
+        lina:"Hornasumman er " + G(heild)});
+      finna(gef, heild, nafn(d.u), "Hve stórt er " + nafn(d.u) + "?");
+      return s;
+    }
+
+    if(d.teg === "jafn"){
+      var C = d.C, AB = 180 - C, A = AB / 2;
+      d.svarUpphaf = "Svarið er"; d.svarTexti = "∠A = ∠B = " + G(A);
+      s.push({spurn:"Hve stór eru ∠A og ∠B samtals?", reitir:[ein], svar:[AB], ab:"Hornasumma þríhyrnings er 180°. Dragðu ∠C frá.", lina:"180° − " + G(C) + " = " + G(AB)});
+      s.push({spurn:"∠A og ∠B eru jafn stór. Hve stórt er hvort þeirra?", reitir:[ein], svar:[A],
+        vidRangt:function(v){ return v[0] === AB ? "Þau eru samtals " + G(AB) + ". Skiptu því jafnt á milli þeirra." : ""; },
+        ab:"Deildu " + G(AB) + " með 2.", lina:"∠A = ∠B = " + G(AB) + " : 2 = " + G(A), lok:true});
+      return s;
+    }
+
+    if(d.teg === "jafnA"){
+      var a = d.A;
+      d.svarUpphaf = "Svarið er"; d.svarTexti = "∠C = " + G(180 - 2 * a);
+      s.push({spurn:"Hve stórt er ∠B?", reitir:[ein], svar:[a], ab:"Í jafnarma þríhyrningi eru tvö horn jafn stór. Hér eru það ∠A og ∠B.", lina:"∠B = ∠A = " + G(a)});
+      s.push({spurn:"Leggðu saman ∠A og ∠B.", reitir:[ein], svar:[2 * a], ab:"Reiknaðu " + G(a) + " + " + G(a) + ".", lina:G(a) + " + " + G(a) + " = " + G(2 * a)});
+      s.push({spurn:"Hve stórt er ∠C?", reitir:[ein], svar:[180 - 2 * a], ab:"Dragðu " + G(2 * a) + " frá 180°.", lina:"∠C = 180° − " + G(2 * a) + " = " + G(180 - 2 * a), lok:true});
+      return s;
+    }
+
+    /* Samsíðungur: ∠A er gefið */
+    var h = d.horn;
+    d.svarUpphaf = "Svarið er"; d.svarTexti = "∠B = " + G(h[1]);
+    s.push({spurn:"Hve stórt er ∠C?", reitir:[ein], svar:[h[2]], ab:"∠A og ∠C eru gagnstæð horn. Í samsíðungi eru gagnstæð horn jafn stór.", lina:"∠C = ∠A = " + G(h[0])});
+    s.push({spurn:"Hve stór eru ∠A og ∠C samtals?", reitir:[ein], svar:[2 * h[0]], ab:"Reiknaðu " + G(h[0]) + " + " + G(h[0]) + ".", lina:G(h[0]) + " + " + G(h[0]) + " = " + G(2 * h[0])});
+    s.push({spurn:"Hve stór eru ∠B og ∠D samtals?", reitir:[ein], svar:[2 * h[1]], ab:"Hornasumma ferhyrnings er 360°. Dragðu " + G(2 * h[0]) + " frá.", lina:"360° − " + G(2 * h[0]) + " = " + G(2 * h[1])});
+    s.push({spurn:"∠B og ∠D eru jafn stór. Hve stórt er ∠B?", reitir:[ein], svar:[h[1]], vidRangt:function(v){ return v[0] === 2 * h[1] ? "Þau eru samtals " + G(2 * h[1]) + ". Skiptu því jafnt á milli þeirra." : ""; },
+      ab:"Deildu " + G(2 * h[1]) + " með 2.", lina:"∠B = " + G(2 * h[1]) + " : 2 = " + G(h[1]), lok:true});
+    return s;
+  }
+  function nam(x){ return Math.round(x * 10) / 10; }
+
+  function haus(d){
+    if(d.teg === "strik") return "Hve stórt er hornið _a_?";
+    if(d.teg === "skurdur") return "Tvö bein strik skerast. Hve stór eru hornin _a_, _b_ og _c_?";
+    if(d.teg === "jafn") return "Í jafnarma þríhyrningnum ABC er AC = BC og ∠C = " + G(d.C) + ". Hve stór eru ∠A og ∠B?";
+    if(d.teg === "jafnA") return "Í jafnarma þríhyrningnum ABC er AC = BC og ∠A = " + G(d.A) + ". Hve stórt er ∠C?";
+    if(d.teg === "sams") return "Í samsíðungnum ABCD er ∠A = " + G(d.horn[0]) + ". Hve stórt er ∠B?";
+    var rett = d.teg === "thri" ? (d.rett === undefined ? [] : [d.rett]) : d.rett;
+    var gefin = d.horn.map(function(x, i){ return i; }).filter(function(i){ return i !== d.u && rett.indexOf(i) === -1; }).map(function(i){ return nafn(i) + " = " + G(d.horn[i]); });
+    var form = d.teg === "thri" ? (rett.length ? "Í rétthyrnda þríhyrningnum ABC er " : "Í þríhyrningnum ABC er ") : "Í ferhyrningnum ABCD er ";
+    if(rett.length === 2) return "Í ferhyrningnum ABCD eru " + nafn(rett[0]) + " og " + nafn(rett[1]) + " rétt horn og " + og(gefin) + ". Hve stórt er " + nafn(d.u) + "?";
+    return form + (rett.length ? nafn(rett[0]) + " rétt horn" + (gefin.length > 1 ? ", " : " og ") : "") + og(gefin) + ". Hve stórt er " + nafn(d.u) + "?";
+  }
+
+  function mynd(d, k, buid){
+    var q = "?";
+    if(d.teg === "strik") return {teg:"hornin", gerd:"strik", horn:d.horn, snua:d.snua, merkt:[d.u], merki:d.horn.map(function(x, i){ return i === d.u ? (buid ? G(x) : "_a_") : x === 90 ? "" : G(x); })};
+    if(d.teg === "skurdur"){
+      var t = d.t, r = nam(180 - t), st = d.stafir;
+      return {teg:"hornin", gerd:"skurdur", horn:[t, r, t, r], snua:d.snua, merkt:[1, 2, 3], merki:[G(t), k >= 3 ? G(r) : "_" + st[0] + "_", k >= 2 ? G(t) : "_" + st[1] + "_", buid ? G(r) : "_" + st[2] + "_"]};
+    }
+    if(d.teg === "jafn" || d.teg === "jafnA"){
+      var A = d.teg === "jafn" ? (180 - d.C) / 2 : d.A, merki = d.teg === "jafn" ? {C:G(d.C), A:buid ? G(A) : q, B:buid ? G(A) : q} : {A:G(A), B:k >= 1 ? G(A) : q, C:buid ? G(180 - 2 * A) : q};
+      return {teg:"thri", A:A, B:A, jafnar:[1, 2], merki:merki, merkt:buid ? (d.teg === "jafn" ? "AB" : "C") : "", w:320, h:230};
+    }
+    if(d.teg === "thri"){
+      var m = {};
+      d.horn.forEach(function(x, i){ if(i !== d.rett) m[N[i]] = i === d.u && !buid ? q : G(x); });
+      return {teg:"thri", A:d.horn[0], B:d.horn[1], rett:d.rett === undefined ? undefined : N[d.rett], merki:m, merkt:N[d.u], w:330, h:230};
+    }
+    var hl = {}, sams = d.teg === "sams";
+    d.horn.forEach(function(x, i){
+      if(sams) hl[i] = i === 0 || (i === 2 && k >= 1) || (buid && i === 1) ? G(x) : i === 3 ? "" : q;
+      else if(d.rett.indexOf(i) === -1) hl[i] = i === d.u && !buid ? q : G(x);
+    });
+    return {teg:"form", lab:sams ? "Samsíðungur" : "Ferhyrningur", w:d.f.w, h:d.f.h, pts:d.f.pts, nofn:N, horn:hl, rett:sams ? [] : d.rett, merkt:"a" + (sams ? 1 : d.u), samsida:sams ? [[0, 1], [2, 1], [1, 2], [3, 2]] : []};
+  }
+
+  SKREF({
+    titill:"Að finna horn",
+    inngangur:"Finndu hornið sem vantar á beinu striki, í þríhyrningi og í ferhyrningi, eitt skref í einu.",
+    skrefHeiti:["Hve stór eru hornin samtals?", "Leggja saman hornin sem eru gefin", "Draga frá"],
+    efni:EFNI, skrefin:skrefin, haus:haus, mynd:mynd,
+    sjalfgefid:2, uppHlid:true,
+    tengill:function(e){
+      return {"beint-strik":{texti:"Skoðaðu grannhorn í hugtakasafninu", slod:"hugtakasafn.html?leit=grannhorn#kafli-4"}, topphorn:{texti:"Skoðaðu topphorn í hugtakasafninu", slod:"hugtakasafn.html?leit=topphorn#kafli-4"},
+              jafnarma:{texti:"Skoðaðu veggspjaldið „Þríhyrningar og ferhyrningar“", slod:"veggspjald.html?v=formin"}}[e.id] || {texti:"Skoðaðu veggspjaldið „Hornasumma“", slod:"veggspjald.html?v=hornasumma"};
+    },
+    forsidutengill:{texti:"Veggspjald: Hornasumma", slod:"veggspjald.html?v=hornasumma"}
+  });
+})();
+</script>
+</body>
+</html>

@@ -37,6 +37,16 @@
   function leikId(){ return (location.pathname.split("/").pop() || "leikur").replace(/\.html?$/, ""); }
   function dagsetning(){ var d = new Date(); return d.getDate() + ". " + MAN[d.getMonth()] + " " + d.getFullYear(); }
   function efniEftirId(id){ for(var i = 0; i < L.efni.length; i++) if(L.efni[i].id === id) return L.efni[i]; return null; }
+  /* Tengill á veggspjald eða aðferð heldur lit kaflans sem nemandinn er í (kaflar.js) */
+  function slod(s){ return window.KAFLAR ? KAFLAR.slod(s, KAFLAR.her) : s; }
+  /* Tengill í upprifjun opnast í nýjum flipa svo að æfingin týnist ekki */
+  function lidur(s, texti){ return "<li><a href=\"" + slod(s) + "\" target=\"_blank\" rel=\"noopener\">" + texti + "<span class=\"sr-only\"> (opnast í nýjum flipa)</span></a></li>"; }
+  /* Aðferðir sem æfa efnið skref fyrir skref (aefir í efni.js) */
+  function adferdir(efni){
+    return (window.EFNI || []).filter(function(e){ return e.aefir && e.aefir[leikId()] && e.aefir[leikId()][efni]; }).map(function(e){
+      return lidur(e.slod.split("/").pop() + "?efni=" + e.aefir[leikId()][efni], "Æfðu aðferðina skref fyrir skref: " + e.titill);
+    }).join("");
+  }
   function heiti(id){ var e = efniEftirId(id); return e ? e.heiti : ((U && U.heiti && U.heiti[id]) || id); }
 
   /* L.einingar: [eintala, fleirtala] í þolfalli, t.d. ["spurningu", "spurningar"]. Sjálfgefið: dæmi. */
@@ -66,6 +76,8 @@
     L = o; L.id = o.id || leikId();
     o.efni.forEach(function(e){ if(!e.id) e.id = audkenni(e.heiti); });
     teiknaUpphaf();
+    /* Fyrirsögn fyrir skjálesara á meðan nemandinn æfir sig */
+    $("leikur").insertAdjacentHTML("afterbegin", "<h1 class=\"sr-only\">" + o.titill + "</h1>");
 
     /* Bein slóð: ?efni=a,b opnar leikinn beint með þessum efnum */
     var p = new URLSearchParams(location.search).get("efni");
@@ -91,8 +103,8 @@
 
   function profTexti(){
     var f = framvinda();
-    return "Æfing fyrir kaflapróf: spurningar úr öllum efnum kaflans, án upprifjunar." +
-           (f.kaflaprof ? " Besti árangur: " + f.kaflaprof.an + " af " + f.kaflaprof.alls + " án villu." : "");
+    return "Í æfingu fyrir kaflapróf eru spurningar úr öllum efnum kaflans. Þú færð eina tilraun í hverri spurningu og engar ábendingar." +
+           (f.kaflaprof ? " Besti árangur: " + f.kaflaprof.an + " af " + f.kaflaprof.alls + " rétt." : "");
   }
   function efnalisti(valin){
     var f = framvinda(), hopar = [];
@@ -130,7 +142,7 @@
     h += "</div>";
     if(o.aukaspjald) h += o.aukaspjald;
     h += "<div class=\"r-fotur\">" +
-         (o.tengill ? "<p>" + (o.tengill.forskeyti || "Viltu rifja upp?") + " <a class=\"r-tengill\" href=\"" + o.tengill.slod + "\">" + o.tengill.texti + "</a></p>" : "<span></span>") +
+         (o.tengill ? "<p>" + (o.tengill.forskeyti || "Viltu rifja upp?") + " <a class=\"r-tengill\" href=\"" + slod(o.tengill.slod) + "\">" + o.tengill.texti + "</a></p>" : "<span></span>") +
          "<div class=\"r-kennari\"><button type=\"button\" class=\"r-textahnappur\" id=\"rAfrita\">Fyrir kennara: afrita tengil á valin efni</button>" +
          "<span id=\"rAfritaSkilabod\" class=\"muted\" role=\"status\"></span></div></div>";
 
@@ -202,22 +214,23 @@
   /* o.ofan: HTML undir niðurstöðuspjaldinu · o.nedan: HTML neðst · o.hnappar: [{texti, adal, smellt}] · o.eftir: kallað þegar skjárinn er tilbúinn */
   function lok(o){
     o = o || {};
-    var heild = {an:0, alls:0}, rodir = "";
+    /* Í æfingu fyrir kaflapróf er ein tilraun í hverri spurningu. Þá er talið hve mörg svör eru rétt. */
+    var heild = {an:0, alls:0}, rodir = "", ord = U.prof ? " rétt" : " án villu";
     U.rodEfna.forEach(function(id){
       var s = U.skrad[id]; if(!s) return;
       heild.an += s.an; heild.alls += s.alls;
-      rodir += "<li><span>" + heiti(id) + "</span><b>" + s.an + " af " + s.alls + " án villu" + (s.an === s.alls ? " <span class=\"r-hak\">✓</span>" : "") + "</b></li>";
+      rodir += "<li><span>" + heiti(id) + "</span><b>" + s.an + " af " + s.alls + ord + (s.an === s.alls ? " <span class=\"r-hak\">✓</span>" : "") + "</b></li>";
     });
     if(U.prof && heild.alls) vista("kaflaprof", heild.an, heild.alls);
     var nafn = lesa(NAFN, "");
     var h = "<header class=\"stack r-haus\"><h1>" + (heild.alls && heild.an === heild.alls ? "Frábært!" : "Vel gert!") + "</h1>" +
-            "<p class=\"r-inngangur\">Þú kláraðir " + heild.alls + " " + eining(heild.alls) + ". " + heild.an + " án villu.</p></header>";
+            "<p class=\"r-inngangur\">" + (U.prof ? "Þú svaraðir " + heild.an + " af " + heild.alls + " spurningum rétt." : "Þú kláraðir " + heild.alls + " " + eining(heild.alls) + ". " + heild.an + " án villu.") + "</p></header>";
     h += "<div class=\"card stack r-spjald\" id=\"rSpjald\">" +
          "<div class=\"r-spjald-haus\"><div><span class=\"r-merki\">Niðurstöðuspjald</span><h2>" + (U.prof ? (L.profTitill || L.titill + " · Æfing fyrir kaflapróf") : L.titill) + "</h2></div>" +
          "<span class=\"r-dags\">" + dagsetning() + "</span></div>" +
          "<label class=\"r-nafn\"><span>Nafn</span><input id=\"rNafn\" autocomplete=\"off\" placeholder=\"Skrifaðu nafnið þitt\" value=\"" + esc(nafn) + "\"></label>" +
          "<ul class=\"r-listi\">" + rodir + "</ul>" +
-         "<p class=\"r-samtals\">Samtals: " + heild.an + " af " + heild.alls + " án villu</p></div>";
+         "<p class=\"r-samtals\">Samtals: " + heild.an + " af " + heild.alls + ord + "</p></div>";
     h += "<p class=\"muted r-skjamynd\">Kennarinn gæti beðið þig um að taka skjámynd af spjaldinu og skila henni í Google Classroom.</p>";
     if(o.ofan) h += o.ofan;
     h += "<div class=\"row\">" + (o.hnappar || []).map(function(b, i){
@@ -244,15 +257,17 @@
       y.innerHTML = "<div class=\"card stack r-upp\"><span class=\"r-merki\">Upprifjun</span><h2 id=\"rUppTitill\"></h2>" +
                     "<ul class=\"recap-list\" id=\"rUppAtridi\"></ul><div id=\"rUppMynd\" class=\"r-upp-mynd\"></div>" +
                     "<div id=\"rUppMb\" class=\"r-upp-mb hidden\"><span class=\"r-merki\">Myndbönd um efnið</span><div class=\"mb-tenglar\" id=\"rUppMbListi\"></div></div>" +
-                    "<div class=\"row\"><button type=\"button\" class=\"btn acc\" id=\"rUppTakki\"></button></div></div>";
+                    "<div class=\"row\"><button type=\"button\" class=\"btn acc\" id=\"rUppTakki\"></button><span class=\"r-meira\" id=\"rUppMeira\">Skrunaðu niður til að sjá allt&nbsp;↓</span></div></div>";
       document.body.appendChild(y);
+      y.firstChild.addEventListener("scroll", meira);
+      window.addEventListener("resize", meira);
       $("rUppTakki").addEventListener("click", lokaUpprifjun);
       y.addEventListener("click", function(e){ if(e.target === y) lokaUpprifjun(); });
       document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !y.classList.contains("hidden")) lokaUpprifjun(); });
     }
     $("rUppTitill").textContent = o.titill;
     $("rUppAtridi").innerHTML = (o.atridi || []).map(function(a){ return "<li>" + a + "</li>"; }).join("") +
-      (o.tengill ? "<li><a href=\"" + o.tengill.slod + "\">" + o.tengill.texti + "</a></li>" : "");
+      (o.tengill ? lidur(o.tengill.slod, o.tengill.texti) : "") + adferdir(o.titill);
     var m = $("rUppMynd");
     m.innerHTML = "";
     if(o.mynd && typeof o.mynd === "object") m.appendChild(o.mynd); else m.innerHTML = o.mynd || "";
@@ -264,9 +279,14 @@
     $("rUppTakki").textContent = o.hnappur || "Byrja á dæmunum";
     eftirUpprifjun = o.eftir || null;
     y.classList.remove("hidden");
-    y.scrollTop = 0;
+    y.scrollTop = 0; y.firstChild.scrollTop = 0;
+    meira();
+    /* Hægt að fletta breiðri mynd með örvalyklum */
+    if(m.scrollWidth > m.clientWidth + 1) m.tabIndex = 0; else m.removeAttribute("tabindex");
     setTimeout(function(){ $("rUppTakki").focus(); }, 30);
   }
+  /* Lætur vita ef upprifjunin er lengri en skjárinn */
+  function meira(){ var b = $("rUpprifjun").firstChild; $("rUppMeira").classList.toggle("hidden", b.scrollTop + b.clientHeight > b.scrollHeight - 30); }
   function lokaUpprifjun(){
     $("rUpprifjun").classList.add("hidden");
     var f = eftirUpprifjun; eftirUpprifjun = null;
@@ -274,6 +294,9 @@
   }
   function upprifjunOpin(){ var y = $("rUpprifjun"); return !!y && !y.classList.contains("hidden"); }
 
-  window.RAMMI = {upphaf:upphaf, hefja:hefja, skra:skra, lok:lok, upprifjun:upprifjun, upprifjunOpin:upprifjunOpin, lokaUpprifjun:lokaUpprifjun,
+  /* Rétt svar sem er orð eða setning fer í gæsalappir: Rétta svarið er „Hliðrun“. */
+  function svarITexta(t){ return /^[A-ZÁÉÍÓÚÝÞÆÖ][a-záéíóúýþæöð]/.test(t) ? "„" + t.replace(/\.$/, "") + "“" : t; }
+
+  window.RAMMI = {svarITexta:svarITexta, upphaf:upphaf, hefja:hefja, skra:skra, lok:lok, upprifjun:upprifjun, upprifjunOpin:upprifjunOpin, lokaUpprifjun:lokaUpprifjun,
                   syna:syna, audkenni:audkenni, framvinda:function(id){ return lesa(FRAMVINDA, {})[id] || {}; }};
 })();

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reiknireglur og formúlur</title>
+<link rel="stylesheet" href="../sameiginlegt.css">
+<link rel="stylesheet" href="leikjarammi.css">
+</head>
+<body class="fag-staerdfraedi">
+<script src="../efni.js"></script>
+<script src="kaflar.js"></script>
+<main class="wrap">
+  <a class="heim" href="../index.html">← Forsíða</a>
+  <!-- Upphafsskjár og lokaskjár eru teiknaðir af leikjarammi.js og leikskjárinn af skrefadferd.js -->
+  <section id="upphaf"></section>
+  <section id="leikur" class="hidden"></section>
+  <section id="lok" class="hidden"></section>
+</main>
+
+<script src="myndir.js"></script>
+<script src="myndbond.js"></script>
+<script src="leikjarammi.js"></script>
+<script src="skrefadferd.js"></script>
+<script>
+(function(){
+  "use strict";
+  function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+  function velja(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+  function T(x){ return (x < 0 ? "−" : "") + String(Math.abs(x)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function stokka(a){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = rnd(0, i), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  /* Tölur sem enda á 1 (nema 11) eru með eintölu: 81 reitur, 82 reitir */
+  function eintala(n){ return n % 10 === 1 && n % 100 !== 11; }
+
+  /* Reikniregla a · n + b sem texti (b má vera negatíf tala eða 0) */
+  function regla(a, b){ return a + " · _n_" + (b > 0 ? " + " + b : b < 0 ? " − " + (-b) : ""); }
+  function innsett(a, b, n){ return a + " · " + T(n) + (b > 0 ? " + " + b : b < 0 ? " − " + (-b) : ""); }
+
+  /* Orðin sem eiga við hlutina í mynstrinu */
+  var REITIR = {ein:"reitur", ft:"reitir", margir:"margir", ef:"reita", thf:"reitina"},
+      SPYTUR = {ein:"eldspýta", ft:"eldspýtur", margir:"margar", ef:"eldspýtna", thf:"eldspýturnar"},
+      STOLAR = {ein:"stóll", ft:"stólar", margir:"margir", ef:"stóla", thf:"stólana"},
+      HELLUR = {ein:"hella", ft:"hellur", margir:"margar", ef:"hellna", thf:"hellurnar"};
+  function fj(n, o){ return T(n) + " " + (eintala(n) ? o.ein : o.ft); }
+  function eru(n, o){ return (eintala(n) ? "er " : "eru ") + fj(n, o); }
+  /* mynstur (sjá MYNSTUR í myndir.js), a og b í reiknireglunni, orð og stærð á mynd */
+  var MYNDIR_I_ROD = [
+    [["tvaerradir", 2, 0, REITIR, 26], ["eldstakir", 4, 0, SPYTUR, 34]],
+    [["plus", 4, 1, REITIR, 20], ["te", 3, 1, REITIR, 22], ["stolar", 2, 2, STOLAR, 30]],
+    [["eldferningar", 3, 1, SPYTUR, 38], ["eldthrihyrningar", 2, 1, SPYTUR, 42], ["eldsexhyrningar", 5, 1, SPYTUR, 26]],
+    [["u", 2, 3, REITIR, 22], ["hellur", 4, 4, HELLUR, 20], ["horn", 2, -1, REITIR, 24]]
+  ];
+  function myndadaemi(i, stor){ var m = velja(MYNDIR_I_ROD[i]); return {teg:"mynd", mynstur:m[0], a:m[1], b:m[2], o:m[3], sk:m[4], stor:stor}; }
+
+  var EFNI = [
+    { id:"myndtolur", heiti:"Myndtölur", lysing:"Finndu hvað bætist við í hverri mynd og búðu til reiknireglu.",
+      reglur:["Skoðaðu hvað bætist við í hverri mynd. Með þeirri tölu er myndnúmerið margfaldað.","Berðu saman við fyrstu myndina til að sjá hvort þarf að bæta við eða draga frá.","Bókstafurinn _n_ táknar hvaða myndnúmer sem er."],
+      daemi:{teg:"mynd", mynstur:"plus", a:4, b:1, o:REITIR, sk:16, stor:20},
+      buatil:[
+        function(){ return myndadaemi(0, 20); },
+        function(){ return myndadaemi(1, 10); },
+        function(){ return myndadaemi(2, 50); },
+        function(){ return myndadaemi(3, 100); }
+      ] },
+
+    { id:"talnarunur", heiti:"Talnarunur", lysing:"Búðu til reiknireglu fyrir talnarunu og finndu tölu númer 50.",
+      reglur:["Finndu hve mikið talan hækkar í hverju skrefi. Margfaldaðu tölunúmerið með þeirri tölu.","Berðu saman við fyrstu töluna. Þarf að bæta við eða draga frá?","Prófaðu reikniregluna á annarri tölu í rununni áður en þú notar hana."],
+      daemi:{teg:"runa", a:4, b:3, stor:50},
+      buatil:[
+        function(){ return {teg:"runa", a:rnd(6, 9), b:0, stor:20}; },
+        function(){ return {teg:"runa", a:rnd(3, 6), b:rnd(1, 2), stor:20}; },
+        function(){ return {teg:"runa", a:rnd(4, 8), b:-rnd(1, 3), stor:50}; },
+        function(){ return {teg:"runa", a:rnd(6, 9), b:velja([-4, -3, 4, 5]), stor:100}; }
+      ] },
+
+    { id:"formula", heiti:"Að reikna með formúlu", lysing:"Settu tölu í staðinn fyrir bókstafinn, t.d. T = 4 · 7 − 5.",
+      reglur:["Settu töluna í staðinn fyrir _n_.","Reiknaðu í réttri röð. Svigar koma fyrst, svo margföldun og deiling og síðast samlagning og frádráttur."],
+      daemi:{teg:"formula", gerd:"lina", a:4, b:-5, n:7},
+      buatil:[
+        function(){ return {teg:"formula", gerd:"lina", a:rnd(3, 9), b:rnd(2, 15), n:rnd(3, 9)}; },
+        function(){ return {teg:"formula", gerd:"lina", a:rnd(4, 9), b:-rnd(2, 11), n:rnd(4, 12)}; },
+        function(){ var b = rnd(2, 6); return {teg:"formula", gerd:"svigi", a:rnd(3, 9), b:-b, n:b + rnd(3, 8)}; },
+        function(){ var k = rnd(2, 5), s = rnd(4, 9), n = rnd(3, 15); return {teg:"formula", gerd:"deiling", k:k, c:k * s + n, n:n}; }
+      ] },
+
+    { id:"velmennid", heiti:"Hvað gerir vélmennið?", lysing:"Finndu formúlu sem passar við allar tölurnar í töflunni.",
+      reglur:["Skoðaðu hvað vélmennið gerir við tölurnar sem fara inn.","Formúlan þarf að passa við allar raðirnar í töflunni, ekki bara eina.","Notaðu svo formúluna til að finna fleiri tölur."],
+      daemi:{teg:"velmenni", gerd:"marg", a:6, b:0, inn:[2, 5, 9], ny:12, bak:20, svor:["_T_ = 6 · _n_", "_T_ = _n_ + 10", "_T_ = 5 · _n_ + 2"]},
+      buatil:[
+        function(){ var a = rnd(4, 9); return {teg:"velmenni", gerd:"marg", a:a, b:0, inn:[rnd(2, 4), rnd(5, 7), 10], ny:rnd(11, 15), bak:rnd(8, 9)}; },
+        function(){ var a = rnd(3, 6), x = rnd(2, 4); return {teg:"velmenni", gerd:"deil", a:a, b:0, inn:[a * x, a * (x + 3), a * 10], ny:a * rnd(11, 15), bak:rnd(16, 20)}; },
+        function(){ var a = rnd(3, 7); return {teg:"velmenni", gerd:"marg", a:a, b:rnd(1, 3), inn:[2, 3, 10], ny:rnd(5, 8), bak:rnd(11, 12)}; },
+        function(){ var a = rnd(4, 8); return {teg:"velmenni", gerd:"marg", a:a, b:-rnd(1, 3), inn:[2, 5, 10], ny:20, bak:rnd(7, 9)}; }
+      ] }
+  ];
+
+  function skrefin(d){
+    var s = [], a = d.a, b = d.b;
+    function f(n){ return a * n + b; }
+
+    if(d.teg === "mynd"){
+      var o = d.o, N = d.stor;
+      d.svarUpphaf = "Í mynd " + N + (eintala(f(N)) ? " er" : " eru"); d.svarTexti = fj(f(N), o);
+      s.push({spurn:"Hve " + o.margir + " " + o.ft + " bætast við í hverri mynd?", reitir:[{teg:"tala", eining:eintala(a) ? o.ein : o.ft}], svar:[a],
+        ab:"Teldu " + o.thf + " í mynd 1 og mynd 2. Hver er mismunurinn?", lina:"Í hverri mynd bætast " + a + " við"});
+      s.push({spurn:"Hve " + o.margir + " " + o.ft + " verða í mynd 4?", reitir:[{teg:"tala"}], svar:[f(4)],
+        ab:"Teldu " + o.thf + " í mynd 3 og bættu " + a + " við.", lina:"Í mynd 4 " + eru(f(4), o)});
+      var rett = regla(a, b), svor = b === 0 ? [rett, "_n_ + " + a, regla(a, 1)] : b < 0 ? [rett, regla(a, 0), "_n_ + " + a] : [rett, regla(a, 0), a + b === 1 + a ? "_n_ + " + a : regla(b, a)];
+      svor = stokka(svor);
+      s.push({spurn:"Hvaða reikniregla passar við allar myndirnar?", reitir:[{teg:"val", svor:svor}], svar:[svor.indexOf(rett)],
+        ab:"Prófaðu reikniregluna bæði á mynd 1 og mynd 2. Settu fyrst 1 og svo 2 í staðinn fyrir _n_.", lina:rett});
+      s.push({spurn:"Notaðu reikniregluna. Hve " + o.margir + " " + o.ft + " verða í mynd " + N + "?", reitir:[{teg:"tala"}], svar:[f(N)],
+        ab:"Settu " + N + " í staðinn fyrir _n_. " + (b ? "Reiknaðu fyrst " + a + " · " + N + "." : "Reiknaðu " + a + " · " + N + "."), lina:innsett(a, b, N) + " = " + T(f(N)), lok:true});
+      return s;
+    }
+
+    if(d.teg === "runa"){
+      var M = d.stor, f1 = f(1);
+      d.svarUpphaf = "Tala númer " + M + " er"; d.svarTexti = T(f(M));
+      s.push({spurn:"Hve mikið hækkar talan í hverju skrefi?", reitir:[{teg:"tala"}], svar:[a],
+        ab:"Dragðu fyrstu töluna frá tölunni sem kemur næst á eftir.", lina:"Talan hækkar um " + a});
+      var kostir = b === 0 ? ["Ekkert", "Bæta " + a + " við", "Draga 1 frá"] : ["Bæta " + Math.abs(b) + " við", "Draga " + Math.abs(b) + " frá", "Ekkert"];
+      s.push({spurn:"Reiknireglan byrjar á " + a + " · _n_. Fyrsta talan er " + f1 + ". Hvað þarf að gera við " + a + " · 1 til að fá " + f1 + "?", reitir:[{teg:"val", svor:kostir}], svar:[b === 0 ? 0 : b > 0 ? 0 : 1],
+        ab:a + " · 1 = " + a + ". Berðu töluna saman við " + f1 + ".", lina:"_T_ = " + regla(a, b)});
+      s.push({spurn:"Prófaðu reikniregluna á þriðju tölunni. Hvað er " + innsett(a, b, 3) + "?", reitir:[{teg:"tala"}], svar:[f(3)],
+        ab:"Margfaldaðu fyrst. Svarið á að vera þriðja talan í rununni.", lina:innsett(a, b, 3) + " = " + f(3)});
+      s.push({spurn:"Hvaða tala er númer " + M + "?", reitir:[{teg:"tala"}], svar:[f(M)],
+        ab:"Settu " + M + " í staðinn fyrir _n_. Reiknaðu fyrst " + a + " · " + M + ".", lina:"_T_ = " + innsett(a, b, M) + " = " + T(f(M)), lok:true});
+      return s;
+    }
+
+    if(d.teg === "formula"){
+      /* kostirnir tveir eru í sömu röð allan tímann þótt skrefin séu búin til aftur */
+      var n = d.n, m, r, kost, snua = d.snua === undefined ? (d.snua = rnd(0, 1)) : d.snua;
+      function innsetning(k, ab){ s.push({spurn:"Settu " + n + " í staðinn fyrir _n_. Hvort er rétt?", reitir:[{teg:"val", svor:snua ? [k[1], k[0]] : k}], svar:[snua], ab:ab, lina:k[0]}); }
+      if(d.gerd === "lina"){
+        m = a * n; r = m + b;
+        var h = b > 0 ? " + " + b : " − " + (-b);
+        kost = ["_T_ = " + a + " · " + n + h, "_T_ = " + a + n + h];
+        innsetning(kost, "Talan " + n + " kemur í staðinn fyrir _n_. Margföldunarmerkið er áfram á sínum stað.");
+        s.push({spurn:"Reiknaðu fyrst " + a + " · " + n + ".", reitir:[{teg:"tala"}], svar:[m], ab:"Margföldun kemur á undan " + (b > 0 ? "samlagningu." : "frádrætti."), lina:"_T_ = " + m + h});
+        s.push({spurn:"Ljúktu við dæmið. Hvað er " + m + h + "?", reitir:[{teg:"tala"}], svar:[r], ab:b > 0 ? "Bættu " + b + " við " + m + "." : "Dragðu " + (-b) + " frá " + m + ".", lina:"_T_ = " + r, lok:true});
+      } else if(d.gerd === "svigi"){
+        m = n + b; r = a * m;
+        kost = ["_T_ = " + a + " · (" + n + " − " + (-b) + ")", "_T_ = " + a + " · " + n + " − " + (-b)];
+        innsetning(kost, "Talan " + n + " kemur í staðinn fyrir _n_. Sviginn er áfram á sínum stað.");
+        s.push({spurn:"Reiknaðu fyrst út úr sviganum. Hvað er " + n + " − " + (-b) + "?", reitir:[{teg:"tala"}], svar:[m], ab:"Reiknaðu aðeins það sem er inni í sviganum.", lina:"_T_ = " + a + " · " + m});
+        s.push({spurn:"Ljúktu við dæmið. Hvað er " + a + " · " + m + "?", reitir:[{teg:"tala"}], svar:[r], ab:"Nú er aðeins margföldunin eftir.", lina:"_T_ = " + r, lok:true});
+      } else {
+        m = d.c - n; r = m / d.k;
+        kost = ["_T_ = (" + d.c + " − " + n + ") : " + d.k, "_T_ = " + d.c + " − " + n + " : " + d.k];
+        innsetning(kost, "Talan " + n + " kemur í staðinn fyrir _n_. Sviginn er áfram á sínum stað.");
+        s.push({spurn:"Reiknaðu fyrst út úr sviganum. Hvað er " + d.c + " − " + n + "?", reitir:[{teg:"tala"}], svar:[m], ab:"Reiknaðu aðeins það sem er inni í sviganum.", lina:"_T_ = " + m + " : " + d.k});
+        s.push({spurn:"Ljúktu við dæmið. Hvað er " + m + " : " + d.k + "?", reitir:[{teg:"tala"}], svar:[r], ab:"Hvaða tala margfölduð með " + d.k + " er " + m + "?", lina:"_T_ = " + r, lok:true});
+      }
+      d.svarTexti = "_T_ = " + r;
+      return s;
+    }
+
+    /* Vélmennið */
+    var deil = d.gerd === "deil";
+    function ut(x){ return deil ? x / a : f(x); }
+    var formula = deil ? "_T_ = _n_ : " + a : "_T_ = " + regla(a, b), inn1 = d.inn[0], u1 = ut(inn1);
+    if(!d.svor){
+      /* Röngu formúlurnar passa við fyrstu röðina í töflunni en ekki við allar */
+      var x1 = deil ? "_T_ = _n_ − " + (inn1 - u1) : "_T_ = _n_ + " + (u1 - inn1);
+      var x2 = deil ? "_T_ = _n_ · " + a : b === 0 ? "_T_ = " + (a - 1) + " · _n_ + " + inn1 : "_T_ = " + regla(a, 0);
+      d.svor = stokka([formula, x1, x2]);
+    }
+    var N1 = d.ny, bak = d.bak, B1 = deil ? bak * a : bak, B2 = ut(B1);
+    d.svarTexti = formula;
+    s.push({spurn:"Hvaða formúla passar við allar tölurnar í töflunni?", reitir:[{teg:"val", svor:d.svor}], svar:[d.svor.indexOf(formula)],
+      ab:"Prófaðu formúluna á öllum röðunum í töflunni, ekki bara þeirri fyrstu.", lina:formula});
+    s.push({spurn:"Hvaða tala kemur út ef " + N1 + " fer inn?", reitir:[{teg:"tala"}], svar:[ut(N1)],
+      ab:"Settu " + N1 + " í staðinn fyrir _n_ í formúlunni.", lina:(deil ? N1 + " : " + a : innsett(a, b, N1)) + " = " + ut(N1)});
+    s.push({spurn:"Hvaða tala fór inn ef " + B2 + " kemur út?", reitir:[{teg:"tala"}], svar:[B1],
+      ab:deil ? "Farðu öfuga leið. Margfaldaðu " + B2 + " með " + a + "." : b === 0 ? "Farðu öfuga leið. Deildu í " + B2 + " með " + a + "." :
+         "Farðu öfuga leið. " + (b > 0 ? "Dragðu fyrst " + b + " frá " + B2 : "Bættu fyrst " + (-b) + " við " + B2) + " og deildu svo með " + a + ".",
+      lina:(deil ? B1 + " : " + a : innsett(a, b, B1)) + " = " + B2, lok:true});
+    return s;
+  }
+
+  function haus(d){
+    if(d.teg === "mynd") return "Finndu reikniregluna. Hve " + d.o.margir + " " + d.o.ft + " verða í mynd " + d.stor + "?";
+    if(d.teg === "runa") return "Búðu til reiknireglu fyrir talnarununa " + [1, 2, 3, 4].map(function(n){ return d.a * n + d.b; }).join(" – ") + " – …";
+    if(d.teg === "formula") return "Notaðu formúluna _T_ = " + (d.gerd === "lina" ? regla(d.a, d.b) : d.gerd === "svigi" ? d.a + " · (_n_ − " + (-d.b) + ")" : "(" + d.c + " − _n_) : " + d.k) + ". Hvaða tala verður _T_ ef _n_ = " + d.n + "?";
+    return "Hvað gerir vélmennið við tölurnar?";
+  }
+
+  function mynd(d, k, buid){
+    if(d.teg === "mynd") return {teg:"myndarod", mynstur:d.mynstur, nr:k >= 2 ? [1, 2, 3, 4] : [1, 2, 3], sk:k >= 2 ? Math.round(d.sk * 0.8) : d.sk, bil:k >= 2 ? 24 : 34, merkja:k >= 1 ? "n" : ""};
+    if(d.teg === "runa"){
+      var t = [1, 2, 3, 4].map(function(n){ return String(d.a * n + d.b); });
+      return {teg:"runa", tolur:t, merki:k >= 1 ? ["+" + d.a, "+" + d.a, "+" + d.a] : [], bw:64};
+    }
+    if(d.teg === "formula"){
+      if(d.gerd === "deiling") return null;
+      var lina = d.gerd === "lina", m = lina ? d.a * d.n : d.n + d.b, r = lina ? m + d.b : d.a * m, lagt = d.b > 0 ? "+ " + d.b : "− " + (-d.b);
+      return {teg:"vel", gildi:[k >= 1 ? String(d.n) : "_n_", k >= 2 ? String(m) : "?", buid ? String(r) : "?"], adgerdir:lina ? ["· " + d.a, lagt] : [lagt, "· " + d.a], inn:"_n_", ut:"_T_"};
+    }
+    function ut(x){ return d.gerd === "deil" ? x / d.a : d.a * x + d.b; }
+    var radir = d.inn.map(function(x){ return [String(x), String(ut(x))]; });
+    if(k >= 1) radir.push([String(d.ny), k >= 2 ? String(ut(d.ny)) : "?"]);
+    if(k >= 2){ var B = d.gerd === "deil" ? d.bak * d.a : d.bak; radir.push([buid ? String(B) : "?", String(ut(B))]); }
+    return {teg:"velmenni", radir:radir, merkt:k >= 1 && !buid ? radir.length - 1 : undefined};
+  }
+
+  SKREF({
+    titill:"Reiknireglur og formúlur",
+    inngangur:"Finndu mynstrið, búðu til reiknireglu og notaðu hana, t.d. til að finna tölu númer 50.",
+    skrefHeiti:["Finna hvað bætist við", "Búa til reikniregluna", "Nota reikniregluna"],
+    efni:EFNI, skrefin:skrefin, haus:haus, mynd:mynd,
+    sjalfgefid:2, uppHlid:true,
+    tengill:function(e){
+      var v = {myndtolur:["myndtolur", "Myndtölur"], talnarunur:["talnamynstur", "Reikniregla fyrir talnarunu"], formula:["formulur", "Að reikna með formúlu"], velmennid:["formulur", "Að reikna með formúlu"]}[e.id];
+      return {texti:"Skoðaðu veggspjaldið „" + v[1] + "“", slod:"veggspjald.html?v=" + v[0]};
+    },
+    forsidutengill:{texti:"Veggspjald: Myndtölur", slod:"veggspjald.html?v=myndtolur"}
+  });
+})();
+</script>
+</body>
+</html>

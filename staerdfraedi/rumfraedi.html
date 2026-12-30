@@ -24,23 +24,24 @@
 .opt{font:inherit;font-size:20px;text-align:left;min-height:60px;padding:12px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .opt:hover:not(:disabled){border-color:var(--acc)}
 .opt:disabled{cursor:default}
-.opt.wrong{border-color:var(--acc-line);background:var(--acc-bg);color:var(--acc-dark);text-decoration:line-through}
+.opt.wrong{border-color:var(--rangt-line);background:var(--rangt-bg);color:var(--rangt);text-decoration:line-through}
 .opt.right{border-color:var(--ok);background:var(--ok-bg);color:#14532D;font-weight:700}
 .opt.faded{opacity:.5}
 .mark{font-weight:700;flex:none}
 .answer-row{display:flex;gap:10px;flex-wrap:wrap}
 .answer-row input{font-family:'Andika',sans-serif;font-size:26px;font-weight:700;width:220px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;color:var(--ink);min-height:56px}
 .answer-row input.right{border-color:var(--ok);background:var(--ok-bg)}
-.answer-row input.wrong{border-color:var(--acc-line);background:var(--acc-bg)}
-.err{font-size:15px;color:var(--acc-dark);min-height:20px}
+.answer-row input.wrong{border-color:var(--rangt-line);background:var(--rangt-bg)}
+.err{font-size:15px;color:var(--rangt);min-height:20px}
 
 .fb{border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
 .fb.hint{background:var(--card);border:2px dashed var(--acc-line)}
 .fb.good{background:var(--ok-bg);border:1.5px solid var(--ok-line)}
-.fb.bad{background:var(--acc-bg);border:1.5px solid var(--acc-line)}
+.fb.bad{background:var(--card);border:1.5px solid var(--rangt-line)}
 .fb-title{margin:0;font-size:22px;font-weight:700}
 .fb.good .fb-title{color:#14532D}
-.fb.bad .fb-title,.fb.hint .fb-title{color:var(--acc-dark)}
+.fb.bad .fb-title{color:var(--rangt)}
+.fb.hint .fb-title{color:var(--acc-dark)}
 .fb-lines{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
 .visual{background:#fff;border:1px solid #E1E4EA;border-radius:12px;padding:14px;overflow-x:auto;display:flex;flex-direction:column;gap:14px;align-items:center}
 .visual svg{display:block;max-width:100%;height:auto}
@@ -124,7 +125,7 @@ table.res-table{border-collapse:collapse;width:100%;font-size:17px}
 .status{font-weight:700;border-radius:999px;padding:3px 10px;font-size:14px;white-space:nowrap}
 .s1{background:var(--ok-bg);color:#14532D}
 .s2{background:#FEF6DD;color:#7A5200}
-.s3{background:var(--acc-bg);color:var(--acc-dark)}
+.s3{background:var(--rangt-bg);color:var(--rangt)}
 .table-wrap{overflow-x:auto}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .stat{border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
@@ -138,7 +139,9 @@ table.res-table{border-collapse:collapse;width:100%;font-size:17px}
 </style>
 </head>
 <body class="fag-staerdfraedi">
-<div class="wrap">
+<script src="../efni.js"></script>
+<script src="kaflar.js"></script>
+<main class="wrap">
 <a class="heim" href="../index.html">← Forsíða</a>
 
 <!-- Upphafsskjár (teiknaður af leikjarammi.js) -->
@@ -172,7 +175,7 @@ table.res-table{border-collapse:collapse;width:100%;font-size:17px}
 
 <!-- Niðurstöður (teiknaðar af leikjarammi.js) -->
 <section id="lok" class="hidden"></section>
-</div>
+</main>
 
 <script src="myndbond.js"></script>
 <script src="leikjarammi.js"></script>
@@ -511,7 +514,7 @@ table.res-table{border-collapse:collapse;width:100%;font-size:17px}
       syna:{teg:"thrihyrningur", A:70, B:70, merki:{A:"?", B:"?", C:"40°"}, jafnar:[[0,2],[1,2]]},
       svor:["70° hvort","140° hvort","40° hvort","50° hvort"], rett:0,
       abending:"Í jafnarma þríhyrningi eru hornin A og B jafn stór. Hvað er eftir þegar 40° eru dregnar frá 180°?",
-      utskyring:["180° − 40° = 140°","Hornin A og B eru jafn stór: 140° : 2 = 70°."],
+      utskyring:["180° − 40° = 140°","Hornin A og B eru jafn stór. Hvort þeirra er 140° : 2 = 70°."],
       mynd:{teg:"thrihyrningur", A:70, B:70, merki:{A:"70°", B:"70°", C:"40°"}, jafnar:[[0,2],[1,2]], merkt:"AB"} },
 
     { efni:"Þríhyrningar", tegund:"skrifa",
@@ -519,7 +522,7 @@ table.res-table{border-collapse:collapse;width:100%;font-size:17px}
       syna:{teg:"thrihyrningur", A:110, B:35, nofn:["D","E","F"], merki:{D:"110°", E:"?"}, jafnar:[[0,1],[0,2]]},
       tekid:["35"], svar:"35°",
       abending:"Strikin sýna að DE og DF eru jafn langar. Þá eru hornin E og F jafn stór.",
-      utskyring:["180° − 110° = 70°","Hornin E og F eru jafn stór: 70° : 2 = 35°."],
+      utskyring:["180° − 110° = 70°","Hornin E og F eru jafn stór. Hvort þeirra er 70° : 2 = 35°."],
       mynd:{teg:"thrihyrningur", A:110, B:35, nofn:["D","E","F"], merki:{D:"110°", E:"35°", F:"35°"}, jafnar:[[0,1],[0,2]], merkt:"EF"} },
 
     /* ---------- Ferhyrningar ---------- */
@@ -644,7 +647,7 @@ table.res-table{border-collapse:collapse;width:100%;font-size:17px}
       texti:"Þríhyrningarnir 1 og 2 eru einslaga. Hve löng er hliðin FG?",
       syna:{teg:"thrihyrningar", hopar:[{AB:5, BC:6, AC:4, nofn:["A","B","C"], titill:"1", merki:{AB:"5 cm", BC:"6 cm"}},{AB:15, BC:18, AC:12, nofn:["E","F","G"], titill:"2", merki:{AB:"15 cm", BC:"?"}}], cm:13},
       tekid:["18"], svar:"18 cm",
-      abending:"Berðu saman hliðarnar AB og EF. Hve oft fer 5 í 15?",
+      abending:"Berðu saman hliðarnar AB og EF. Hve oft kemst 5 í 15?",
       utskyring:["15 : 5 = 3, svo hliðarnar í þríhyrningi 2 eru þrisvar sinnum lengri. Hlutfallið milli þríhyrnings 1 og 2 er 1 : 3.","FG = 6 cm · 3 = 18 cm"],
       mynd:{teg:"thrihyrningar", hopar:[{AB:5, BC:6, AC:4, nofn:["A","B","C"], titill:"1", merki:{AB:"5 cm", BC:"6 cm"}},{AB:15, BC:18, AC:12, nofn:["E","F","G"], titill:"2", merki:{AB:"15 cm", BC:"18 cm"}, merkt:"BC"}], cm:13} },
 
@@ -654,7 +657,7 @@ table.res-table{border-collapse:collapse;width:100%;font-size:17px}
         {pts:FERH_1, sc:34, titill:"1", nofn:["A","B","C","D"], hlidar:{0:"3 cm", 1:"4 cm", 2:"2 cm", 3:"5 cm"}},
         {pts:FERH_2, sc:10, titill:"2", nofn:["E","F","G","H"], hlidar:{0:"18 cm"}}]},
       svor:["1 : 6","6 : 1","1 : 15","1 : 3"], rett:0,
-      abending:"Berðu saman hliðarnar AB og EF. Hve oft fer 3 í 18?",
+      abending:"Berðu saman hliðarnar AB og EF. Hve oft kemst 3 í 18?",
       utskyring:["18 : 3 = 6","Hliðarnar í ferhyrningi 2 eru sex sinnum lengri. Hlutfallið milli ferhyrnings 1 og ferhyrnings 2 er 1 : 6."],
       mynd:{teg:"skref", jofnur:true, linur:[{s:"AB = 3 cm, EF = 18 cm"},{s:"18 : 3 = [6]", a:"Hlutfallið er 1 : 6"}]} },
 
@@ -1205,7 +1208,7 @@ table.res-table{border-collapse:collapse;width:100%;font-size:17px}
       mynd:{teg:"ferhyrningur", gerd:"samsidungur", horn:{A:"65°", B:"115°", C:"65°", D:"115°"}}},
     "Eins og einslaga form":{atridi:["Eins form hafa sama form og sömu stærð.","Einslaga form hafa sama form en eru misstór.","Í einslaga formum eru hornin jafn stór og allar hliðarnar margfaldaðar með sömu tölu."],
       mynd:{teg:"thrihyrningar", hopar:[{AB:3, BC:2.5, AC:2, merki:{AB:"3 cm", BC:"2,5 cm", AC:"2 cm"}},{AB:6, BC:5, AC:4, merki:{AB:"6 cm", BC:"5 cm", AC:"4 cm"}}], cm:28}},
-    "Mælikvarði":{atridi:["Í mælikvarða á fyrri talan við teikninguna og seinni talan raunveruleikann.","1 : 100 er minnkun og 2 : 1 er stækkun.","Í einslaga myndum finnum við hlutfallið með því að deila: 15 : 5 = 3. Svo margföldum við hinar hliðarnar með 3."],
+    "Mælikvarði":{atridi:["Í mælikvarða á fyrri talan við teikninguna og seinni talan raunveruleikann.","1 : 100 er minnkun og 2 : 1 er stækkun.","Í einslaga myndum finnum við hlutfallið með því að deila, t.d. 15 : 5 = 3. Svo margföldum við hinar hliðarnar með 3."],
       mynd:[{teg:"skref", linur:[{s:"[1] : 100", a:"Minnkun"}]},{teg:"skref", linur:[{s:"[2] : 1", a:"Stækkun"}]}]}
   };
   function fmtU(s){ return typeof fmt === "function" ? fmt(s) : s; }
@@ -1255,7 +1258,9 @@ table.res-table{border-collapse:collapse;width:100%;font-size:17px}
     $("feedback").innerHTML = "";
     $("nextRow").classList.add("hidden");
     $("inputErr").textContent = "";
-    $("btnHint").classList.remove("hidden");
+    /* Í æfingu fyrir kaflapróf er hvorki ábending né upprifjun */
+    $("btnHint").classList.toggle("hidden", game.prof);
+    $("btnRecap").classList.toggle("hidden", game.prof);
     if(q.tegund === "val"){
       $("answerForm").classList.add("hidden");
       $("options").classList.remove("hidden");
@@ -1302,7 +1307,7 @@ table.res-table{border-collapse:collapse;width:100%;font-size:17px}
     if(c.done) return;
     c.tries++;
     if(ok){ finish(true, btn); return; }
-    if(c.tries < 2){
+    if(c.tries < 2 && !game.prof){
       if(btn){ btn.classList.add("wrong"); btn.disabled = true; btn.querySelector(".mark").textContent = "✗"; }
       else { $("answer").className = "wrong"; $("answer").select(); }
       showHint("Ekki alveg. Reyndu aftur!");
@@ -1317,7 +1322,7 @@ table.res-table{border-collapse:collapse;width:100%;font-size:17px}
     var status = ok ? ((c.tries === 1 && !c.hint) ? 1 : 2) : 3;
     game.results.push({q:q, status:status});
     RAMMI.skra(efniId(q.efni), status === 1);
-    var rett = q.tegund === "val" ? q.svor[q.rett] : (q.svar || q.tekid[0]);
+    var rett = q.tegund === "val" ? RAMMI.svarITexta(q.svor[q.rett]) : (q.svar || q.tekid[0]);
     if(q.tegund === "val"){
       Array.prototype.forEach.call($("options").children, function(b){
         var k = Number(b.dataset.k);
@@ -1355,12 +1360,14 @@ table.res-table{border-collapse:collapse;width:100%;font-size:17px}
   function showEnd(){
     var r = game.results, c = {1:0, 2:0, 3:0};
     r.forEach(function(x){ c[x.status]++; });
-    var stats = "<div class=\"stats\">" + [1,2,3].map(function(s){
-      return "<div class=\"stat " + STATUS[s][1] + "\"><b>" + c[s] + "</b><span>" + STATUS[s][0] + "</span></div>";
+    /* Í æfingu fyrir kaflapróf er ein tilraun í hverri spurningu: rétt eða ekki rétt */
+    var ST = game.prof ? {1:["Rétt","s1"], 3:STATUS[3]} : STATUS;
+    var stats = "<div class=\"stats\">" + Object.keys(ST).map(function(s){
+      return "<div class=\"stat " + ST[s][1] + "\"><b>" + c[s] + "</b><span>" + ST[s][0] + "</span></div>";
     }).join("") + "</div>";
     var tafla = "<div class=\"card stack\"><h2 style=\"margin:0\">Allar spurningarnar</h2><div class=\"table-wrap\"><table class=\"res-table\">" +
       "<thead><tr><th>Efni</th><th>Spurning</th><th>Niðurstaða</th></tr></thead><tbody>" + r.map(function(x){
-        return "<tr><td>" + x.q.efni + "</td><td>" + x.q.texti + "</td><td><span class=\"status " + STATUS[x.status][1] + "\">" + STATUS[x.status][0] + "</span></td></tr>";
+        return "<tr><td>" + x.q.efni + "</td><td>" + x.q.texti + "</td><td><span class=\"status " + ST[x.status][1] + "\">" + ST[x.status][0] + "</span></td></tr>";
       }).join("") + "</tbody></table></div></div>";
     var erfitt = c[2] + c[3] > 0, hnappar = [];
     if(erfitt) hnappar.push({texti:"Æfa aftur það sem var erfitt", adal:true, smellt:function(){
@@ -1376,7 +1383,7 @@ table.res-table{border-collapse:collapse;width:100%;font-size:17px}
   }
 
   /* ================= ÆFING FYRIR KAFLAPRÓF =================
-     Ein til tvær spurningar úr hverju efni, í sömu röð og í kaflanum, án upprifjunar. */
+     Ein til tvær spurningar úr hverju efni, í sömu röð og í kaflanum. Ein tilraun í hverri spurningu, engar ábendingar og engin upprifjun. */
   var VS_TENGLAR = {"Hringur": ["hringur", "Hringurinn"], "Þríhyrningar": ["formin", "Þríhyrningar og ferhyrningar"], "Ferhyrningar": ["formin", "Þríhyrningar og ferhyrningar"], "Eins og einslaga form": ["maelikvardi", "Mælikvarði og einslaga myndir"], "Mælikvarði": ["maelikvardi", "Mælikvarði og einslaga myndir"]};
   function profList(){
     var out = [];
@@ -1394,7 +1401,7 @@ table.res-table{border-collapse:collapse;width:100%;font-size:17px}
       h = "<h2 style=\"margin:0\">Efni sem þú ættir að rifja upp</h2><div class=\"row\">" + veik.map(function(e){ return "<span class=\"tag\">" + e + "</span>"; }).join("") + "</div>" +
           "<p class=\"muted\">Æfðu öll dæmin í þessum efnum. Upprifjunin birtist á undan hverju efni.</p><div class=\"row\"><button class=\"btn acc\" id=\"btnVeik\">Æfa þessi efni</button></div>";
     } else {
-      h = "<h2 style=\"margin:0\">Vel gert!</h2><p>Þú svaraðir öllum spurningunum rétt í fyrstu tilraun.</p>";
+      h = "<h2 style=\"margin:0\">Vel gert!</h2><p>Þú svaraðir öllum spurningunum rétt.</p>";
     }
     return {html:"<div class=\"card stack\" style=\"max-width:760px\">" + h + "</div>", veik:veik};
   }
