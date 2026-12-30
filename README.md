@@ -51,3 +51,5 @@ Stærðfræðiefni eftir köflum í Stiku 3a og 3b: veggspjöld, aðferðir, æf
 1. Settu skrána í `staerdfraedi/`.
 2. Bættu við einni línu í `EFNI` í `efni.js` með `tegund` ("utskyring", "adferd", "aefingaprof" eða "uppgotva") og `flokkar`.
 3. Settu þessar tvær línur strax á eftir `<body>` í skránni svo að hún fái lit kaflans: `<script src="../efni.js"></script>` og `<script src="kaflar.js"></script>`.
+
+
